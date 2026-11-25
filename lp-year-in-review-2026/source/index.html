@@ -1,0 +1,293 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Bullhound Capital 2026</title>
+<style>
+@font-face{font-family:Plex;font-weight:300;src:url(fonts/ibm-plex-sans-latin-300-normal.woff2)}
+@font-face{font-family:Plex;font-weight:400;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:500;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2)}
+@font-face{font-family:PlexMono;font-weight:400;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:PlexMono;font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2)}
+:root{--red:#BA2325;--blue:#212D5A;--black:#0E0E10;--white:#EDECE8;--pap:#C7CAC2;--pastel:#6093AC}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--black)}
+body{font-family:Plex,sans-serif;color:var(--white);font-variant-numeric:tabular-nums}
+#stage{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;padding:150px 120px 130px;opacity:0}
+.scene.blue{background:var(--blue)} .scene.black{background:var(--black)}
+.scene.light{background:var(--white);color:var(--black)}
+.mono{font-family:PlexMono,monospace;text-transform:uppercase;letter-spacing:.08em}
+.kicker{font-family:PlexMono,monospace;text-transform:uppercase;letter-spacing:.1em;font-size:24px;color:var(--pap);display:flex;gap:18px;align-items:center}
+.light .kicker{color:#5b5e66}
+.kicker b{font-weight:500;color:var(--red);}
+.blue .kicker b{color:#ff6b6d}
+.lead{font-size:58px;font-weight:300;line-height:1.15;margin-top:34px}
+.big{font-size:212px;font-weight:300;line-height:1;letter-spacing:-.035em;margin:6px 0 4px -10px;white-space:nowrap}
+.big.sm{font-size:190px}
+.sub{font-size:44px;font-weight:300;line-height:1.25;color:var(--pap)}
+.light .sub{color:#3a3d45}
+.note{font-family:PlexMono,monospace;font-size:20px;letter-spacing:.04em;color:var(--pap);opacity:.85}
+.light .note{color:#5b5e66}
+.split{display:grid;grid-template-columns:900px 1fr;gap:70px;height:100%}
+.col{display:flex;flex-direction:column;justify-content:center}
+.rows{display:flex;flex-direction:column;gap:26px}
+.row .hd{display:flex;justify-content:space-between;align-items:baseline;font-size:32px;margin-bottom:10px}
+.row .hd span.v{font-weight:500}
+.row .hd small{font-family:PlexMono,monospace;font-size:17px;letter-spacing:.08em;margin-left:14px;padding:3px 9px;border:1px solid currentColor;border-radius:3px;opacity:.75;text-transform:uppercase;vertical-align:middle}
+.row .hd small.new{background:var(--red);border-color:var(--red);color:var(--white);opacity:1}
+.track{height:22px;background:rgba(237,236,232,.12)}
+.light .track{background:rgba(14,14,16,.09)}
+.fill{height:100%;background:var(--white);transform-origin:left center}
+.light .fill{background:var(--blue)}
+.fill.red{background:var(--red)}
+.chrome{position:absolute;left:120px;right:120px;z-index:10;display:flex;justify-content:space-between;font-family:PlexMono,monospace;font-size:19px;letter-spacing:.12em;text-transform:uppercase;color:#EDECE8}
+#top{top:62px} #bot{bottom:48px;opacity:.8;font-size:16px}
+#prog{position:absolute;left:120px;right:120px;top:104px;display:flex;gap:8px;z-index:10}
+#prog i{flex:1;height:3px;background:color-mix(in srgb,var(--c,#EDECE8) 25%,transparent);position:relative;overflow:hidden}
+#prog i b{position:absolute;inset:0;background:var(--c,#EDECE8);transform-origin:left;transform:scaleX(0)}
+#px{position:absolute;right:0;top:0;width:960px;height:1080px;display:grid;grid-template-columns:repeat(8,120px);grid-auto-rows:120px}
+#px2{position:absolute;right:0;top:0;width:720px;height:1080px;display:grid;grid-template-columns:repeat(6,120px);grid-auto-rows:120px}
+.title{font-size:150px;font-weight:300;line-height:1.02;letter-spacing:-.03em}
+.steps{display:flex;align-items:flex-end;gap:28px;height:560px}
+.step{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%}
+.step .lbl{font-size:30px;font-weight:500;margin-bottom:10px}
+.step .bar{background:var(--blue);transform-origin:center bottom}
+.step .bar.red{background:var(--red)} .step .bar.w{background:var(--white)} .step .bar.dim{background:rgba(237,236,232,.3)}
+.step .x{font-family:PlexMono,monospace;font-size:19px;letter-spacing:.06em;margin-top:14px;text-transform:uppercase;opacity:.75}
+.stack{display:flex;height:120px;margin-top:70px;gap:4px}
+.stack div{transform-origin:left center;position:relative}
+.stack span{position:absolute;left:0;top:136px;font-family:PlexMono,monospace;font-size:20px;letter-spacing:.05em;white-space:nowrap;text-transform:uppercase}
+.stack span em{display:block;font-family:Plex;font-style:normal;font-size:32px;letter-spacing:0;font-weight:500;margin-top:6px;text-transform:none}
+.rank{display:grid;grid-template-columns:120px 1fr auto auto;column-gap:40px;align-items:baseline;border-top:1px solid rgba(237,236,232,.22);padding:11px 0}
+.rank .n{font-size:72px;font-weight:300;color:var(--red);line-height:1}
+.blue .rank .n{color:#ff6b6d}
+.rank .nm{font-size:56px;font-weight:300}
+.rank .fv{font-size:46px;font-weight:500}
+.rank .mx{font-family:PlexMono,monospace;font-size:28px;width:130px;text-align:right;color:var(--pap)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.fact{border-top:2px solid var(--white);padding-top:20px}
+.fact .f1{font-size:84px;font-weight:300;letter-spacing:-.02em;line-height:1}
+.fact .f2{font-size:27px;color:var(--pap);margin-top:12px;line-height:1.3;font-weight:300}
+table{border-collapse:collapse;width:100%;font-size:31px}
+th{font-family:PlexMono,monospace;font-size:18px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;text-align:right;padding:0 0 14px;color:#5b5e66}
+th:first-child,td:first-child{text-align:left}
+td{padding:15px 0;border-top:1px solid rgba(14,14,16,.18);text-align:right}
+td b{font-weight:600}
+</style></head><body><div id="stage">
+
+<section class="scene black" data-dur="5.5">
+  <div id="px"></div>
+  <div style="position:absolute;left:120px;bottom:150px;width:1100px">
+    <div class="kicker" data-a data-t=".5">Year in review &nbsp;·&nbsp; For our Limited Partners</div>
+    <div class="title" style="margin-top:30px" data-a data-t=".8">2026<br>in capital<br>flows</div>
+    <div class="note" style="margin-top:40px" data-a data-t="1.5">Year to date · Fund data as of 30 September 2026</div>
+  </div>
+</section>
+
+<section class="scene light" data-dur="8">
+  <div class="split"><div class="col">
+    <div class="kicker" data-a data-t=".2"><b>01</b> Raised</div>
+    <div class="lead" data-a data-t=".5">This year, you committed</div>
+    <div class="big" data-a data-t=".9"><span data-count="157.8" data-dec="1" data-pre="€" data-suf="m" data-t="1" data-d="1.8"></span></div>
+    <div class="sub" data-a data-t="2.6">of new capital to Fund VII.</div>
+    <div class="note" style="margin-top:44px" data-a data-t="4.6">Fund VII · €233.4m total commitments · 129 Limited Partners</div>
+  </div><div class="col">
+    <div class="steps">
+      <div class="step"><div class="lbl" data-a data-t="3.0">€54.1m</div><div class="bar" style="height:23.2%" data-a="v" data-t="3.0"></div><div class="x">Nov 25</div></div>
+      <div class="step"><div class="lbl" data-a data-t="3.2">€75.6m</div><div class="bar" style="height:32.4%" data-a="v" data-t="3.2"></div><div class="x">Dec 25</div></div>
+      <div class="step"><div class="lbl" data-a data-t="3.4">€77.1m</div><div class="bar" style="height:33%" data-a="v" data-t="3.4"></div><div class="x">Apr 26</div></div>
+      <div class="step"><div class="lbl" data-a data-t="3.6">€124.4m</div><div class="bar" style="height:53.3%" data-a="v" data-t="3.6"></div><div class="x">Jun 26</div></div>
+      <div class="step"><div class="lbl" data-a data-t="3.8">€233.4m</div><div class="bar red" style="height:100%" data-a="v" data-t="3.8" data-d="1"></div><div class="x">Sep 26</div></div>
+    </div>
+    <div class="note" style="margin-top:22px" data-a data-t="4.2">Fund VII total commitments at each close</div>
+  </div></div>
+</section>
+
+<section class="scene blue" data-dur="7.5">
+  <div class="kicker" data-a data-t=".2"><b>02</b> A milestone</div>
+  <div class="lead" data-a data-t=".5">Which takes total commitments past</div>
+  <div class="big" style="font-size:240px" data-a data-t=".9"><span data-count="1.04" data-dec="2" data-pre="€" data-suf="bn" data-t="1" data-d="1.8"></span></div>
+  <div class="sub" data-a data-t="2.5">across six funds.</div>
+  <div class="stack" style="margin-top:130px">
+    <div style="flex:33.8;background:rgba(237,236,232,.3)" data-a="h" data-t="3.0"><span style="top:-92px">Fund III<em>€34m</em></span></div>
+    <div style="flex:113;background:rgba(237,236,232,.45)" data-a="h" data-t="3.15"><span>Fund IV<em>€113m</em></span></div>
+    <div style="flex:299.3;background:rgba(237,236,232,.6)" data-a="h" data-t="3.3"><span>Fund V<em>€299m</em></span></div>
+    <div style="flex:90.5;background:rgba(237,236,232,.72)" data-a="h" data-t="3.45"><span style="top:-92px">DoubleDown I<em>€90m</em></span></div>
+    <div style="flex:268;background:rgba(237,236,232,.86)" data-a="h" data-t="3.6"><span>Fund VI<em>€268m</em></span></div>
+    <div style="flex:233.4;background:var(--red)" data-a="h" data-t="3.75"><span>Fund VII<em>€233m</em></span></div>
+  </div>
+</section>
+
+<section class="scene black" data-dur="7">
+  <div class="split"><div class="col">
+    <div class="kicker" data-a data-t=".2"><b>03</b> Called</div>
+    <div class="lead" data-a data-t=".5">We drew down</div>
+    <div class="big" data-a data-t=".9"><span data-count="139.0" data-dec="1" data-pre="€" data-suf="m" data-t="1" data-d="1.6"></span></div>
+    <div class="sub" data-a data-t="2.4">of your capital in 2026.</div>
+  </div><div class="col"><div class="rows">
+    <div class="row" data-a data-t="2.9"><div class="hd"><span>Fund VII <small>48% drawn</small></span><span class="v">€112.9m</span></div><div class="track"><div class="fill red" style="width:100%" data-a="h" data-t="3.0"></div></div></div>
+    <div class="row" data-a data-t="3.2"><div class="hd"><span>Fund VI <small>99% drawn</small></span><span class="v">€26.1m</span></div><div class="track"><div class="fill" style="width:23.1%" data-a="h" data-t="3.3"></div></div></div>
+    <div class="note" style="margin-top:20px" data-a data-t="3.8">Contributions from investors, 1 Jan – 30 Sep 2026</div>
+  </div></div></div>
+</section>
+
+<section class="scene light" data-dur="9">
+  <div class="split"><div class="col">
+    <div class="kicker" data-a data-t=".2"><b>04</b> Invested</div>
+    <div class="lead" data-a data-t=".5">And put</div>
+    <div class="big" data-a data-t=".9"><span data-count="83.0" data-dec="1" data-pre="€" data-suf="m" data-t="1" data-d="1.6"></span></div>
+    <div class="sub" data-a data-t="2.4">to work in eight companies.</div>
+    <div class="note" style="margin-top:44px" data-a data-t="5.6">Three new names in Fund VII: quantum, sovereign AI, robotics</div>
+  </div><div class="col"><div class="rows" style="gap:20px">
+    <div class="row" data-a data-t="2.8"><div class="hd"><span>OQC <small class="new">New</small><small>Fund VII</small></span><span class="v">€29.0m</span></div><div class="track"><div class="fill red" style="width:100%" data-a="h" data-t="2.9"></div></div></div>
+    <div class="row" data-a data-t="3.0"><div class="hd"><span>Cohere <small class="new">New</small><small>Fund VII</small></span><span class="v">€21.9m</span></div><div class="track"><div class="fill red" style="width:75.5%" data-a="h" data-t="3.1"></div></div></div>
+    <div class="row" data-a data-t="3.2"><div class="hd"><span>Multiverse <small>Fund VI</small></span><span class="v">€10.0m</span></div><div class="track"><div class="fill" style="width:34.5%" data-a="h" data-t="3.3"></div></div></div>
+    <div class="row" data-a data-t="3.4"><div class="hd"><span>Quantum Systems <small>Fund VI</small></span><span class="v">€10.0m</span></div><div class="track"><div class="fill" style="width:34.3%" data-a="h" data-t="3.5"></div></div></div>
+    <div class="row" data-a data-t="3.6"><div class="hd"><span>Headway <small>Fund VI</small></span><span class="v">€8.6m</span></div><div class="track"><div class="fill" style="width:29.8%" data-a="h" data-t="3.7"></div></div></div>
+    <div class="row" data-a data-t="3.8"><div class="hd"><span>Sereact <small class="new">New</small><small>Fund VII</small></span><span class="v">€2.7m</span></div><div class="track"><div class="fill red" style="width:9.2%" data-a="h" data-t="3.9"></div></div></div>
+    <div class="note" data-a data-t="4.3">+ €0.8m of smaller follow-ons · to 30 Sep 2026</div>
+  </div></div></div>
+</section>
+
+<section class="scene blue" data-dur="8.5">
+  <div class="split"><div class="col">
+    <div class="kicker" data-a data-t=".2"><b>05</b> Realised</div>
+    <div class="lead" data-a data-t=".5">Your portfolio returned</div>
+    <div class="big" data-a data-t=".9"><span data-count="71.0" data-dec="1" data-pre="€" data-suf="m" data-t="1" data-d="1.6"></span></div>
+    <div class="sub" data-a data-t="2.4">in gross proceeds to the funds.</div>
+    <div class="note" style="margin-top:44px" data-a data-t="5.2">More than three times the €22m realised in all of 2025</div>
+  </div><div class="col"><div class="rows">
+    <div class="row" data-a data-t="2.8"><div class="hd"><span>Revolut</span><span class="v">€48.3m</span></div><div class="track"><div class="fill red" style="width:100%" data-a="h" data-t="2.9"></div></div></div>
+    <div class="row" data-a data-t="3.0"><div class="hd"><span>Wallapop</span><span class="v">€12.6m</span></div><div class="track"><div class="fill" style="width:26.2%" data-a="h" data-t="3.1"></div></div></div>
+    <div class="row" data-a data-t="3.2"><div class="hd"><span>Delivery Hero</span><span class="v">€7.8m</span></div><div class="track"><div class="fill" style="width:16.2%" data-a="h" data-t="3.3"></div></div></div>
+    <div class="row" data-a data-t="3.4"><div class="hd"><span>Headway</span><span class="v">€1.5m</span></div><div class="track"><div class="fill" style="width:3%" data-a="h" data-t="3.5"></div></div></div>
+    <div class="row" data-a data-t="3.6"><div class="hd"><span>Others</span><span class="v">€0.8m</span></div><div class="track"><div class="fill" style="width:1.7%" data-a="h" data-t="3.7"></div></div></div>
+    <div class="note" data-a data-t="4.1">Investment-level proceeds, 1 Jan – 30 Sep 2026</div>
+  </div></div></div>
+</section>
+
+<section class="scene light" data-dur="9">
+  <div class="split"><div class="col">
+    <div class="kicker" data-a data-t=".2"><b>06</b> Distributed</div>
+    <div class="lead" data-a data-t=".5">And we sent back</div>
+    <div class="big" data-a data-t=".9"><span data-count="59.3" data-dec="1" data-pre="€" data-suf="m" data-t="1" data-d="1.6"></span></div>
+    <div class="sub" data-a data-t="2.4">to you by 30 September.</div>
+  </div><div class="col"><div class="rows">
+    <div class="row" data-a data-t="2.8"><div class="hd"><span>Fund IV</span><span class="v">€52.3m</span></div><div class="track"><div class="fill red" style="width:100%" data-a="h" data-t="2.9"></div></div></div>
+    <div class="row" data-a data-t="3.0"><div class="hd"><span>Fund V</span><span class="v">€3.7m</span></div><div class="track"><div class="fill" style="width:7.2%" data-a="h" data-t="3.1"></div></div></div>
+    <div class="row" data-a data-t="3.2"><div class="hd"><span>Fund III</span><span class="v">€3.3m</span></div><div class="track"><div class="fill" style="width:6.2%" data-a="h" data-t="3.3"></div></div></div>
+    <div style="margin-top:34px;background:var(--blue);color:var(--white);padding:34px 40px" data-a data-t="4.6">
+      <div class="mono" style="font-size:19px;opacity:.8">After the quarter · October 2026</div>
+      <div style="font-size:46px;font-weight:300;margin-top:10px;line-height:1.2">+ c.€21m from Fund IV,<br>lifting DPI from 1.16x to 1.34x</div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="scene black" data-dur="9">
+  <div class="kicker" data-a data-t=".2"><b>07</b> The long view</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px">
+    <div class="lead" style="margin:0" data-a data-t=".5">Capital out, capital back.</div>
+    <div class="note" data-a data-t="1" style="display:flex;gap:34px;align-items:center;font-size:22px"><span><i style="display:inline-block;width:20px;height:20px;background:var(--white);margin-right:10px;vertical-align:-3px"></i>Invested</span><span><i style="display:inline-block;width:20px;height:20px;background:var(--red);margin-right:10px;vertical-align:-3px"></i>Realised</span></div>
+  </div>
+  <div id="yrs" style="display:flex;gap:44px;height:520px;margin-top:40px;align-items:flex-end"></div>
+  <div class="note" style="margin-top:22px" data-a data-t="4.5">Investment-level cash flows across all funds, €m · 2026 to 30 September</div>
+</section>
+
+<section class="scene blue" data-dur="9">
+  <div class="kicker" data-a data-t=".2"><b>08</b> Your top five</div>
+  <div class="lead" style="margin-bottom:26px" data-a data-t=".5">The positions carrying the most value.</div>
+  <div class="rank" data-a data-t="1.2"><div class="n">1</div><div class="nm">ConnexAI</div><div class="fv">€199.7m</div><div class="mx">4.1x</div></div>
+  <div class="rank" data-a data-t="1.7"><div class="n">2</div><div class="nm">Quantum Systems</div><div class="fv">€118.0m</div><div class="mx">3.9x</div></div>
+  <div class="rank" data-a data-t="2.2"><div class="n">3</div><div class="nm">Revolut</div><div class="fv">€94.8m</div><div class="mx">6.2x</div></div>
+  <div class="rank" data-a data-t="2.7"><div class="n">4</div><div class="nm">Playtomic</div><div class="fv">€76.5m</div><div class="mx">2.5x</div></div>
+  <div class="rank" data-a data-t="3.2"><div class="n">5</div><div class="nm">Headway</div><div class="fv">€69.8m</div><div class="mx">2.7x</div></div>
+  <div class="note" style="margin-top:20px" data-a data-t="3.9">Fair value at 30 Sep 2026, aggregated across funds · Gross multiple incl. realised proceeds</div>
+</section>
+
+<section class="scene black" data-dur="8.5">
+  <div id="px2"></div>
+  <div style="width:1050px">
+    <div class="kicker" data-a data-t=".2"><b>09</b> Standout of the year</div>
+    <div class="title" style="margin-top:18px;font-size:160px" data-a data-t=".6">Revolut</div>
+    <div class="sub" style="margin:10px 0 36px" data-a data-t="1.2">Two company-led buybacks. One position still running.</div>
+    <div class="facts">
+      <div class="fact" data-a data-t="2.0"><div class="f1"><span data-count="11.7" data-dec="1" data-suf="x" data-t="2" data-d="1.2"></span></div><div class="f2">gross multiple on Fund IV's investment at 30 Sep</div></div>
+      <div class="fact" data-a data-t="2.5"><div class="f1">€48.3m</div><div class="f2">realised in the May buyback</div></div>
+      <div class="fact" data-a data-t="3.0"><div class="f1">$90bn</div><div class="f2">valuation in the October buyback</div></div>
+      <div class="fact" data-a data-t="3.5"><div class="f1">12.9x</div><div class="f2">cost on the shares sold in October, a 47% IRR</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene light" data-dur="10">
+  <div class="split" style="grid-template-columns:860px 1fr"><div class="col">
+    <div class="kicker" data-a data-t=".2"><b>10</b> Since inception</div>
+    <div class="lead" data-a data-t=".5"><span data-count="777" data-dec="0" data-pre="€" data-suf="m" data-t=".6" data-d="1.2"></span> invested has become</div>
+    <div class="big sm" data-a data-t="1.6"><span data-count="1.51" data-dec="2" data-pre="€" data-suf="bn" data-t="1.7" data-d="1.8"></span></div>
+    <div class="sub" data-a data-t="3.4">of value. That is <b style="font-weight:500;color:var(--red)">1.9x</b>, gross.</div>
+    <div style="display:flex;height:26px;margin-top:46px;gap:4px"><div style="flex:248;background:var(--red);transform-origin:left" data-a="h" data-t="4"></div><div style="flex:1260;background:var(--blue);transform-origin:left" data-a="h" data-t="4.3"></div></div>
+    <div class="note" style="margin-top:14px;display:flex;justify-content:space-between" data-a data-t="4.6"><span>€248m realised</span><span>€1,260m fair value</span></div>
+  </div><div class="col">
+    <table>
+      <tr data-a data-t="4.8"><th>Fund</th><th>Vintage</th><th>Net TVPI</th><th>DPI</th><th>Net IRR</th></tr>
+      <tr data-a data-t="5.0"><td>Fund III</td><td>2013</td><td><b>1.8x</b></td><td>1.7x</td><td>13%</td></tr>
+      <tr data-a data-t="5.2"><td>Fund IV</td><td>2018</td><td><b>2.8x</b></td><td>1.2x</td><td>19%</td></tr>
+      <tr data-a data-t="5.4"><td>Fund V</td><td>2020</td><td><b>1.4x</b></td><td>0.0x</td><td>6%</td></tr>
+      <tr data-a data-t="5.6"><td>DoubleDown I</td><td>2021</td><td><b>2.0x</b></td><td>0.0x</td><td>18%</td></tr>
+      <tr data-a data-t="5.8"><td>Fund VI</td><td>2022</td><td><b>1.8x</b></td><td>0.1x</td><td>27%</td></tr>
+      <tr data-a data-t="6.0"><td>Fund VII</td><td>2025</td><td><b>1.0x</b></td><td>0.0x</td><td>n.m.</td></tr>
+    </table>
+    <div class="note" style="margin-top:20px" data-a data-t="6.4">Net of fees and carried interest · 30 September 2026</div>
+  </div></div>
+</section>
+
+<section class="scene black" data-dur="6.5">
+  <div id="px3" style="position:absolute;right:0;top:0;width:960px;height:1080px;display:grid;grid-template-columns:repeat(8,120px);grid-auto-rows:120px"></div>
+  <div style="position:absolute;left:120px;bottom:150px;width:1150px">
+    <div class="title" data-a data-t=".5">Thank you<br>for 2026.</div>
+    <div class="sub" style="margin-top:34px;color:var(--white)" data-a data-t="1.3">Bullish on brilliance.</div>
+    <div class="note" style="margin-top:50px;font-size:15px;line-height:1.6;text-transform:none;letter-spacing:.02em;max-width:760px" data-a data-t="2">Unaudited figures as of 30 September 2026 unless stated. For existing investors, for information only. Past performance is not a guide to future performance. Not an offer or solicitation.</div>
+  </div>
+</section>
+
+</div>
+<div class="chrome" id="top"><span>Bullhound Capital</span><span>2026 in capital flows</span></div>
+<div id="prog"></div>
+<div class="chrome" id="bot"><span>Confidential · For Limited Partners</span><span id="pg"></span></div>
+<script>
+const YR=[[2018,32.9,13.0],[2019,40.8,18.0],[2020,37.6,14.0],[2021,141.8,47.9],[2022,151.9,16.1],[2023,29.2,17.2],[2024,95.1,26.6],[2025,140.0,22.2],[2026,83.0,71.0]];
+const yrs=document.getElementById('yrs');
+YR.forEach(([y,i,r],k)=>{const t=1.4+k*.22;
+  yrs.insertAdjacentHTML('beforeend',`<div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end"><div style="display:flex;gap:6px;align-items:flex-end;flex:1">
+  <div class="step" style="height:100%"><div class="lbl" style="font-size:24px" data-a data-t="${t}">${i.toFixed(0)}</div><div class="bar w" style="height:${i/151.9*86}%" data-a="v" data-t="${t}"></div></div>
+  <div class="step" style="height:100%"><div class="lbl" style="font-size:24px;color:#ff6b6d" data-a data-t="${t+.1}">${r.toFixed(0)}</div><div class="bar red" style="height:${r/151.9*86}%" data-a="v" data-t="${t+.1}"></div></div></div>
+  <div class="mono" style="font-size:20px;margin-top:14px;opacity:.75">${y}${y==2026?' YTD':''}</div></div>`)});
+// pixel hero graphics (seeded)
+function rng(s){return()=>(s=Math.imul(s^s>>>15,2246822507)^Math.imul(s^s>>>13,3266489909),((s^=s>>>16)>>>0)/4294967296)}
+function pixels(id,cols,seed){const el=document.getElementById(id),r=rng(seed),rows=9;
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const w=(x/cols)*.6+((rows-y)/rows)*.4,q=r();let c;
+    if(w>.62)c='#BA2325';else if(w>.36)c=q>.5?'#BA2325':q>.38?'#EDECE8':'#212D5A';else c=q>.55?'#212D5A':'transparent';
+    const d=document.createElement('div');d.style.background=c;d.dataset.px=(.15+r()*1.3).toFixed(2);d.dataset.ph=(r()*6.28).toFixed(2);el.appendChild(d)}}
+pixels('px',8,7);pixels('px2',6,21);pixels('px3',8,99);
+const scenes=[...document.querySelectorAll('.scene')];let acc=0;
+const prog=document.getElementById('prog');
+scenes.forEach(s=>{s._s=acc;s._d=+s.dataset.dur;acc+=s._d;prog.insertAdjacentHTML('beforeend','<i><b></b></i>')});
+window.TOTAL=acc;
+const ease=p=>1-Math.pow(1-p,4),cl=x=>Math.max(0,Math.min(1,x));
+const fmt=(v,dec)=>v.toLocaleString('en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+window.seek=function(t){
+  scenes.forEach((s,i)=>{const l=t-s._s,on=l>=-0.01&&l<s._d;
+    const last=i==scenes.length-1;
+    s.style.opacity=on?(Math.min(cl(l/.45),last?1:cl((s._d-l)/.4))).toFixed(3):0;
+    s.style.visibility=on?'visible':'hidden';
+    prog.children[i].firstChild.style.transform=`scaleX(${cl(l/s._d)})`;
+    if(!on)return;
+    if(l<s._d-.2||last){const c=s.classList.contains('light')?'#0E0E10':'#EDECE8';document.querySelectorAll('.chrome').forEach(e=>e.style.color=c);prog.style.setProperty('--c',c)}document.getElementById('pg').textContent=String(i+1).padStart(2,'0')+' / '+scenes.length;
+    s.querySelectorAll('[data-a]').forEach(e=>{const p=ease(cl((l-(+e.dataset.t||0))/(+e.dataset.d||.8))),a=e.dataset.a;
+      if(a=='h')e.style.transform=`scaleX(${p})`;else if(a=='v')e.style.transform=`scaleY(${p})`;
+      else{e.style.opacity=p;e.style.transform=`translateY(${(1-p)*36}px)`}});
+    s.querySelectorAll('[data-count]').forEach(e=>{const p=ease(cl((l-(+e.dataset.t||0))/(+e.dataset.d||1.5)));
+      e.textContent=(e.dataset.pre||'')+fmt(+e.dataset.count*p,+e.dataset.dec)+(e.dataset.suf||'')});
+    s.querySelectorAll('[data-px]').forEach(e=>{const p=cl((l-(+e.dataset.px))/.5);
+      e.style.opacity=(p*(.86+.14*Math.sin(l*1.6+(+e.dataset.ph)))).toFixed(3)});
+  })};
+document.fonts.ready.then(()=>{seek(+(new URLSearchParams(location.search).get('t')||0));window.READY=true});
+</script></body></html>
