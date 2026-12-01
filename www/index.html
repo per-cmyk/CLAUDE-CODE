@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Swarm Desk</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: #07101d; color: #e5ecf6; }
+  main { max-width: 34ch; text-align: center; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { margin: 0 0 20px; color: #93a4bc; }
+  button { font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 6px; border: 0;
+           background: #86b4ff; color: #07101d; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Can't reach the desk</h1>
+  <p>Swarm Desk needs an internet connection to load the latest sweep.</p>
+  <button id="retry">Try again</button>
+</main>
+<script>
+  var DESK = "https://claude.ai/artifact/CYnkKLN5qAGDo6xvugqTSi";
+  document.getElementById("retry").onclick = function () {
+    if (window.swarmDesk && window.swarmDesk.retry) window.swarmDesk.retry();
+    else location.replace(DESK);
+  };
+</script>
+</body>
+</html>
