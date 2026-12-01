@@ -1,0 +1,11 @@
+{
+  "appId": "com.swarmdesk.app",
+  "appName": "Swarm Desk",
+  "webDir": "www",
+  "server": {
+    "url": "https://claude.ai/artifact/CYnkKLN5qAGDo6xvugqTSi",
+    "errorPath": "index.html",
+    "allowNavigation": ["claude.ai", "*.claude.ai", "*.anthropic.com", "*.claudeusercontent.com"]
+  },
+  "ios": { "contentInset": "never" }
+}
