@@ -32,6 +32,9 @@ export const ITEMS = [
   { n: 'Owner’s berth 2.05 × 1.8', k: 'bed', lvl: 'low', b: [3.2, 5.25, -0.9, 0.9, L, 0.42], lab: 1 },
   { n: '', k: 'pillow', lvl: 'low', b: [3.25, 3.6, -0.8, -0.1, 0.42, 0.52] },
   { n: '', k: 'pillow', lvl: 'low', b: [3.25, 3.6, 0.1, 0.8, 0.42, 0.52] },
+  { n: '', k: 'sofaBack', lvl: 'low', b: [3.05, 3.13, -0.95, 0.95, 0.42, 1.15] },
+  { n: '', k: 'locker', lvl: 'low', b: [3.05, 3.5, -1.45, -0.95, L, 0.5] },
+  { n: '', k: 'locker', lvl: 'low', b: [3.05, 3.5, 0.95, 1.45, L, 0.5] },
   { n: 'Sofa', k: 'sofa', lvl: 'low', b: [5.4, 6.25, -2.05, -1.3, L, 0.25], lab: 1 },
   { n: '', k: 'sofaBack', lvl: 'low', b: [5.4, 6.25, -2.15, -1.9, 0.25, 0.7] },
   { n: 'Wardrobe', k: 'locker', lvl: 'low', b: [6.3, 6.84, -2.2, -1.25, L, 1.7], lab: 1 },
@@ -79,6 +82,11 @@ export const ITEMS = [
   { n: 'Second crew berth, folds away', k: 'cot', lvl: 'low', b: [7.5, 9.5, 1.78, 2.42, 1.02, 1.08], lab: 1 },
   { n: 'Crew locker and desk', k: 'locker', lvl: 'low', b: [9.5, 9.86, 1.3, 2.3, L, 0.9] },
 
+  // ---- bulkhead between the cabins and the saloon, open at the stair
+  { n: '', k: 'bulkhead', lvl: 'low', b: [9.9, 9.94, -2.5, 0.16, L, 1.95] },
+  { n: '', k: 'bulkhead', lvl: 'low', b: [9.9, 9.94, 0.99, 2.5, L, 1.95] },
+  { n: '', k: 'bulkhead', lvl: 'low', b: [9.9, 9.94, 0.16, 0.99, L, 0.62] },
+
   // ---- deck saloon
   { n: 'Forward-facing nav station', k: 'counter', lvl: 'main', b: [10.05, 10.6, 1.05, 2.1, M + 0.72, M + 0.78], lab: 1 },
   { n: '', k: 'screen', lvl: 'main', b: [10.03, 10.07, 1.25, 1.95, M + 0.8, M + 1.12] },
@@ -95,6 +103,9 @@ export const ITEMS = [
   { n: 'Galley', k: 'counter', lvl: 'main', b: [11.5, 13.22, -2.12, -1.5, M, M + 0.9], lab: 1 },
   { n: '', k: 'hob', lvl: 'main', b: [12.1, 12.6, -2.02, -1.6, M + 0.9, M + 0.915] },
   { n: '', k: 'sink', lvl: 'main', b: [12.75, 13.1, -2.0, -1.62, M + 0.9, M + 0.915] },
+  { n: '', k: 'hob', lvl: 'main', b: [12.12, 12.58, -1.5, -1.485, M + 0.25, M + 0.8] },
+  { n: '', k: 'sink', lvl: 'main', b: [12.9, 12.94, -1.98, -1.94, M + 0.915, M + 1.15] },
+  { n: '', k: 'screen', lvl: 'main', b: [10.03, 10.06, 1.1, 1.22, M + 0.8, M + 1.0] },
   { n: 'Galley island', k: 'counter', lvl: 'main', b: [11.7, 12.9, -0.95, -0.5, M, M + 0.9] },
   { n: 'Fridge and freezer', k: 'locker', lvl: 'main', b: [11.5, 11.95, -2.12, -1.5, M + 0.9, M + 1.5] },
 

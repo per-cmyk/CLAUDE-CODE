@@ -70,11 +70,24 @@ export const CARBON = {
   fin: ['Keel fin, hollow fabricated high-tensile steel', 750, 10, ''],
   bulb: ['Keel bulb (lead), sized to the lighter boat', 3500, -30, ''],
 };
+// Third iteration: heating and air conditioning stay, the budget is allowed to
+// rise for the measures that buy the most, and the offshore deck gear is counted.
+export const SMART = {
+  hvac: ['Reverse-cycle heat pumps on 48 V DC, hydronic diesel heating', 200, 15, 'Full air conditioning and heating. Variable-speed compressors run off the battery bank and solar, so no generator is needed at anchor.'],
+  shell: ['Hull in friction-stir-welded 5059 panels with integral stringers', (A) => A.shell * 19 * 1.55 * 0.84, 75, 'Factory-welded panels are flatter and lighter than hand-welded plate and need no filler. The bottom stays 8 mm in way of the keel and forefoot.'],
+  rig: ['High-modulus mast, halyard locks, structured-luff headsails', 520, 65, 'Locks and structured luffs halve the mast compression, so the tube and rigging can be lighter.'],
+  linings: ['Aerogel insulation, fabric headliners, chemically strengthened glazing', 430, 55, 'Thin laminated glass of the kind used in rail and aircraft: about a third lighter for the same strength.'],
+};
+export const ADDED = [
+  ['Deck safety: solid rails, pulpit, pushpit, granny bars, handrails, jackstays', 115, 2.3, 38],
+  ['Heated forward windscreen, wipers, eyebrow', 55, 2.6, 32],
+];
 export const SPECS = {
   base: { name: 'As first drawn', ids: [] },
   free: { name: 'Free savings only', ids: ['bulb', 'paint', 'hvac', 'engine', 'anchor', 'plumbing'] },
   lean: { name: 'Lean aluminium', ids: Object.keys(MEASURES) },
   carbon: { name: 'Carbon hull', ids: Object.keys(MEASURES), extra: CARBON },
+  v3: { name: 'Third iteration', ids: Object.keys(MEASURES), extra: SMART, add: ADDED },
 };
 
 // Weight estimate, kg and height of each group above the waterline (m).
@@ -116,6 +129,7 @@ export function weights(hull, opts = {}) {
     return [r[0], m2, z];
   });
   if (opts.bulb && !saved.find((s) => s.id === 'bulb')) items[5][1] = opts.bulb;
+  for (const a of spec.add || []) { items.push([a[0], a[1], a[2]]); saved.push({ id: 'add', from: '', to: a[0], kg: -a[1], cost: a[3], note: '' }); }
   if (opts.waterBallast || opts.ballastKit) items.push(['Water ballast tanks, pumps, valves (empty)', 190, 0.5]);
   const sub = items.reduce((s, i) => s + i[1], 0);
   items.push(['Margin 4 %', sub * 0.04, 0.6]);

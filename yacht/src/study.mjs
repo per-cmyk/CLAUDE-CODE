@@ -1,6 +1,6 @@
 // Runs every hull variant through hydrostatics and the VPP and writes the
 // results the page reads: site/data/results.json.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { VARIANTS } from '../site/core/hull.js';
 import { makeBoat, ratios, stability, RIG, KEEL, CAL, SPECS } from '../site/core/boat.js';
 import { polar, dayRuns, solvePoint, TWS_SET, TWA_SET } from '../site/core/vpp.js';
@@ -18,6 +18,9 @@ const cases = [
   { id: 'w-lean', key: 'semi', spec: 'lean', label: 'Lean aluminium' },
   { id: 'v2', key: 'semi2', spec: 'lean', waterBallast: true, draft: 3.9, rig: 'tall', windage: 0.92, label: 'Second iteration' },
   { id: 'v2-scow', key: 'scow2', spec: 'lean', waterBallast: true, draft: 3.9, rig: 'tall', windage: 0.92, label: 'Second iteration, scow' },
+  { id: 'v3', key: 'semi2', spec: 'v3', waterBallast: true, draft: 3.9, rig: 'tall', windage: 0.94, label: 'Third iteration' },
+  { id: 'v3-dry', key: 'semi2', spec: 'v3', draft: 3.9, rig: 'tall', windage: 0.94, label: 'Third iteration, no water ballast' },
+  { id: 'v3-bulb', key: 'semi2', spec: 'v3', bulb: 5000, draft: 3.9, rig: 'tall', windage: 0.94, label: 'No water ballast, 800 kg more bulb' },
   { id: 'v2-carbon', key: 'semi2', spec: 'carbon', hull: { Tc: 0.47, zStem: 0.5 }, waterBallast: true, draft: 3.9, rig: 'tall', windage: 0.92, label: 'Carbon hull' },
 ];
 // Taller rig for the second iteration: 1.4 m more mast.
@@ -28,7 +31,7 @@ const out = { generated: new Date().toISOString().slice(0, 10), rig: RIG, tall: 
 
 for (const c of cases) {
   const t0 = Date.now();
-  const b = makeBoat(c.key, { waterBallast: c.waterBallast, spec: c.spec, draft: c.draft, hull: c.hull, windage: c.windage, rig: c.rig === 'tall' ? TALL : undefined });
+  const b = makeBoat(c.key, { waterBallast: c.waterBallast, bulb: c.bulb, spec: c.spec, draft: c.draft, hull: c.hull, windage: c.windage, rig: c.rig === 'tall' ? TALL : undefined });
   // fastest reaching speed against wind strength, and where sustained
   // semi-planing (Froude number 0.6 on the waterline) begins
   const reach = [12, 14, 16, 18, 20, 22, 25].map((tws) => {
@@ -58,6 +61,32 @@ for (const c of cases) {
   });
   console.log(c.id.padEnd(8), `${((Date.now() - t0) / 1000).toFixed(0)} s`, 'sailing', Math.round(b.weights.sailing), 'RM20', r.rm20.toFixed(0), 'AVS', st.avs?.toFixed(0),
     '| 16kn up VMG', p.vmg[5].up?.vmg, '@', p.vmg[5].up?.twa, '| 20/140', d[1].v, '| 25/145', d[3].v, '| peak18', reach[3]?.v, 'onset', onset);
+}
+
+// ---- reference fleet: published particulars run through the same model
+{
+  const fleet = JSON.parse(readFileSync(new URL('../data/fleet.json', import.meta.url)));
+  const rad = Math.PI / 180;
+  const quick = (b) => {
+    const up = {};
+    for (const t of [8, 12, 16, 20]) { let m = null; for (let a = 36; a <= 54; a += 2) { const s = solvePoint(b, a, t); if (s && (!m || s.v * Math.cos(a * rad) > m.vmg)) m = { vmg: s.v * Math.cos(a * rad), twa: a, v: s.v }; } up[t] = m && { vmg: round(m.vmg), twa: m.twa, v: round(m.v) }; }
+    let r18 = 0; for (let a = 100; a <= 150; a += 10) { const s = solvePoint(b, a, 18); if (s && s.v > r18) r18 = s.v; }
+    const d = solvePoint(b, 140, 20);
+    return { up, reach18: round(r18, 1), run20: d ? round(d.v, 1) : null };
+  };
+  out.fleet = { note: fleet.note, boats: [] };
+  for (const f of fleet.boats) {
+    const k = f.hull / 17.9, mass = f.disp + (f.dispNote ? 0 : 1500 * k * k), br = f.ballast / mass;
+    const zb = f.zb ?? -0.82 * f.draft, sa = f.sa, q = Math.sqrt(sa / 195), a2 = f.gennaker || 1.55 * sa;
+    const b = makeBoat('fine', {
+      hull: { L: f.hull, Bmax: f.beam, Tc: 0.62 * Math.sqrt(mass / 22900 / (f.hull * f.beam / (17.9 * 5.4))), fbFwd: 1.82 * k, fbAft: 1.42 * k },
+      mass, zcg: br * zb + (1 - br) * 1.2, draft: f.draft, appScale: k * k * Math.sqrt(mass / 22900 / (k * k * k)), heelMax: 22,
+      rig: { main: 0.55 * sa, j2: 0.45 * sa, staysail: 0.2 * sa, code0: 0.82 * sa, a2, a4: 0.7 * a2, span: 27 * q, zMain: 12.6 * q, zJib: 10 * q, zCode: 11.4 * q, zAsym: 12.4 * q },
+    });
+    const r = quick(b);
+    out.fleet.boats.push({ ...f, sailing: Math.round(mass), saD: round(sa / Math.pow(mass / 1025, 2 / 3), 1), ...r });
+    console.log(f.id.padEnd(12), 'VMG 12/16/20', r.up[12]?.vmg, r.up[16]?.vmg, r.up[20]?.vmg, '@', r.up[16]?.twa, '| reach18', r.reach18, '| 20/140', r.run20, f.measured ? JSON.stringify(f.measured.vmg) : '');
+  }
 }
 
 const cal = compare();

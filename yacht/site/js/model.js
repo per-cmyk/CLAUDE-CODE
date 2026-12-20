@@ -45,6 +45,10 @@ export function buildYacht(variantKey) {
   };
 
   if (/2$/.test(variantKey)) for (const k of ['topsides', 'transom']) { M[k].color.set(0x8e989e); M[k].metalness = 0.7; M[k].roughness = 0.5; M[k].clearcoat = 0; }
+  M.webbing = new THREE.MeshStandardMaterial({ color: 0xd9b23c, roughness: 0.9 });
+  M.daylight = new THREE.MeshBasicMaterial({ color: 0xf4f8fb });
+  M.hullglass = M.glass.clone();
+  for (const k in M) M[k].name = k;
   function loft(rows, mat, parent, flip = false) {
     const n = rows[0].length, pos = [], idx = [];
     for (const r of rows) for (const p of r) pos.push(p.x, p.y, p.z);
@@ -72,9 +76,14 @@ export function buildYacht(variantKey) {
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
     m.castShadow = true; parent.add(m); return m;
   }
-  function lines(pairs, mat, parent) {
-    const g = new THREE.BufferGeometry().setFromPoints(pairs.flat());
-    parent.add(new THREE.LineSegments(g, mat));
+  // wires and rails are thin tubes so they survive export to a ray tracer
+  function lines(pairs, mat, parent, r = 0.006) {
+    const m = mat === M.rail ? M.steel : mat === M.line ? M.carbon : mat;
+    for (const [a, b] of pairs) tube(a, b, r, r, m, parent, 5).castShadow = false;
+  }
+  function rail(pts, r, mat, parent) {
+    for (let i = 0; i < pts.length - 1; i++) tube(pts[i], pts[i + 1], r, r, mat, parent, 8);
+    for (const p of pts) { const j = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), mat); j.position.copy(p); parent.add(j); }
   }
 
   const deckZ = (x, y) => {
@@ -121,14 +130,15 @@ export function buildYacht(variantKey) {
       const rows = [];
       for (const u of us) {
         const x = u * L, b = hull.sheerHalf(u);
-        const inner = x > COCKPIT.x0 ? Math.min(COCKPIT.halfW, b) : 0;
+        // open under the deck saloon and over the cockpit well
+        const inner = x > COCKPIT.x0 ? Math.min(COCKPIT.halfW, b) : x >= STATIONS.saloonFwd ? Math.min(2.2, b - 0.5) : 0;
         const row = [];
         for (let j = 0; j <= 10; j++) { const y = inner + (b - inner) * j / 10; row.push(P(x, side * y, deckZ(x, y))); }
         rows.push(row);
       }
       loft(rows, M.deck, gDeck);
       // toe rail
-      const rail = us.map((u) => [P(u * L, side * hull.sheerHalf(u), hull.sheerZ(u)), P(u * L, side * hull.sheerHalf(u) * 0.995, hull.sheerZ(u) + 0.07)]);
+      const rail = us.map((u) => [P(u * L, side * hull.sheerHalf(u), hull.sheerZ(u)), P(u * L, side * hull.sheerHalf(u) * 0.995, hull.sheerZ(u) + 0.12)]);
       loft(rail, M.transom, gDeck);
     }
     // cockpit well: sole, side walls, forward face is the saloon bulkhead
@@ -234,6 +244,7 @@ export function buildYacht(variantKey) {
 
   // ----------------------------------------------------------- deck gear
   const gGear = G('gear');
+  const windows = [];
   {
     for (const s of [1, -1]) {
       // helm: pedestal and wheel
@@ -250,16 +261,63 @@ export function buildYacht(variantKey) {
       const pts = [];
       for (let x = 1.2; x <= 17.2; x += 1.6) {
         const b = hull.sheerHalf(x / L) - 0.06, z = hull.sheerZ(x / L);
-        pts.push([P(x, s * b, z), P(x, s * b, z + 0.72)]);
+        pts.push([P(x, s * b, z), P(x, s * b, z + 0.78)]);
         const x2 = Math.min(17.2, x + 1.6), b2 = hull.sheerHalf(x2 / L) - 0.06, z2 = hull.sheerZ(x2 / L);
-        pts.push([P(x, s * b, z + 0.72), P(x2, s * b2, z2 + 0.72)], [P(x, s * b, z + 0.4), P(x2, s * b2, z2 + 0.4)]);
+        pts.push([P(x, s * b, z + 0.78), P(x2, s * b2, z2 + 0.78)], [P(x, s * b, z + 0.42), P(x2, s * b2, z2 + 0.42)]);
       }
       lines(pts, M.rail, gGear);
+    }
+    // ---- offshore deck safety
+    {
+      const zR = (x) => deckZ(HOUSE.x1, 0) + HOUSE.h + 0.05 - 0.1 * Math.max(0, (x - HOUSE.x1) / (TOP.x1 - HOUSE.x1)) ** 1.5;
+      const seq = (x0, x1, n, f) => Array.from({ length: n + 1 }, (_, i) => f(x0 + (x1 - x0) * i / n));
+      for (const s of [1, -1]) {
+        const edge = (x, h) => { const b = hull.sheerHalf(x / L) - 0.06; return P(x, s * b, hull.sheerZ(x / L) + h); };
+        // solid top rail from the shrouds aft, pushpit with an open walk-through
+        rail(seq(11.6, 17.2, 14, (x) => edge(x, 0.78)), 0.016, M.steel, gGear);
+        rail([edge(17.2, 0.78), P(17.82, s * 1.75, hull.sheerZ(1) + 0.78), P(17.82, s * 0.8, hull.sheerZ(1) + 0.78), P(17.82, s * 0.8, hull.sheerZ(1) + 0.05)], 0.016, M.steel, gGear);
+        rail([P(17.82, s * 1.75, hull.sheerZ(1) + 0.78), P(17.82, s * 1.75, hull.sheerZ(1) + 0.05)], 0.014, M.steel, gGear);
+        // pulpit
+        rail([edge(1.2, 0.78), P(0.45, s * (hull.sheerHalf(0.45 / L) - 0.05), hull.sheerZ(0.03) + 0.8), P(0.1, s * 0.16, hull.sheerZ(0) + 0.82), P(0.1, 0, hull.sheerZ(0) + 0.82)], 0.016, M.steel, gGear);
+        rail([P(0.45, s * (hull.sheerHalf(0.45 / L) - 0.05), hull.sheerZ(0.03) + 0.8), P(0.45, s * (hull.sheerHalf(0.45 / L) - 0.05), hull.sheerZ(0.03) + 0.05)], 0.014, M.steel, gGear);
+        // handrails the length of the trunk and the saloon roof
+        const th = (x) => Math.min(1.75, hull.sheerHalf(x / L) - 0.62);
+        const tr = seq(4.0, 9.2, 13, (x) => P(x, s * (th(x) * 0.9 - 0.06), deckZ(x, th(x)) + TRUNK.h + 0.09));
+        rail(tr, 0.014, M.steel, gGear);
+        for (let i = 0; i < tr.length; i += 3) tube(tr[i], tr[i].clone().setY(tr[i].y - 0.1), 0.012, 0.012, M.steel, gGear, 6);
+        const sr = seq(10.9, 13.25, 8, (x) => P(x, s * (houseHalf(x) * 0.9 - 0.16), deckZ(x, houseHalf(x)) + HOUSE.h + 0.11));
+        rail(sr, 0.014, M.steel, gGear);
+        for (let i = 0; i < sr.length; i += 2) tube(sr[i], sr[i].clone().setY(sr[i].y - 0.1), 0.012, 0.012, M.steel, gGear, 6);
+        // grab rails under both edges of the hardtop
+        rail(seq(13.5, 16.0, 6, (x) => P(x, s * 1.5, zR(x) - 0.13)), 0.014, M.steel, gGear);
+        for (const x of [13.5, 14.75, 16.0]) tube(P(x, s * 1.5, zR(x) - 0.13), P(x, s * 1.5, zR(x) - 0.04), 0.01, 0.01, M.steel, gGear, 6);
+        // granny bars at the mast
+        const gz = deckZ(RIGDIM.mastX, 0.8) + TRUNK.h;
+        rail([P(6.45, s * 0.85, gz), P(6.5, s * 0.8, gz + 0.95), P(7.3, s * 0.8, gz + 0.95), P(7.35, s * 0.85, gz)], 0.018, M.steel, gGear);
+        rail([P(6.48, s * 0.82, gz + 0.5), P(7.32, s * 0.82, gz + 0.5)], 0.014, M.steel, gGear);
+        // companionway grab posts and a hoop on each helm pedestal
+        rail([P(13.4, s * 0.62, COCKPIT.sole + 0.15), P(13.4, s * 0.62, COCKPIT.sole + 1.6)], 0.016, M.steel, gGear);
+        rail([P(STATIONS.helm - 0.14, s * 0.78, COCKPIT.sole + 0.6), P(STATIONS.helm - 0.2, s * 0.78, COCKPIT.sole + 1.12), P(STATIONS.helm - 0.2, s * 1.26, COCKPIT.sole + 1.12), P(STATIONS.helm - 0.14, s * 1.26, COCKPIT.sole + 0.6)], 0.014, M.steel, gGear);
+        // jackstays: flat webbing from cockpit to bow, inboard of the shrouds
+        const jk = seq(2.2, 13.2, 22, (x) => { const y = Math.min(hull.sheerHalf(x / L) - 0.45, (x > 9.4 ? houseHalf(x) : th(x)) + 0.2); return P(x, s * Math.max(0.25, y), deckZ(x, y) + 0.012); });
+        for (let i = 0; i < jk.length - 1; i++) { const t = tube(jk[i], jk[i + 1], 0.012, 0.012, M.webbing, gGear, 4); t.castShadow = false; }
+      }
+      // eyebrow over the windscreen: shade for the glass and a handhold going forward
+      rail(seq(-1.5, 1.5, 8, (y) => P(HOUSE.x0 + HOUSE.rake + 0.02, y, deckZ(HOUSE.x0 + HOUSE.rake, 0) + HOUSE.h + 0.09 + 0.04 * (1 - (y / 1.5) ** 2))), 0.016, M.steel, gGear);
+    }
+    // hull windows in the cabins, with their inner faces lit as daylight
+    for (const [xa, xb, s] of [[3.7, 5.2, 1], [3.7, 5.2, -1], [8.1, 9.7, -1], [7.7, 9.3, 1]]) {
+      for (const [off, mat, grp] of [[0.012, M.hullglass, gHull], [-0.035, M.daylight, null]]) {
+        const rows = [];
+        for (let i = 0; i <= 10; i++) { const x = xa + (xb - xa) * i / 10; rows.push([0.78, 1.06].map((z) => P(x, s * (hull.halfBeamAt(x / L, z) + off), z))); }
+        const m = loft(rows, mat, grp || root, false); m.castShadow = false; m.material.side = THREE.DoubleSide;
+        if (!grp) { m.userData.daylight = true; windows.push(m); }
+      }
     }
     // foredeck hatches
     for (const [xa, xb, ya, yb] of [[1.6, 2.4, -0.35, 0.35], [3.6, 4.2, -0.3, 0.3], [5.6, 6.2, -0.3, 0.3], [7.6, 8.2, -1.1, -0.5], [7.6, 8.2, 0.5, 1.1]]) {
       const z = (xa > 2.9 ? deckZ(xa, 0) + TRUNK.h * ramp((xa - TRUNK.x0) / 1.6) + 0.045 : deckZ(xa, 0) + 0.01);
-      box([xa, xb, ya, yb, z, z + 0.03], M.glass, gGear);
+      box([xa, xb, ya, yb, z, z + 0.03], M.hullglass, gGear);
     }
     // bowsprit and anchor roller
     tube(P(0.9, 0, hull.sheerZ(0.05) + 0.02), P(-RIGDIM.sprit, 0, hull.sheerZ(0) + 0.12), 0.09, 0.06, M.carbon, gGear);
@@ -374,6 +432,7 @@ export function buildYacht(variantKey) {
   // ------------------------------------------------------------- interior
   const gInt = G('interior');
   const labels = [];
+  for (const w of windows) gInt.add(w);
   {
     // procedural oak: grain streaks and plank joints drawn on a canvas
     const wood = (base, joint, planks, rep) => {
@@ -396,8 +455,9 @@ export function buildYacht(variantKey) {
       top: std({ color: 0xe9e6df, roughness: 0.3 }),
       tile: std({ color: 0xb9c3c7, roughness: 0.4 }),
     };
+    for (const k in F) F[k].name = 'int_' + k;
     M.sole.map = canvasOk ? wood('#b98c5c', 'rgba(60,40,20,0.55)', 4, 1 / 0.56) : null; M.sole.color.set(0xffffff);
-    const mats = { wall: F.white, bulkhead: F.white, locker: F.veneer, stair: F.veneer, table: F.veneer, pillow: F.linen, sofaBack: F.fabric, head: F.tile, wc: F.white };
+    const mats = { wall: F.white, bulkhead: F.veneer, locker: F.veneer, stair: F.veneer, table: F.veneer, pillow: F.linen, sofaBack: F.fabric, head: F.tile, wc: F.white };
     const matOf = (k) => mats[k] || (mats[k] = new THREE.MeshStandardMaterial({ color: KIND[k].c, roughness: 0.7, transparent: !!KIND[k].t, opacity: KIND[k].t || 1 }));
     // furniture with a little more than a block to it
     const furnish = (it, b, parent) => {
@@ -453,7 +513,7 @@ export function buildYacht(variantKey) {
       const hs = hull.halfSection(x / L, 20, 8), pts = [];
       for (let k = hs.length - 1; k >= 0; k--) pts.push(P(x, -hs[k][0] * 0.985, hs[k][1]));
       for (let k = 1; k < hs.length; k++) pts.push(P(x, hs[k][0] * 0.985, hs[k][1]));
-      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.035, 6, false), matOf('trunk')); gInt.add(m);
+      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.035, 6, false), matOf('trunk')); m.name = 'hoop'; gInt.add(m);
     }
   }
 

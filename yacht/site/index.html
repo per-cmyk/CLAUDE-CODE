@@ -81,6 +81,8 @@ section { padding: 44px 0 6px; }
 .gallery img { width: 100%; height: auto; display: block; background: #dfe5e8; }
 .gallery figcaption { padding: 9px 12px; font-size: 0.88rem; }
 .gallery figure:first-child { grid-column: 1 / -1; }
+.gallery.hd { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+@media (max-width: 420px) { .gallery.hd { grid-template-columns: 1fr; } }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 th, td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; white-space: normal; }
@@ -112,9 +114,9 @@ ul.tight li { margin-bottom: 0.45rem; }
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="kicker">Concept study · second iteration · December 2026</div>
+    <div class="kicker">Concept study · third iteration · December 2026</div>
     <h1>GARM 58 deck saloon</h1>
-    <p class="lede">A 17.9 m aluminium fast cruiser for a round-the-world passage with two people sailing her: semi-scow bow, lifting keel, water ballast, a deck saloon at cockpit level, a hardtop over the cockpit and a rig with no running backstays. This version is almost four tonnes lighter than the first draft and markedly better upwind. Worked up from your KM Yachtbuilders brief, the Cigale 15 and Pogo 50 material in your mail, and a velocity prediction model calibrated against the Cigale polar.</p>
+    <p class="lede">A 17.9 m aluminium fast cruiser for a round-the-world passage with two people sailing her: semi-scow bow, lifting keel, water ballast, a deck saloon at cockpit level, a hardtop over the cockpit and a rig with no running backstays. This round answers seven questions: how she compares upwind, what the water ballast is worth, heating and cooling, what a larger budget buys, the forward windows, deck safety, and what to take from Swan and from Garcia. Worked up from your KM Yachtbuilders brief, the Cigale 15 and Pogo 50 material in your mail, and a velocity prediction model calibrated against the Cigale polar.</p>
     <div class="figs" id="figs"></div>
   </header>
 
@@ -130,27 +132,123 @@ ul.tight li { margin-bottom: 0.45rem; }
   </div>
 
   <section>
-    <h2>Interior, area by area</h2>
-    <p class="sub">Cutaway renders with the deck lifted off and the near side removed. The same views are live in the 3D model above under “Cutaway”, where you can orbit each one.</p>
-    <div class="gallery" id="gallery"></div>
-  </section>
-
-  <section>
-    <h2>What the study says</h2>
+    <h2>Your questions, answered</h2>
     <div class="verdict"><ul id="verdict"></ul></div>
   </section>
 
   <section>
+    <h2>Walk-around film</h2>
+    <p class="sub">Two and a half minutes: around her under sail, along the deck into the cockpit, through the deck saloon, down to the owner’s suite, then the guest and crew cabins as cutaways.</p>
+    <video controls playsinline preload="metadata" poster="./renders/hd/ext-stern.jpg" style="width:100%;height:auto;display:block;border-radius:4px;background:#000" aria-label="Walk-around film of the exterior and interior"><source src="./renders/walkaround.mp4" type="video/mp4"></video>
+  </section>
+
+  <section>
+    <h2>Pictures</h2>
+    <p class="sub">Ray-traced stills from eye height, with the sun and sky as the only light besides the cabin LEDs. They show volumes, sightlines and materials at concept level; the joinery is blocked in, not detailed.</p>
+    <div class="gallery hd" id="hd"></div>
+    <h3 style="margin-top:26px">Cutaways, area by area</h3>
+    <p class="sub">Deck lifted off and the near side removed. The same views are live in the 3D model above under “Cutaway”.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section>
+    <h2>Upwind against other boats of her size</h2>
+    <p class="sub">Bars are every boat run through the same model from its published dimensions, so they compare like with like. Diamonds are published figures where I found one: a rating certificate or a magazine test. Hover either for the source.</p>
+    <div class="card chart"><div class="legend"><span><i style="--c:var(--s3)"></i>Same model, from published dimensions</span><span>◆ Published certificate or test</span></div><div id="fleetchart"></div>
+      <p class="note">The model is hard on heavy, deep-bodied boats: it puts the Swan 58 at 5.4 where her certificate says 6.5. It matches the Pogo 50, and it was calibrated on the Cigale 15, which is the closest type to this boat. So read this boat’s bar against the others’ diamonds: she is in the Swan 65 and Pogo 50 group, a little ahead of the Swan 58, and more than a knot ahead of the explorers.</p></div>
+    <div class="card scroll" style="margin-top:18px"><table id="fleet"></table>
+      <p class="note" style="margin-top:10px">Why she is there: 3.9 m of draft against 2.4–2.7 m on the production cruisers, a sail area to displacement ratio near 30 against 18–25, and water ballast. Where she is not: under 10 knots of wind the narrower Swans point higher and carry less wetted surface, and their published figures beat her model figure. In a short steep sea the fine-bowed boats will also be kinder.</p></div>
+  </section>
+
+  <section>
+    <h2>Dropping the water ballast</h2>
+    <p class="sub">The same boat run three ways: as drawn, with the tanks left out, and with the tanks left out and 800 kg added to the bulb instead.</p>
+    <div class="grid2">
+      <div class="card scroll"><table id="wb"></table></div>
+      <div class="card" id="wbtext"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the larger budget buys</h2>
+    <p class="sub">Heating and cooling, the safety structures and the windscreen add weight. Four further savings pay it back, so she ends up slightly lighter than before.</p>
+    <div class="grid2">
+      <div class="card scroll"><table id="smart"></table></div>
+      <div class="card"><h3>Heating and air conditioning</h3><ul class="tight">
+        <li><b>Cooling:</b> three reverse-cycle heat pumps (owner, saloon, guest and crew), about 10 kW in total, with variable-speed compressors on 48 V. The saloon glazing sets the size, so the eyebrow and a solar-control coating on the glass are part of the system.</li>
+        <li><b>Heating:</b> a 10 kW diesel hydronic boiler feeding fan coils in each cabin, towel rails, the windscreen demister and the hot-water tank. The heat pumps also heat, down to about 5°C sea temperature.</li>
+        <li><b>Power:</b> the owner’s cabin overnight takes 4–5 kWh, which a 30 kWh lithium bank and 2 kW of solar on the hardtop carry without a generator. Cooling the whole boat at anchor all day needs shore power or the engine’s second alternator for an hour or two.</li>
+        <li><b>In the hull:</b> insulated to the waterline with no bare frames showing inside. Aluminium boats sweat without it.</li></ul>
+        <h3 style="margin-top:18px">Worth pricing next</h3><ul class="tight">
+        <li>Two hydrogenerators on the transom: about €20k, and on passage they carry the pilot, fridge and electronics.</li>
+        <li>A second, independent autopilot drive and computer: about €15k. For two people this is the most valuable spare aboard.</li>
+        <li>Forward-looking sonar and a thermal camera on the mast: about €25k. With an aluminium hull and a lifting keel they change where you can go.</li></ul>
+        <p class="note">These three are not in the weight or cost totals.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Forward-facing windows</h2>
+    <div class="grid2">
+      <div class="card"><h3>Worth it?</h3><p>Yes. Without them the deck saloon is a room with side views and the watch is kept outside or at a screen. With them, the nav seat sees from bow to both quarters and one person can keep a night watch dry, which on a two-handed passage matters more than a few kilos.</p>
+        <dl class="spec"><dt>Cost</dt><dd>About €32k: three panes of heated laminated glass, two pantograph wipers with washers, the eyebrow</dd>
+        <dt>Weight</dt><dd>About 55 kg more than a solid coachroof front, 2.6 m above the waterline</dd>
+        <dt>Performance</dt><dd>Small. The house height is set by headroom, not by the glass. A more upright screen adds frontal area that I estimate at under 1% of upwind VMG; I have not modelled it separately.</dd></dl></div>
+      <div class="card"><h3>What makes them work offshore</h3><ul class="tight">
+        <li><b>Rake.</b> Garcia and Boréal lean the glass forward at the top. It kills reflections of the instruments at night, sheds rain and spray, and shades itself from a high sun. A sleek aft-raked screen looks faster and has less windage, but reflects the saloon at night. The 3D model still shows the aft-raked screen of the first draft. I would steepen it to near vertical under a 250 mm eyebrow, and try both in a mock-up before committing.</li>
+        <li><b>Strength.</b> Three small panes between structural mullions, not one wide one. Glass sized for green water, bonded and mechanically retained, with fittings for storm boards on the outside.</li>
+        <li><b>Seeing through it.</b> Heated glass and a demister off the heating loop, wipers on the two outer panes, a freshwater wash. A hydrophobic coating does most of the work at sea.</li>
+        <li><b>Heat.</b> Forward glass is the largest heat gain in the boat in the tropics. The eyebrow, a solar-control coating and external mesh covers at anchor keep the air conditioning small.</li>
+        <li><b>Sightline.</b> The nav seat has to be high enough to see the water over the bow, and the staysail foot cut high enough to see under. Both are to check on the designer’s drawings.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Deck safety</h2>
+    <div class="grid2">
+      <div class="card"><ul class="tight">
+        <li><b>Solid top rail</b> in 32 mm tube from the mast aft, where people work and walk, on 780 mm stanchions. Wire forward of the mast to save weight and windage. The rule minimum is 600 mm.</li>
+        <li><b>Toe rail 120 mm high</b> all round, welded, part of the hull.</li>
+        <li><b>Pulpit and pushpit</b> in welded tube, the pushpit with a gated walk-through to the stern platform.</li>
+        <li><b>Granny bars</b> each side of the mast, at hip height, to lean into while reefing or clearing a halyard.</li>
+        <li><b>Handrails</b> along both edges of the saloon roof and the trunk forward of it, so there is a hand-hold on the inboard side all the way to the mast.</li>
+        <li><b>Hardtop grab rails</b> on its underside and aft edge, and posts each side of the saloon door.</li>
+        <li><b>Helm hoops</b> behind each wheel.</li>
+        <li><b>Jackstays inboard</b>, on the trunk rather than the side deck, so a short tether stops you before the rail. Clip points at the door, each helm and the mast.</li></ul></div>
+      <div class="card"><h3>Still to draw</h3><ul class="tight">
+        <li>A watertight saloon door with a 300 mm sill, as on the Boréal and Garcia. It also adds to the vanishing stability figure.</li>
+        <li>A recovery ladder that can be reached from the water, and a sling point on the hardtop arch.</li>
+        <li>Liferaft stowage in the transom, launchable by one person.</li>
+        <li>Non-slip pattern and deck lighting on the side decks.</li></ul>
+        <p class="note">Weight for the structures drawn: 115 kg, about €38k. The items still to draw would add roughly 60 kg.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Swan, Garcia and the others: what to take from each</h2>
+    <p class="sub">Two schools. The Swans and the Pogo are built to sail; the Garcia, Boréal and Bestevaer are built to survive and to live in. This boat tries to be the first with the habits of the second.</p>
+    <div class="card scroll"><table id="best"><thead><tr><th>From</th><th style="text-align:left">What they do well</th><th style="text-align:left">In this boat</th></tr></thead><tbody>
+      <tr><td><b>Swan 58 and 65</b><br><span class="note">GRP, 25–27 t</span></td><td style="text-align:left;white-space:normal">Clean flush deck with every line led aft under covers. Twin wheels close to the winches. Sail locker and crew cabin in the bow. Deep T-keel options. Finish.</td><td style="text-align:left;white-space:normal"><b>Taken:</b> lines aft to two winch pairs at the helms, flush hatches, forepeak sail locker, deep draft. <b>Left out:</b> the tender garage, which costs about 300 kg in the stern and an open transom; the 610 mm guardrails; the teak deck.</td></tr>
+      <tr><td><b>Garcia Exploration 52 and 60</b><br><span class="note">Aluminium, 19–35 t</span></td><td style="text-align:left;white-space:normal">Inside watch station with a 270° view through reverse-raked glass. Watertight companionway door and bulkheads fore and aft. Twin rudders on skegs with sacrificial tips. Tanks and chain low and central. Thick insulation, double glazing.</td><td style="text-align:left;white-space:normal"><b>Taken:</b> the forward-facing watch station, watertight bulkheads, heavy items under the saloon, insulation to the waterline. <b>To add:</b> the watertight door; a steeper windscreen; double glazing in the saloon; rudder tips designed to break off. <b>Left out:</b> the centreboard and the displacement. A lifting bulb keel gives the shallow draft without giving up a knot and a half to windward.</td></tr>
+      <tr><td><b>Boréal 55</b><br><span class="note">Aluminium</span></td><td style="text-align:left;white-space:normal">Doghouse you can stand a watch in. Collision bulkhead well aft of the stem. Anchor chain stowed at the foot of the mast. Granny bars. No metal showing inside.</td><td style="text-align:left;white-space:normal"><b>Taken:</b> granny bars, collision bulkhead, no thermal bridges. <b>To add:</b> a chain pipe leading aft to a locker by the mast, which moves 250 kg out of the bow. <b>Left out:</b> the small doghouse, since the deck saloon does the job.</td></tr>
+      <tr><td><b>Bestevaer 56ST</b><br><span class="note">Aluminium, 21 t</span></td><td style="text-align:left;white-space:normal">Bare aluminium topsides. Low pilothouse. Lifting keel. Water ballast offered.</td><td style="text-align:left;white-space:normal"><b>Taken:</b> all four. This is the nearest existing boat in concept; she is lighter, beamier aft and carries a third more sail for her weight.</td></tr>
+      <tr><td><b>Oyster 595</b><br><span class="note">GRP, 31 t</span></td><td style="text-align:left;white-space:normal">Flush-bonded saloon glazing. Large hull windows in the cabins. Rudder blades designed to shear, with watertight compartments round the stocks.</td><td style="text-align:left;white-space:normal"><b>Taken:</b> hull windows in the owner’s, guest and crew cabins, flush glazing. <b>To add:</b> watertight boxes round both rudder stocks.</td></tr>
+      <tr><td><b>Pogo 50</b><br><span class="note">Infused GRP, 9 t</span></td><td style="text-align:left;white-space:normal">Wide, light and simple. No backstay or runners. Twin rudders. Planes under gennaker. Foam buoyancy.</td><td style="text-align:left;white-space:normal"><b>Taken:</b> the hull form family, the rig, the twin rudders. <b>Left out:</b> foam buoyancy, which cannot float 17 t; three watertight zones do that job instead. And the bare interior.</td></tr>
+    </tbody></table></div>
+    <p class="note" style="margin-top:10px">The items marked “to add” are not yet in the 3D model or the weight table. Together they are roughly 100 kg.</p>
+  </section>
+
+  <section>
     <h2>Lighter: the weight strategy</h2>
-    <p class="sub">Six versions of the semi-scow, from the first draft to a carbon hull, each run through the same model. The second iteration is the one I would take forward.</p>
+    <p class="sub">Seven versions of the semi-scow, from the first draft to a carbon hull, each run through the same model. The third iteration is the current boat.</p>
     <div class="card scroll"><table id="tiers"></table></div>
     <div class="grid2" style="margin-top:18px">
-      <div class="card"><h3>The six versions</h3><dl class="spec" id="tiernote"></dl></div>
+      <div class="card"><h3>The seven versions</h3><dl class="spec" id="tiernote"></dl></div>
       <div class="card chart"><h3>Reaching speed on flat water</h3><div class="legend" id="rleg"></div><div id="reach"></div>
         <p class="note">Best speed at any angle between 100° and 150°. The dotted vertical is your 18 knots. Above the green line the hull is planing rather than pushing its wave.</p></div>
     </div>
     <div class="card scroll" style="margin-top:18px"><h3>Lighter materials, ranked by value</h3>
-      <p class="note">Every change from the first draft to the lean aluminium boat, cheapest kilo first. Costs are my estimates.</p>
+      <p class="note">Every change from the first draft to the lean aluminium boat of the second iteration, cheapest kilo first. Costs are my estimates.</p>
       <table id="measures"></table></div>
     <div class="card" style="margin-top:18px"><h3>Where the upwind gain comes from</h3><div id="upwind"></div></div>
   </section>
@@ -208,7 +306,7 @@ ul.tight li { margin-bottom: 0.45rem; }
         <li><b>Deck saloon and hardtop:</b> carbon/foam sandwich bonded to an aluminium coaming. It saves about 350 kg high up against an all-aluminium house and lets the pillars be slim.</li>
         <li><b>Interior:</b> Nomex-honeycomb panels skinned in 0.5 mm oak veneer on carbon framing, fabric locker fronts, honeycomb soles, composite heads modules. Budgeted at 1,300 kg, less than half the weight of plywood joinery.</li>
         <li><b>Insulation:</b> aerogel blanket and closed-cell foam above the waterline, which keeps her usable in high latitudes and quiet below.</li>
-        <li><b>Topsides:</b> bare brushed aluminium (the 3D model still shows the painted first draft). No filler, no paint: 250 kg and €60k saved.</li>
+        <li><b>Topsides:</b> bare brushed aluminium. No filler, no paint: 250 kg and €60k saved.</li>
       </ul></div>
     </div>
   </section>
@@ -229,7 +327,7 @@ ul.tight li { margin-bottom: 0.45rem; }
 
   <section>
     <h2>Weight</h2>
-    <p class="sub">Second iteration, itemised. Shell weights come from the plated area of the 3D hull; the rest are estimates checked against the Cigale 15 (12.5 t light at 15.2 m) and the Pegasus 67 (20.5 t at 20.5 m).</p>
+    <p class="sub">Third iteration, itemised. Shell weights come from the plated area of the 3D hull; the rest are estimates checked against the Cigale 15 (12.5 t light at 15.2 m) and the Pegasus 67 (20.5 t at 20.5 m).</p>
     <div class="card" id="weights"></div>
   </section>
 
@@ -258,7 +356,7 @@ ul.tight li { margin-bottom: 0.45rem; }
 
   <footer>
     <p>This is an independent concept study in the spirit of current offshore design, to take to a naval architect. It is not the work of Sam Manuard or any design office or yard, and none of the numbers are a guarantee of performance.</p>
-    <p>Sources: your KM Yachtbuilders design brief; Alubat Cigale 15 specification and Finot-Conq VPP; Pogo 50 and Pegasus 67 specifications; Palanad 4 sail dimensions for the mainsail proportions.</p>
+    <p>Sources: your KM Yachtbuilders design brief; Alubat Cigale 15 specification and Finot-Conq VPP; Pogo 50 and Pegasus 67 specifications; Palanad 4 sail dimensions for the mainsail proportions. Reference-fleet dimensions and test figures for the Swan 58 and 65, Garcia Exploration 52 and 60, Boréal 55, Bestevaer 56ST, Oyster 595 and Hallberg-Rassy 57 are from search extracts of builder pages and magazine tests, not checked against the originals.</p>
   </footer>
 </div>
 <script type="module" src="./js/app.js"></script>

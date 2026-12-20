@@ -79,19 +79,20 @@ export function createViewer(host, labelHost) {
   function applyMode() {
     if (!yacht) return;
     const g = yacht.groups, M = yacht.materials;
-    const ext = mode === 'exterior', xr = mode === 'xray', cut = mode === 'cutaway', int = mode === 'interior' || cut;
+    const walk = mode === 'walk', ext = mode === 'exterior' || walk, xr = mode === 'xray', cut = mode === 'cutaway', int = mode === 'interior' || cut;
     for (const k of ['topsides', 'antifoul', 'stripe', 'transom']) M[k].visible = !cut;
     g.appendages.visible = !cut; sky.visible = !cut; scene.background = cut ? studio : null;
     renderer.clippingPlanes = cut && area ? area.planes : [];
     g.deck.visible = g.house.visible = g.gear.visible = !int;
     g.rig.visible = !int; g.sails.visible = opts.sails && ext;
-    g.interior.visible = !ext;
+    g.interior.visible = !ext || walk;
     water.visible = !int;
     for (const k of ['topsides', 'antifoul', 'stripe', 'transom', 'deck', 'house']) {
       M[k].transparent = xr; M[k].opacity = xr ? 0.16 : 1; M[k].depthWrite = !xr; M[k].needsUpdate = true;
     }
     M.inner.visible = !xr;
-    M.glass.opacity = xr ? 0.12 : 0.82;
+    M.glass.opacity = xr ? 0.12 : walk ? 0.3 : 0.82;
+    M.hullglass.opacity = xr ? 0.12 : 0.9; M.hullglass.transparent = true;
     yacht.keel.position.y = opts.keelUp ? 1.65 : 0;
     renderLabels(true);
   }
@@ -151,6 +152,12 @@ export function createViewer(host, labelHost) {
   resize(); setVariant(variant); setView('bow', true); tick();
   return {
     setVariant, setView, setArea,
+    // scripted camera for renders and the walk-through film
+    pose(p, t, fov) { state.goal = null; camera.position.set(...p); controls.target.set(...t); if (fov) { camera.fov = fov; camera.updateProjectionMatrix(); } controls.update(); },
+    get yacht() { return yacht; },
+    cameraState() { return { p: camera.position.toArray(), t: controls.target.toArray() }; },
+    // rotate a saved view about the vertical through its target, by degrees
+    spin(base, deg, zoom = 1) { const o = new THREE.Vector3(...base.p).sub(new THREE.Vector3(...base.t)).multiplyScalar(zoom).applyAxisAngle(new THREE.Vector3(0, 1, 0), deg * Math.PI / 180); camera.position.set(...base.t).add(o); controls.target.set(...base.t); controls.update(); },
     snap() { if (state.goal) { camera.position.copy(state.goal.p); controls.target.copy(state.goal.t); state.goal = null; } },
     setMode(m) { mode = m; applyMode(); },
     setOption(k, v) { opts[k] = v; applyMode(); },
