@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Hold Fast</title>
-<meta name="claude:search" content="Hold Fast is a one-finger arcade game seen from above the sea. A small boat sails by itself while you drag a round tug to shove crates, icebergs, cargo ships, whales, oil platforms and mines out of its way. The sea changes colour as you pass through seven named stretches and the distance in metres is your score. A protect-the-vessel, push-the-obstacles survival game for phone or mouse.">
+<meta name="claude:search" content="Hold Fast is a one-finger arcade game seen from above the sea. A small boat sails by itself while you drag a round tug to shove crates, icebergs, cargo ships, whales, oil platforms and mines out of its way. Heavy things resist, ramming at speed hits harder, and cross tides, wind gusts and swells push everything around. The sea changes colour as you pass through seven named stretches and the distance in metres is your score. A protect-the-vessel, push-the-obstacles survival game for phone or mouse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=Saira+Stencil+One&display=swap" rel="stylesheet">
 <style>
@@ -53,6 +53,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 #dist { font-family: var(--display); font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
 #dist small { font-size: 18px; margin-left: 4px; }
 #seaName { font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; opacity: .9; }
+#wx { font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-top: 2px; min-height: 18px; color: var(--foam); }
 #right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 #best { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
 #mute {
@@ -103,6 +104,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
     <div>
       <div id="dist">0<small>m</small></div>
       <div id="seaName">Harbour Mouth</div>
+      <div id="wx"></div>
     </div>
     <div id="right">
       <button id="mute" type="button" aria-pressed="false">Sound on</button>
@@ -153,13 +155,13 @@ addEventListener('resize', resize);
 // ---------- seas: each stretch has its own water and its own traffic ----------
 const SEA_LEN = 3000; // px of travel, shown as 300 m
 const SEAS = [
-  { name: 'Harbour Mouth', a: '#3fb7bd', b: '#1c8ba3', mix: { flotsam: 5, containers: 2, wall: 2 } },
-  { name: 'Shipping Lane', a: '#2f8fc4', b: '#1b5f9c', mix: { ship: 4, cross: 3, containers: 3, flotsam: 1 } },
-  { name: 'Whale Road',    a: '#1f6fa8', b: '#123f7a', mix: { whale: 5, flotsam: 2, ship: 1 } },
-  { name: 'Oil Field',     a: '#c58a5a', b: '#5d5f7c', mix: { platform: 4, wall: 2, flotsam: 2, cross: 1 } },
-  { name: 'Ice Edge',      a: '#9fd3e6', b: '#4f9cc4', mix: { bergs: 6, whale: 1, flotsam: 1 } },
-  { name: 'Mine Belt',     a: '#1d3a5c', b: '#0b1c33', mix: { mines: 5, ship: 2, flotsam: 1 } },
-  { name: 'The Long Haul', a: '#2a5a6e', b: '#0f2b3d', mix: { flotsam: 2, containers: 1, wall: 2, ship: 2, cross: 2, whale: 2, platform: 2, bergs: 2, mines: 2 } },
+  { name: 'Harbour Mouth', a: '#3fb7bd', b: '#1c8ba3', tide: 0, wind: 0, swell: 0, mix: { flotsam: 5, containers: 2, wall: 2 } },
+  { name: 'Shipping Lane', a: '#2f8fc4', b: '#1b5f9c', tide: 40, wind: 0, swell: 0, mix: { ship: 4, cross: 3, containers: 3, flotsam: 1 } },
+  { name: 'Whale Road',    a: '#1f6fa8', b: '#123f7a', tide: 20, wind: 0, swell: 150, mix: { whale: 5, flotsam: 2, ship: 1 } },
+  { name: 'Oil Field',     a: '#c58a5a', b: '#5d5f7c', tide: 0, wind: 280, swell: 0, mix: { platform: 4, wall: 2, flotsam: 2, cross: 1 } },
+  { name: 'Ice Edge',      a: '#9fd3e6', b: '#4f9cc4', tide: 65, wind: 190, swell: 0, mix: { bergs: 6, whale: 1, flotsam: 1 } },
+  { name: 'Mine Belt',     a: '#1d3a5c', b: '#0b1c33', tide: 45, wind: 0, swell: 190, mix: { mines: 5, ship: 2, flotsam: 1 } },
+  { name: 'The Long Haul', a: '#2a5a6e', b: '#0f2b3d', tide: 70, wind: 300, swell: 210, mix: { flotsam: 2, containers: 1, wall: 2, ship: 2, cross: 2, whale: 2, platform: 2, bergs: 2, mines: 2 } },
 ];
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 SEAS.forEach(s => { s.ca = hex(s.a); s.cb = hex(s.b); });
@@ -172,25 +174,28 @@ let dist = 0, nextSpawn = 0, seaIdx = 0, time = 0, sinkT = 0, shake = 0, paused 
 let best = 0;
 try { best = +localStorage.getItem('holdfast.best') || 0; } catch (e) {}
 const boat = { x: W / 2, y: 520, cs: [{ x: 0, y: -20, r: 9 }, { x: 0, y: -2, r: 12 }, { x: 0, y: 17, r: 12 }] };
-const tug = { x: W / 2, y: 400, vx: 0, vy: 0, w: 0, r: 24, im: 1 / 2, iI: 0, tx: W / 2, ty: 400, spin: 0 };
-let bodies = [], parts = [], glints = [];
+const tug = { x: W / 2, y: 400, vx: 0, vy: 0, w: 0, r: 24, im: 1 / 5, iI: 0, tx: W / 2, ty: 400, spin: 0 };
+let bodies = [], parts = [], glints = [], streaks = [], fronts = [];
+// weather: a cross tide that carries everything sideways, gusts that catch light things, and swells that surge down the sea
+const env = { tide: 0, wind: 0, windTo: 0, gustT: 3, swellT: 4, lift: 0 };
+const tideAt = y => env.tide * Math.sin(time * .35 + y * .005);
 
 // ---------- obstacle definitions ----------
 const DEFS = {
-  crate:     { m: 1,   drag: 1.6, cs: () => [{ x: 0, y: 0, r: 13 }] },
-  barrel:    { m: 1,   drag: 1.6, cs: () => [{ x: 0, y: 0, r: 12 }] },
-  container: { m: 2.5, drag: 1.6, cs: () => [{ x: -12, y: 0, r: 12 }, { x: 12, y: 0, r: 12 }] },
-  berg:      { drag: 1.3, cs: o => [{ x: 0, y: 0, r: o.r * 0.92 }] },
-  ship:      { m: 30,  drag: 0.8, cs: () => [{ x: -56, y: 0, r: 20 }, { x: -19, y: 0, r: 20 }, { x: 19, y: 0, r: 20 }, { x: 54, y: 0, r: 17 }] },
-  whale:     { m: 45,  drag: 0.8, cs: () => [{ x: 34, y: 0, r: 20 }, { x: 4, y: 0, r: 20 }, { x: -26, y: 0, r: 13 }, { x: -56, y: 0, r: 11 }] },
-  platform:  { m: 160, drag: 1.2, cs: () => [{ x: -22, y: -22, r: 26 }, { x: 22, y: -22, r: 26 }, { x: -22, y: 22, r: 26 }, { x: 22, y: 22, r: 26 }] },
-  mine:      { m: 1.5, drag: 1.4, cs: () => [{ x: 0, y: 0, r: 14 }] },
+  crate:     { m: 1.5, drag: 1.6,  wind: .9,  surf: 1,   cs: () => [{ x: 0, y: 0, r: 13 }] },
+  barrel:    { m: 2,   drag: 1.5,  wind: .8,  surf: 1,   cs: () => [{ x: 0, y: 0, r: 12 }] },
+  container: { m: 5,   drag: 1.2,  wind: 1,   surf: .8,  cs: () => [{ x: -12, y: 0, r: 12 }, { x: 12, y: 0, r: 12 }] },
+  berg:      { den: .02, drag: .9, wind: .35, surf: .5,  cs: o => [{ x: 0, y: 0, r: o.r * 0.92 }] },
+  ship:      { m: 80,  drag: .6,   wind: .25, surf: .3,  cs: () => [{ x: -56, y: 0, r: 20 }, { x: -19, y: 0, r: 20 }, { x: 19, y: 0, r: 20 }, { x: 54, y: 0, r: 17 }] },
+  whale:     { m: 110, drag: .6,   wind: .03, surf: .2,  cs: () => [{ x: 34, y: 0, r: 20 }, { x: 4, y: 0, r: 20 }, { x: -26, y: 0, r: 13 }, { x: -56, y: 0, r: 11 }] },
+  platform:  { m: 380, drag: .45,  wind: 0,   surf: .08, cs: () => [{ x: -22, y: -22, r: 26 }, { x: 22, y: -22, r: 26 }, { x: -22, y: 22, r: 26 }, { x: 22, y: 22, r: 26 }] },
+  mine:      { m: 2.5, drag: 1.3,  wind: .3,  surf: .9,  cs: () => [{ x: 0, y: 0, r: 14 }] },
 };
 const PAINT = ['#d8442f', '#2d6fb5', '#e8b730', '#3c9a5f', '#8a5a9c', '#e07b39'];
 
 function add(type, x, y, o = {}) {
   const d = DEFS[type];
-  const b = Object.assign({ type, x, y, a: 0, vx: 0, vy: S, w: 0, tvx: 0, tvy: 0, deep: 0, age: 0, fuse: -1, drag: d.drag, col: pick(PAINT) }, o);
+  const b = Object.assign({ type, x, y, a: 0, vx: 0, vy: S, w: 0, tvx: 0, tvy: 0, deep: 0, age: 0, fuse: -1, lift: 0, drag: d.drag, wind: d.wind, surf: d.surf, col: pick(PAINT) }, o);
   b.cs = d.cs(b);
   let m = 0, I = 0, R = 0;
   for (const c of b.cs) {
@@ -198,7 +203,7 @@ function add(type, x, y, o = {}) {
     m += cm; I += cm * (c.r * c.r / 2 + c.x * c.x + c.y * c.y);
     R = Math.max(R, Math.hypot(c.x, c.y) + c.r);
   }
-  b.m = d.m || m * 0.01;
+  b.m = d.m || m * d.den;
   b.im = 1 / b.m; b.iI = 1 / (I * b.m / m); b.R = R;
   b.wx = b.cs.map(() => 0); b.wy = b.cs.map(() => 0);
   b.vx += b.tvx; b.vy += b.tvy;
@@ -312,7 +317,7 @@ function foam(x, y, n, sp, col = '#eafafa') {
 
 // ---------- physics ----------
 // Circle against circle between two rigid things; returns the impulse so callers can react.
-function hit(A, ax, ay, ar, B, bx, by, br) {
+function hit(A, ax, ay, ar, B, bx, by, br, ram) {
   const dx = bx - ax, dy = by - ay, rr = ar + br, d2 = dx * dx + dy * dy;
   if (d2 >= rr * rr) return 0;
   const d = Math.sqrt(d2) || .001, nx = dx / d, ny = dy / d, pen = rr - d;
@@ -324,14 +329,14 @@ function hit(A, ax, ay, ar, B, bx, by, br) {
   const k = A.im + B.im + ran * ran * A.iI + rbn * rbn * B.iI;
   let j = .0001;
   if (vn < 0) {
-    j = -1.15 * vn / k;
+    j = -(ram ? 1.2 + Math.min(1.8, -vn / 450) : 1.15) * vn / k;
     A.vx -= j * nx * A.im; A.vy -= j * ny * A.im; A.w -= j * ran * A.iI;
     B.vx += j * nx * B.im; B.vy += j * ny * B.im; B.w += j * rbn * B.iI;
   }
   const c = pen * .6 / (A.im + B.im);
   A.x -= nx * c * A.im; A.y -= ny * c * A.im;
   B.x += nx * c * B.im; B.y += ny * c * B.im;
-  if (j > 60 && Math.random() < .5) foam(px, py, 2, 60);
+  if (j > 60 && Math.random() < .5) foam(px, py, 2 + Math.min(10, j / 400) | 0, 60 + Math.min(200, j / 12));
   return j;
 }
 const angd = (a, b) => { let d = (a - b) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; };
@@ -351,7 +356,7 @@ function explode(b) {
     if (o === b || o.deep > 0) continue;
     const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy) || 1;
     if (d < 180) {
-      const f = (1 - d / 180) * 900 * Math.min(1, 6 * o.im + .15);
+      const f = (1 - d / 180) * 900 * Math.min(1, 9 * o.im + .12);
       o.vx += dx / d * f; o.vy += dy / d * f; o.w += rand(-3, 3) * Math.min(1, o.im);
       if (o.type === 'mine' && d < 120) o.fuse = o.fuse < 0 ? .18 : Math.min(o.fuse, .18);
     }
@@ -362,13 +367,13 @@ function explode(b) {
 function step(h) {
   // tug: a stiff spring to the finger, so heavy things push back
   if (state === 'play') {
-    tug.vx += ((tug.tx - tug.x) * 2500 - tug.vx * 100) * h;
-    tug.vy += ((tug.ty - tug.y) * 2500 - tug.vy * 100) * h;
+    tug.vx += ((tug.tx - tug.x) * 1400 - tug.vx * 75) * h;
+    tug.vy += ((tug.ty - tug.y) * 1400 - tug.vy * 75) * h;
   } else { tug.vx *= .9; tug.vy *= .9; }
 
   for (const b of bodies) {
     const f = 1 - Math.exp(-b.drag * h);
-    b.vx += (b.tvx - b.vx) * f; b.vy += (S + b.tvy - b.vy) * f;
+    b.vx += (tideAt(b.y) + b.tvx - b.vx) * f + env.wind * b.wind * h; b.vy += (S + b.tvy - b.vy) * f;
     b.w *= Math.exp(-2 * h);
     if (b.ha !== undefined) b.w += angd(b.ha, b.a) * 3 * h;
     place(b);
@@ -379,8 +384,12 @@ function step(h) {
     // against the tug
     if (Math.abs(A.x - tug.x) < A.R + tug.r && Math.abs(A.y - tug.y) < A.R + tug.r) {
       for (let p = 0; p < A.cs.length; p++) {
-        const j = hit(tug, tug.x, tug.y, tug.r, A, A.wx[p], A.wy[p], A.cs[p].r);
-        if (j) { if (A.type === 'mine' && A.fuse < 0) A.fuse = .9; if (j > 40) thud(j, A.m > 20); }
+        const j = hit(tug, tug.x, tug.y, tug.r, A, A.wx[p], A.wy[p], A.cs[p].r, true);
+        if (j) {
+          if (A.type === 'mine' && A.fuse < 0) A.fuse = .9;
+          if (j > 40) thud(j, A.m > 20);
+          if (j > 2500 && !reduceMotion) shake = Math.max(shake, Math.min(7, j / 900));
+        }
       }
     }
     // against each other
@@ -413,6 +422,54 @@ function step(h) {
   }
 }
 
+function weather(dt) {
+  const sea = SEAS[seaIdx], on = state === 'play' ? 1 : 0;
+  const grow = 1 + Math.max(0, dist - SEA_LEN * 6) / 12000;   // the Long Haul keeps getting rougher
+  env.tide += (sea.tide * on * grow - env.tide) * Math.min(1, dt * .6);
+  // gusts: pick a new wind every few seconds, sometimes calm
+  env.gustT -= dt;
+  if (env.gustT <= 0) {
+    env.gustT = rand(3.5, 7);
+    const r = Math.random();
+    env.windTo = !sea.wind || !on || r < .25 ? 0 : (r < .62 ? -1 : 1) * sea.wind * grow * rand(.55, 1);
+    if (env.windTo) noise(1.6, .12, 1400);
+  }
+  if (!sea.wind || !on) env.windTo = 0;
+  env.wind += (env.windTo - env.wind) * Math.min(1, dt * 1.2);
+  for (const k of streaks) {
+    k.x += env.wind * 2.4 * k.z * dt;
+    if (k.x > W + 80) { k.x = -80; k.y = rand(0, H); } else if (k.x < -80) { k.x = W + 80; k.y = rand(0, H); }
+  }
+  // swells: a wave front runs down the sea and surges whatever it passes
+  env.swellT -= dt;
+  if (sea.swell && on && env.swellT <= 0) {
+    env.swellT = rand(4, 8) / Math.sqrt(grow);
+    fronts.push({ y: -60, slope: rand(-.35, .35), pow: sea.swell * grow * rand(.7, 1.1) });
+    noise(1.2, .1, 500);
+  }
+  for (const fr of fronts) {
+    const y0 = fr.y; fr.y += (S + 230) * dt;
+    const at = (x, y) => y + (x - W / 2) * fr.slope;
+    for (const b of bodies) {
+      if (b.deep > 0) continue;
+      if (at(b.x, y0) < b.y && at(b.x, fr.y) >= b.y) {
+        b.vy += fr.pow * b.surf; b.vx -= fr.slope * fr.pow * b.surf; b.w += rand(-1.5, 1.5) * b.surf; b.lift = 1;
+        if (b.surf > .4) foam(b.x, b.y, 4, 70);
+      }
+    }
+    if (at(tug.x, y0) < tug.y && at(tug.x, fr.y) >= tug.y) { tug.vy += fr.pow * .5; tug.lift = 1; }
+    if (at(boat.x, y0) < boat.y && at(boat.x, fr.y) >= boat.y) env.lift = 1;
+  }
+  fronts = fronts.filter(fr => fr.y < H + 160);
+  env.lift *= Math.exp(-3 * dt); tug.lift = (tug.lift || 0) * Math.exp(-3 * dt);
+  const wx = [];
+  if (sea.tide) wx.push('Cross tide');
+  if (sea.wind) wx.push(Math.abs(env.wind) > 40 ? (env.wind < 0 ? '\u25C0 Gust' : 'Gust \u25B6') : 'Gusts');
+  if (sea.swell) wx.push('Swell');
+  const txt = on ? wx.join(' \u00B7 ') || 'Calm' : '';
+  if (el('wx').textContent !== txt) el('wx').textContent = txt;
+}
+
 function update(dt) {
   time += dt;
   if (state === 'play') {
@@ -430,15 +487,16 @@ function update(dt) {
     if (sinkT > 1.5) gameOver();
   }
 
+  weather(dt);
   for (let i = 0; i < 4; i++) step(dt / 4);
 
   // keep the finger target close to the tug so it never winds up behind something heavy
   const ox = tug.tx - tug.x, oy = tug.ty - tug.y, od = Math.hypot(ox, oy);
-  if (od > 40) { tug.tx = tug.x + ox / od * 40; tug.ty = tug.y + oy / od * 40; }
+  if (od > 45) { tug.tx = tug.x + ox / od * 45; tug.ty = tug.y + oy / od * 45; }
   tug.spin += (tug.vx * .004 + .4) * dt;
 
   for (const b of bodies) {
-    b.age += dt;
+    b.age += dt; b.lift *= Math.exp(-3 * dt);
     if (b.deep > 0) {
       b.deep -= dt;
       if (b.deep <= 0) { foam(b.x, b.y, 30, 170); noise(.5, .25, 900); }
@@ -459,9 +517,13 @@ function update(dt) {
   // wake behind the boat
   if (state === 'play' && Math.random() < dt * 40)
     parts.push({ x: boat.x + rand(-9, 9), y: boat.y + 30, vx: rand(-22, 22), vy: 0, life: 0, max: 1.1, r: rand(2, 4.5), col: '#eafafa' });
-  for (const p of parts) { p.life += dt; p.x += p.vx * dt; p.y += (p.vy + S) * dt; p.vx *= 1 - 2 * dt; p.vy *= 1 - 2 * dt; }
+  for (const p of parts) { p.life += dt; p.x += (p.vx + tideAt(p.y)) * dt; p.y += (p.vy + S) * dt; p.vx *= 1 - 2 * dt; p.vy *= 1 - 2 * dt; }
   parts = parts.filter(p => p.life < p.max);
-  for (const g of glints) { g.y += S * g.z * dt; if (g.y > H + 20) { g.y = -20; g.x = rand(0, W); } }
+  for (const g of glints) {
+    g.y += S * g.z * dt; g.x += tideAt(g.y) * dt;
+    if (g.y > H + 20) { g.y = -20; g.x = rand(0, W); }
+    if (g.x < -30) g.x += W + 60; else if (g.x > W + 30) g.x -= W + 60;
+  }
   shake *= Math.exp(-8 * dt);
 }
 
@@ -553,7 +615,7 @@ function drawBoat() {
   if (state === 'sinking' || state === 'over') {
     const t = Math.min(1, sinkT / 1.4);
     k = 1 - t * .45; ctx.rotate(t * 1.1); ctx.globalAlpha = 1 - t;
-  } else ctx.rotate(Math.sin(time * 1.7) * .035);
+  } else { ctx.rotate(Math.sin(time * 1.7) * .035 + env.wind / 2400); k = 1 + env.lift * .12; }
   ctx.scale(k, k);
   ctx.fillStyle = 'rgba(5,25,40,.22)';
   ctx.beginPath(); ctx.ellipse(4, 4, 14, 34, 0, 0, TAU); ctx.fill();
@@ -570,6 +632,7 @@ function drawBoat() {
 function drawTug() {
   ctx.save();
   ctx.translate(tug.x, tug.y);
+  if (tug.lift > .02) ctx.scale(1 + tug.lift * .12, 1 + tug.lift * .12);
   ctx.fillStyle = 'rgba(5,25,40,.25)'; ctx.beginPath(); ctx.arc(4, 6, tug.r, 0, TAU); ctx.fill();
   ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, tug.r + 5 + Math.sin(time * 4) * 1.5, 0, TAU); ctx.stroke();
   ctx.rotate(tug.spin);
@@ -600,6 +663,12 @@ function draw() {
   }
   ctx.stroke(); ctx.lineCap = 'butt';
 
+  // swell fronts
+  for (const fr of fronts) {
+    const yl = fr.y - W / 2 * fr.slope, yr = fr.y + W / 2 * fr.slope, a = Math.min(1, fr.pow / 200);
+    const line = (off, w, al) => { ctx.strokeStyle = `rgba(255,255,255,${al * a})`; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(-10, yl + off); ctx.quadraticCurveTo(W / 2, fr.y + off + 16, W + 10, yr + off); ctx.stroke(); };
+    line(-26, 30, .07); line(-10, 14, .12); line(0, 4, .7); line(9, 2, .3);
+  }
   for (const b of bodies) place(b);
   // whales still under water
   for (const b of bodies) if (b.deep > 0) {
@@ -619,7 +688,9 @@ function draw() {
   ctx.globalAlpha = 1;
   for (const b of bodies) if (b.deep <= 0) shadow(b);
   for (const b of bodies) if (b.deep <= 0) {
-    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); DRAW[b.type](b); ctx.restore();
+    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a);
+    if (b.lift > .02) ctx.scale(1 + b.lift * .12, 1 + b.lift * .12);
+    DRAW[b.type](b); ctx.restore();
   }
   drawBoat();
   drawTug();
@@ -629,6 +700,13 @@ function draw() {
     ctx.beginPath(); ctx.arc(p.x, p.y, p.r + p.ring * k, 0, TAU); ctx.stroke();
   }
   ctx.globalAlpha = 1;
+  // wind streaks on top of everything
+  const wa = Math.min(.55, Math.abs(env.wind) / 320);
+  if (wa > .03) {
+    ctx.strokeStyle = `rgba(255,255,255,${wa})`; ctx.lineWidth = 1.5; ctx.lineCap = 'round'; ctx.beginPath();
+    for (const k of streaks) { ctx.moveTo(k.x, k.y); ctx.lineTo(k.x - Math.sign(env.wind) * k.l * (.4 + wa), k.y + 2); }
+    ctx.stroke(); ctx.lineCap = 'butt';
+  }
 }
 
 // ---------- flow ----------
@@ -654,6 +732,7 @@ function start() {
   audioInit();
   bodies = []; parts = [];
   S = 90; dist = 0; seaIdx = 0; nextSpawn = 160; sinkT = 0; shake = 0;
+  fronts = []; env.tide = env.wind = env.windTo = env.lift = 0; env.gustT = 2; env.swellT = 3;
   tug.x = tug.tx = W / 2; tug.y = tug.ty = boat.y - 120; tug.vx = tug.vy = 0;
   state = 'play';
   el('title').hidden = true; el('over').hidden = true;
@@ -727,6 +806,7 @@ document.addEventListener('visibilitychange', () => { paused = document.hidden; 
 
 // ---------- go ----------
 resize();
+for (let i = 0; i < 16; i++) streaks.push({ x: rand(-80, W + 80), y: rand(0, 900), l: rand(40, 110), z: rand(.7, 1.3) });
 for (let i = 0; i < 46; i++) glints.push({ x: rand(0, W), y: rand(0, 1000), l: rand(10, 26), z: rand(.75, 1), p: rand(0, TAU) });
 tug.y = tug.ty = boat.y - 120;
 titleScene();
