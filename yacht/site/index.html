@@ -76,6 +76,11 @@ section { padding: 44px 0 6px; }
 .hull p { font-size: 0.9rem; color: var(--muted); margin: 0; }
 .pick { font-size: 0.7rem; background: var(--accent); color: var(--accent-ink); padding: 2px 7px; border-radius: 3px; margin-left: 6px; vertical-align: middle; letter-spacing: 0.06em; }
 .scroll { overflow-x: auto; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.gallery img { width: 100%; height: auto; display: block; background: #dfe5e8; }
+.gallery figcaption { padding: 9px 12px; font-size: 0.88rem; }
+.gallery figure:first-child { grid-column: 1 / -1; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 th, td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; white-space: normal; }
@@ -107,9 +112,9 @@ ul.tight li { margin-bottom: 0.45rem; }
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="kicker">Concept study · December 2026</div>
+    <div class="kicker">Concept study · second iteration · December 2026</div>
     <h1>GARM 58 deck saloon</h1>
-    <p class="lede">A 17.9 m aluminium fast cruiser for a round-the-world passage with two people sailing her: semi-scow bow, lifting keel, a deck saloon at cockpit level, a hardtop over the cockpit and a rig with no running backstays. Worked up from your KM Yachtbuilders brief, the Cigale 15 and Pogo 50 material in your mail, and a velocity prediction model calibrated against the Cigale polar.</p>
+    <p class="lede">A 17.9 m aluminium fast cruiser for a round-the-world passage with two people sailing her: semi-scow bow, lifting keel, water ballast, a deck saloon at cockpit level, a hardtop over the cockpit and a rig with no running backstays. This version is almost four tonnes lighter than the first draft and markedly better upwind. Worked up from your KM Yachtbuilders brief, the Cigale 15 and Pogo 50 material in your mail, and a velocity prediction model calibrated against the Cigale polar.</p>
     <div class="figs" id="figs"></div>
   </header>
 
@@ -120,8 +125,15 @@ ul.tight li { margin-bottom: 0.45rem; }
       <button data-v="exterior" aria-pressed="true">Exterior</button><button data-v="xray">X-ray</button><button data-v="interior">Interior</button></div></div>
     <div class="grp"><span>Camera</span><div class="seg" id="c-view">
       <button data-v="bow">Bow</button><button data-v="profile">Profile</button><button data-v="stern">Stern</button><button data-v="cockpit">Cockpit</button><button data-v="top">Plan</button><button data-v="inside">Inside</button></div></div>
+    <div class="grp"><span>Cutaway</span><div class="seg" id="c-area"></div></div>
     <div class="grp"><button class="tog" id="t-sails" aria-pressed="true">Sails</button><button class="tog" id="t-keel" aria-pressed="false">Keel raised</button><button class="tog" id="t-labels" aria-pressed="true">Labels</button></div>
   </div>
+
+  <section>
+    <h2>Interior, area by area</h2>
+    <p class="sub">Cutaway renders with the deck lifted off and the near side removed. The same views are live in the 3D model above under “Cutaway”, where you can orbit each one.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
 
   <section>
     <h2>What the study says</h2>
@@ -129,8 +141,23 @@ ul.tight li { margin-bottom: 0.45rem; }
   </section>
 
   <section>
-    <h2>Four hulls, tested</h2>
-    <p class="sub">Same length, rig, keel and interior on each. Only the hull shape changes, so the weight differences come from plating area and the speed differences from form. Two of them were also run with 2 × 1,000 L of water ballast.</p>
+    <h2>Lighter: the weight strategy</h2>
+    <p class="sub">Six versions of the semi-scow, from the first draft to a carbon hull, each run through the same model. The second iteration is the one I would take forward.</p>
+    <div class="card scroll"><table id="tiers"></table></div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card"><h3>The six versions</h3><dl class="spec" id="tiernote"></dl></div>
+      <div class="card chart"><h3>Reaching speed on flat water</h3><div class="legend" id="rleg"></div><div id="reach"></div>
+        <p class="note">Best speed at any angle between 100° and 150°. The dotted vertical is your 18 knots. Above the green line the hull is planing rather than pushing its wave.</p></div>
+    </div>
+    <div class="card scroll" style="margin-top:18px"><h3>Lighter materials, ranked by value</h3>
+      <p class="note">Every change from the first draft to the lean aluminium boat, cheapest kilo first. Costs are my estimates.</p>
+      <table id="measures"></table></div>
+    <div class="card" style="margin-top:18px"><h3>Where the upwind gain comes from</h3><div id="upwind"></div></div>
+  </section>
+
+  <section>
+    <h2>First round: four bow shapes</h2>
+    <p class="sub">Run at the first draft’s weight. Same length, rig, keel and interior on each. Only the hull shape changes, so the weight differences come from plating area and the speed differences from form. Two of them were also run with 1,600 L of water ballast a side.</p>
     <div class="hulls" id="hulls"></div>
     <div class="card scroll"><table id="cmp"></table></div>
     <div class="card chart" style="margin-top:18px">
@@ -176,11 +203,12 @@ ul.tight li { margin-bottom: 0.45rem; }
     <div class="grid2" style="margin-top:18px">
       <div class="card"><h3>Who sleeps where</h3><dl class="spec" id="berths"></dl></div>
       <div class="card"><h3>Materials</h3><ul class="tight">
-        <li><b>Hull and deck:</b> 5083/5086 aluminium, 8–10 mm bottom, 6 mm topsides, 5 mm deck, on longitudinal stringers and ring frames. Watertight collision and forepeak bulkheads.</li>
+        <li><b>Hull:</b> 5059 aluminium, 7 mm bottom, 5 mm topsides, on longitudinal stringers and closely spaced ring frames. Watertight collision and forepeak bulkheads.</li>
+        <li><b>Deck and cockpit:</b> carbon/foam sandwich bonded to an aluminium sheer flange, about 800 kg lighter than plate.</li>
         <li><b>Deck saloon and hardtop:</b> carbon/foam sandwich bonded to an aluminium coaming. It saves about 350 kg high up against an all-aluminium house and lets the pillars be slim.</li>
-        <li><b>Interior:</b> 15–20 mm PET-foam panels skinned in 0.6 mm oak veneer, honeycomb soles, composite heads modules. Budgeted at 1,850 kg, roughly 40% lighter than plywood joinery.</li>
-        <li><b>Insulation:</b> 40–60 mm closed-cell foam above the waterline, which makes her usable in high latitudes and quiet below.</li>
-        <li><b>Topsides:</b> shown painted. Leaving them bare shot-blasted aluminium saves about 150 kg and €60k.</li>
+        <li><b>Interior:</b> Nomex-honeycomb panels skinned in 0.5 mm oak veneer on carbon framing, fabric locker fronts, honeycomb soles, composite heads modules. Budgeted at 1,300 kg, less than half the weight of plywood joinery.</li>
+        <li><b>Insulation:</b> aerogel blanket and closed-cell foam above the waterline, which keeps her usable in high latitudes and quiet below.</li>
+        <li><b>Topsides:</b> bare brushed aluminium (the 3D model still shows the painted first draft). No filler, no paint: 250 kg and €60k saved.</li>
       </ul></div>
     </div>
   </section>
@@ -201,7 +229,7 @@ ul.tight li { margin-bottom: 0.45rem; }
 
   <section>
     <h2>Weight</h2>
-    <p class="sub">Semi-scow, itemised. Shell weights come from the plated area of the 3D hull; the rest are estimates checked against the Cigale 15 (12.5 t light at 15.2 m) and the Pegasus 67 (20.5 t at 20.5 m).</p>
+    <p class="sub">Second iteration, itemised. Shell weights come from the plated area of the 3D hull; the rest are estimates checked against the Cigale 15 (12.5 t light at 15.2 m) and the Pegasus 67 (20.5 t at 20.5 m).</p>
     <div class="card" id="weights"></div>
   </section>
 
@@ -210,7 +238,7 @@ ul.tight li { margin-bottom: 0.45rem; }
     <p class="sub">My estimate for a one-off at a north-European aluminium yard, ex VAT, 2026 prices. Treat it as ±12% until a yard has quoted from drawings.</p>
     <div class="grid2">
       <div class="card" id="budget"></div>
-      <div class="card"><h3>Getting under €3.0M</h3><div id="levers"></div></div>
+      <div class="card"><h3>Getting back to €3.0M</h3><div id="levers"></div></div>
     </div>
   </section>
 

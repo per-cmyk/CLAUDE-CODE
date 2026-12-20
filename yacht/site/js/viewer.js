@@ -13,6 +13,20 @@ const VIEWS = {
   inside: { p: [-3, 17, 10], t: [-1, 0, 0] },
 };
 
+// Cutaway renders of single areas: x-range (m from the stem) kept in view,
+// camera offset from the centre of that range [fwd, up, to starboard].
+export const AREAS = {
+  whole: { name: 'Whole interior', x: [1.2, 17.9], off: [2.4, 15, 10.5], y: -1.6, z: 0.2 },
+  owner: { name: 'Owner’s suite', x: [2.9, 6.96], off: [-1.7, 4.9, -4.3], z: 0.2 },
+  ownerHead: { name: 'Owner’s head and shower', x: [5.36, 6.96], yr: [0.63, 2.8], off: [1.9, 2.7, -2.4], y: 1.4, z: 0.4 },
+  guest: { name: 'Guest cabin, uppers folded down', x: [7.95, 9.92], yr: [-2.8, -0.23], off: [0.45, 2.5, 3.7], y: -1.3, z: 0.5 },
+  guestHead: { name: 'Guest and day head', x: [6.95, 7.9], yr: [-2.8, -1.01], off: [-1.5, 2.3, 2.3], y: -1.7, z: 0.4 },
+  crew: { name: 'Crew cabin with its own head', x: [7.42, 9.92], yr: [0.99, 2.8], off: [0.3, 2.8, -3.6], y: 1.7, z: 0.5 },
+  saloon: { name: 'Deck saloon', x: [9.86, 13.34], off: [3.1, 4.8, 3.9], z: 1.0 },
+  galley: { name: 'Galley', x: [11.0, 13.34], off: [-0.8, 3.8, -3.5], y: -1.2, z: 1.2 },
+  nav: { name: 'Forward-facing nav station', x: [9.86, 11.4], yr: [0.6, 2.8], off: [-2.1, 2.1, -1.9], y: 1.5, z: 1.5 },
+};
+
 export function createViewer(host, labelHost) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -48,15 +62,27 @@ export function createViewer(host, labelHost) {
   const camera = new THREE.PerspectiveCamera(32, 1, 0.3, 900);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.08;
-  controls.minDistance = 4; controls.maxDistance = 120; controls.maxPolarAngle = Math.PI * 0.93;
+  controls.minDistance = 1.5; controls.maxDistance = 120; controls.maxPolarAngle = Math.PI * 0.93;
 
   let yacht = null, mode = 'exterior', opts = { sails: true, keelUp: false, labels: true }, variant = 'semi';
   const state = { goal: null };
+  const studio = new THREE.Color(0xdfe5e8); let area = null;
+  function setArea(key) {
+    const a = AREAS[key]; if (!a) return;
+    const X0 = 8.95 - a.x[1], X1 = 8.95 - a.x[0], c = new THREE.Vector3((X0 + X1) / 2, a.z, a.y || 0);
+    area = { planes: [new THREE.Plane(new THREE.Vector3(1, 0, 0), -X0), new THREE.Plane(new THREE.Vector3(-1, 0, 0), X1)] };
+    if (a.yr) area.planes.push(new THREE.Plane(new THREE.Vector3(0, 0, 1), -a.yr[0]), new THREE.Plane(new THREE.Vector3(0, 0, -1), a.yr[1]));
+    mode = 'cutaway'; applyMode();
+    state.goal = { p: c.clone().add(new THREE.Vector3(...a.off)), t: c };
+  }
 
   function applyMode() {
     if (!yacht) return;
     const g = yacht.groups, M = yacht.materials;
-    const ext = mode === 'exterior', xr = mode === 'xray', int = mode === 'interior';
+    const ext = mode === 'exterior', xr = mode === 'xray', cut = mode === 'cutaway', int = mode === 'interior' || cut;
+    for (const k of ['topsides', 'antifoul', 'stripe', 'transom']) M[k].visible = !cut;
+    g.appendages.visible = !cut; sky.visible = !cut; scene.background = cut ? studio : null;
+    renderer.clippingPlanes = cut && area ? area.planes : [];
     g.deck.visible = g.house.visible = g.gear.visible = !int;
     g.rig.visible = !int; g.sails.visible = opts.sails && ext;
     g.interior.visible = !ext;
@@ -90,6 +116,7 @@ export function createViewer(host, labelHost) {
     if (rebuild) {
       labelHost.textContent = ''; labelEls.length = 0;
       if (yacht && mode !== 'exterior' && opts.labels) for (const l of yacht.labels) {
+        if (mode === 'cutaway' && area && area.planes.some((pl) => pl.distanceToPoint(l.pos) < 0)) continue;
         const el = document.createElement('span'); el.className = 'tag3d'; el.textContent = l.text;
         labelHost.appendChild(el); labelEls.push({ el, pos: l.pos });
       }
@@ -123,7 +150,8 @@ export function createViewer(host, labelHost) {
 
   resize(); setVariant(variant); setView('bow', true); tick();
   return {
-    setVariant, setView,
+    setVariant, setView, setArea,
+    snap() { if (state.goal) { camera.position.copy(state.goal.p); controls.target.copy(state.goal.t); state.goal = null; } },
     setMode(m) { mode = m; applyMode(); },
     setOption(k, v) { opts[k] = v; applyMode(); },
     get variant() { return variant; },

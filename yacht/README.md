@@ -7,7 +7,8 @@ three.js model of the exterior and interior.
 - `site/core/` hull generator, hydrostatics, VPP and boat definition (shared by Node and the browser)
 - `src/study.mjs` runs the six configurations and writes `site/data/results.json`
 - `src/calibrate.mjs` checks the VPP against a reference polar in `data/`
-- `site/` the page: `index.html`, `js/` (3D model, viewer, charts, plans)
+- `site/` the page: `index.html`, `js/` (3D model, viewer, charts, plans), `renders/` (area renders)
+- `scripts/render.mjs` regenerates the area renders with Playwright via `site/render.html`
 
 ```
 npm install

@@ -57,6 +57,11 @@ export const ITEMS = [
   { n: 'Fold-down upper', k: 'cot', lvl: 'low', b: [7.98, 9.85, -0.95, -0.3, 1.02, 1.08] },
   { n: '', k: 'wall', lvl: 'low', b: [7.94, 9.9, -0.22, -0.18, L, 1.75] },
 
+  { n: '', k: 'counter', lvl: 'low', b: [7.0, 7.35, -1.5, -1.04, L, 0.7] },
+  { n: '', k: 'glass', lvl: 'low', b: [7.55, 7.58, -2.3, -1.6, L, 1.7] },
+  { n: '', k: 'counter', lvl: 'low', b: [8.02, 8.33, 1.0, 1.4, L, 0.7] },
+  { n: '', k: 'locker', lvl: 'low', b: [7.98, 8.3, -1.6, -0.97, L, 0.5] },
+
   // ---- midships, centre: passage, keel trunk, stair
   { n: 'Lifting-keel trunk', k: 'trunk', lvl: 'low', b: [8.5, 9.4, -0.16, 0.16, -0.6, 1.75], lab: 1 },
   { n: 'Stair to saloon', k: 'stair', lvl: 'low', b: [9.35, 9.62, 0.2, 0.95, L, 0.08] },

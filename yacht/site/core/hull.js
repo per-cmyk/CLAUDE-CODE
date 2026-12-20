@@ -33,6 +33,8 @@ export const BASE = {
 };
 
 export const VARIANTS = {
+  semi2: { name: 'Semi-scow, second iteration', blurb: 'The semi-scow redrawn for a lighter boat: 20 cm more beam, a shallower canoe body and a lower stem so the waterline stays long at 19 tonnes.', p: { Bmax: 5.6, Tc: 0.54, zStem: 0.6 } },
+  scow2: { name: 'Scow, second iteration', blurb: 'The full scow redrawn the same way.', p: { bowN: 2.4, bowM: 2.1, kcFwd: 0.88, uf: 0.1, zStem: 1.0, qStem: 2.2, pFwd: 2.4, Bmax: 5.6, umax: 0.62, chineFwd: 0.8, Tc: 0.54 } },
   fine: {
     name: 'A · Fine bow',
     blurb: 'Plumb, pointed bow with a wide stern. The conventional modern fast cruiser, used as the yardstick.',

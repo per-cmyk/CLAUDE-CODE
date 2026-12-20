@@ -44,6 +44,7 @@ export function buildYacht(variantKey) {
     rail: new THREE.LineBasicMaterial({ color: 0xaeb5ba }),
   };
 
+  if (/2$/.test(variantKey)) for (const k of ['topsides', 'transom']) { M[k].color.set(0x8e989e); M[k].metalness = 0.7; M[k].roughness = 0.5; M[k].clearcoat = 0; }
   function loft(rows, mat, parent, flip = false) {
     const n = rows[0].length, pos = [], idx = [];
     for (const r of rows) for (const p of r) pos.push(p.x, p.y, p.z);
@@ -374,8 +375,57 @@ export function buildYacht(variantKey) {
   const gInt = G('interior');
   const labels = [];
   {
-    const mats = {};
+    // procedural oak: grain streaks and plank joints drawn on a canvas
+    const wood = (base, joint, planks, rep) => {
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(${rnd() < 0.5 ? '90,60,30' : '255,240,215'},${0.04 + rnd() * 0.07})`; g.lineWidth = 0.6 + rnd() * 1.6; const y = rnd() * 256; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(80, y + rnd() * 6 - 3, 170, y + rnd() * 6 - 3, 256, y); g.stroke(); }
+      if (planks) { g.strokeStyle = joint; g.lineWidth = 2; for (let i = 0; i <= planks; i++) { const y = i * 256 / planks; g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); } }
+      const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+    };
+    const canvasOk = typeof document !== 'undefined';
+    const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.7, ...o });
+    const F = {
+      veneer: std({ color: 0xffffff, map: canvasOk ? wood('#c79a68', '', 0, 1) : null, roughness: 0.55 }),
+      white: std({ color: 0xf4f2ed, roughness: 0.5 }),
+      linen: std({ color: 0xfbfaf6, roughness: 0.95 }),
+      duvet: std({ color: 0x6d8494, roughness: 0.95 }),
+      fabric: std({ color: 0xd3c7b3, roughness: 0.95 }),
+      fabricDark: std({ color: 0x4a5a66, roughness: 0.95 }),
+      top: std({ color: 0xe9e6df, roughness: 0.3 }),
+      tile: std({ color: 0xb9c3c7, roughness: 0.4 }),
+    };
+    M.sole.map = canvasOk ? wood('#b98c5c', 'rgba(60,40,20,0.55)', 4, 1 / 0.56) : null; M.sole.color.set(0xffffff);
+    const mats = { wall: F.white, bulkhead: F.white, locker: F.veneer, stair: F.veneer, table: F.veneer, pillow: F.linen, sofaBack: F.fabric, head: F.tile, wc: F.white };
     const matOf = (k) => mats[k] || (mats[k] = new THREE.MeshStandardMaterial({ color: KIND[k].c, roughness: 0.7, transparent: !!KIND[k].t, opacity: KIND[k].t || 1 }));
+    // furniture with a little more than a block to it
+    const furnish = (it, b, parent) => {
+      const [x0, x1, y0, y1, z0, z1] = b, h = z1 - z0;
+      if (it.k === 'bed') {
+        box([x0, x1, y0, y1, z0, z1 - 0.14], F.veneer, parent);
+        box([x0 + 0.03, x1 - 0.03, y0 + 0.03, y1 - 0.03, z1 - 0.14, z1], F.linen, parent);
+        const fwdHead = /Owner/.test(it.n), len = x1 - x0;
+        const d = fwdHead ? [x0 + len * 0.3, x1 - 0.02] : [x0 + 0.02, x1 - len * 0.3];
+        box([d[0], d[1], y0 + 0.01, y1 - 0.01, z1, z1 + 0.05], F.duvet, parent);
+        if (!fwdHead) box([x1 - 0.5, x1 - 0.12, y0 + 0.1, y1 - 0.1, z1, z1 + 0.09], F.linen, parent);
+      } else if (it.k === 'cot') {
+        box([x0, x1, y0, y1, z0, z1], F.white, parent);
+        box([x0 + 0.03, x1 - 0.03, y0 + 0.03, y1 - 0.03, z1, z1 + 0.07], F.linen, parent);
+      } else if (it.k === 'sofa' || it.k === 'seat') {
+        const f = it.k === 'seat' ? F.fabricDark : F.fabric;
+        box([x0, x1, y0, y1, z0, z1 - 0.14], it.out ? F.white : F.veneer, parent);
+        box([x0 + 0.02, x1 - 0.02, y0 + 0.02, y1 - 0.02, z1 - 0.14, z1], f, parent);
+      } else if (it.k === 'counter' && h > 0.3) {
+        box([x0, x1, y0, y1, z0, z1 - 0.03], F.veneer, parent);
+        box([x0 - 0.02, x1 + 0.02, y0 - 0.02, y1 + 0.02, z1 - 0.03, z1], F.top, parent);
+      } else if (it.k === 'counter') {
+        box(b, F.veneer, parent);
+      } else if (it.k === 'wc') {
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.15, h + 0.18, 20), F.white);
+        m.position.copy(P((x0 + x1) / 2, (y0 + y1) / 2, z0 + (h + 0.18) / 2)); m.castShadow = true; parent.add(m);
+      } else box(b, matOf(it.k), parent);
+    };
     // soles shaped to the hull
     const sole = (x0, x1, z, lim) => {
       const s = new THREE.Shape(), n = 30, pts = [];
@@ -388,14 +438,14 @@ export function buildYacht(variantKey) {
     sole(STATIONS.saloonFwd, STATIONS.saloonAft, LEVEL.main, 2.2);
     sole(1.3, 3.0, 0.35, 9);
     for (const it of ITEMS) {
-      if (it.out) { box(it.b, matOf(it.k), gGear); continue; }
+      if (it.out) { furnish(it, it.b, gGear); continue; }
       let [x0, x1, y0, y1, z0, z1] = it.b;
       // keep furniture inside the shell
       const zm = Math.max(z0, Math.min(z1, 0.5 * (z0 + z1)));
       const lim = Math.min(hull.halfBeamAt(x0 / L, zm), hull.halfBeamAt(x1 / L, zm), hull.halfBeamAt(x0 / L, z0 + 0.05) + 0.25, hull.halfBeamAt(x1 / L, z0 + 0.05) + 0.25) - 0.05;
       if (it.lvl !== 'tech' || it.k !== 'tech') { y0 = Math.max(y0, -lim); y1 = Math.min(y1, lim); }
       if (y1 - y0 < 0.03) continue;
-      box([x0, x1, y0, y1, z0, z1], matOf(it.k), gInt);
+      furnish(it, [x0, x1, y0, y1, z0, z1], gInt);
       if (it.lab) labels.push({ text: it.n, pos: P((x0 + x1) / 2, (y0 + y1) / 2, z1 + 0.05) });
     }
     // watertight and structural bulkhead frames, drawn as hoops

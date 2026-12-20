@@ -199,7 +199,7 @@ export function solvePoint(boat, twa, tws, heelMax = boat.heelMax) {
   return best;
 }
 
-export const TWS_SET = [6, 8, 10, 12, 14, 16, 20, 25, 30];
+export const TWS_SET = [6, 8, 10, 12, 14, 16, 18, 20, 25, 30];
 export const TWA_SET = [36, 40, 45, 52, 60, 75, 90, 110, 120, 135, 140, 150, 165];
 
 export function polar(boat, twsSet = TWS_SET, twaSet = TWA_SET) {
