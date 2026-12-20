@@ -1,0 +1,131 @@
+// Scene, camera, lighting and the view modes of the 3D model.
+import * as THREE from 'three';
+import { OrbitControls } from '../vendor/OrbitControls.js';
+import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
+import { buildYacht } from './model.js';
+
+const VIEWS = {
+  bow: { p: [21, 6.5, 15], t: [0.5, 5.5, 0] },
+  profile: { p: [0, 9, 46], t: [0, 9, 0] },
+  stern: { p: [-19, 7, 10.5], t: [0, 4, 0] },
+  top: { p: [0.01, 44, 0], t: [0, 0, 0] },
+  cockpit: { p: [-14.5, 5.2, 5.5], t: [-4.5, 2.2, 0] },
+  inside: { p: [-3, 17, 10], t: [-1, 0, 0] },
+};
+
+export function createViewer(host, labelHost) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.localClippingEnabled = true;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  // sky: a vertical gradient on a big back-facing sphere
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 24, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false,
+    uniforms: { top: { value: new THREE.Color(0x8fb4cf) }, hor: { value: new THREE.Color(0xe6eef2) }, low: { value: new THREE.Color(0x2c4a5c) } },
+    vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 hor; uniform vec3 low; varying vec3 vP; void main(){ float h = normalize(vP).y; vec3 c = h > 0.0 ? mix(hor, top, pow(h, 0.55)) : mix(hor, low, pow(-h, 0.35)); gl_FragColor = vec4(c, 1.0); }',
+  }));
+  scene.add(sky);
+
+  const sun = new THREE.DirectionalLight(0xfff3e0, 2.6);
+  sun.position.set(18, 34, 22); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 30, bottom: -6, near: 1, far: 90 });
+  sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03;
+  scene.add(sun, new THREE.HemisphereLight(0xdfeaf2, 0x35505f, 0.55));
+
+  const water = new THREE.Mesh(new THREE.CircleGeometry(380, 48), new THREE.MeshPhysicalMaterial({
+    color: 0x1f4a5e, roughness: 0.18, metalness: 0.1, transparent: true, opacity: 0.72, depthWrite: false }));
+  water.rotation.x = -Math.PI / 2; water.renderOrder = 2; scene.add(water);
+
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.3, 900);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.minDistance = 4; controls.maxDistance = 120; controls.maxPolarAngle = Math.PI * 0.93;
+
+  let yacht = null, mode = 'exterior', opts = { sails: true, keelUp: false, labels: true }, variant = 'semi';
+  const state = { goal: null };
+
+  function applyMode() {
+    if (!yacht) return;
+    const g = yacht.groups, M = yacht.materials;
+    const ext = mode === 'exterior', xr = mode === 'xray', int = mode === 'interior';
+    g.deck.visible = g.house.visible = g.gear.visible = !int;
+    g.rig.visible = !int; g.sails.visible = opts.sails && ext;
+    g.interior.visible = !ext;
+    water.visible = !int;
+    for (const k of ['topsides', 'antifoul', 'stripe', 'transom', 'deck', 'house']) {
+      M[k].transparent = xr; M[k].opacity = xr ? 0.16 : 1; M[k].depthWrite = !xr; M[k].needsUpdate = true;
+    }
+    M.inner.visible = !xr;
+    M.glass.opacity = xr ? 0.12 : 0.82;
+    yacht.keel.position.y = opts.keelUp ? 1.65 : 0;
+    renderLabels(true);
+  }
+
+  function setVariant(key) {
+    variant = key;
+    if (yacht) { scene.remove(yacht.root); yacht.root.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); }
+    yacht = buildYacht(key);
+    scene.add(yacht.root);
+    applyMode();
+  }
+
+  function setView(name, instant) {
+    const v = VIEWS[name]; if (!v) return;
+    state.goal = { p: new THREE.Vector3(...v.p), t: new THREE.Vector3(...v.t) };
+    if (instant) { camera.position.copy(state.goal.p); controls.target.copy(state.goal.t); state.goal = null; }
+  }
+
+  const labelEls = [];
+  function renderLabels(rebuild) {
+    if (!labelHost) return;
+    if (rebuild) {
+      labelHost.textContent = ''; labelEls.length = 0;
+      if (yacht && mode !== 'exterior' && opts.labels) for (const l of yacht.labels) {
+        const el = document.createElement('span'); el.className = 'tag3d'; el.textContent = l.text;
+        labelHost.appendChild(el); labelEls.push({ el, pos: l.pos });
+      }
+    }
+    const w = host.clientWidth, h = host.clientHeight, v = new THREE.Vector3();
+    for (const l of labelEls) {
+      v.copy(l.pos).project(camera);
+      const on = v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1;
+      l.el.style.display = on ? '' : 'none';
+      if (on) l.el.style.transform = `translate(-50%,-100%) translate(${((v.x + 1) / 2 * w).toFixed(1)}px,${((1 - v.y) / 2 * h).toFixed(1)}px)`;
+    }
+  }
+
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    // keep the whole boat in frame on narrow screens
+    camera.fov = w / h < 1 ? 52 : 32; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host);
+
+  renderer.domElement.addEventListener('pointerdown', () => { state.goal = null; });
+  function tick() {
+    if (state.goal) {
+      camera.position.lerp(state.goal.p, 0.09); controls.target.lerp(state.goal.t, 0.09);
+      if (camera.position.distanceTo(state.goal.p) < 0.05) state.goal = null;
+    }
+    controls.update(); renderer.render(scene, camera); renderLabels(false);
+    requestAnimationFrame(tick);
+  }
+
+  resize(); setVariant(variant); setView('bow', true); tick();
+  return {
+    setVariant, setView,
+    setMode(m) { mode = m; applyMode(); },
+    setOption(k, v) { opts[k] = v; applyMode(); },
+    get variant() { return variant; },
+  };
+}
