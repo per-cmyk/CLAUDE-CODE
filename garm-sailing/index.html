@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>Hold Fast</title>
-<meta name="claude:search" content="Hold Fast is a one-finger arcade game seen from above the sea. A small boat sails by itself while you drag a round tug to shove crates, icebergs, cargo ships, whales, oil platforms and mines out of its way. Heavy things resist, ramming at speed hits harder, and cross tides, wind gusts and swells push everything around. The sea changes colour as you pass through seven named stretches and the distance in metres is your score. A protect-the-vessel, push-the-obstacles survival game for phone or mouse.">
+<title>Garm Sailing Game</title>
+<meta name="claude:search" content="Garm Sailing Game is a one-finger arcade game seen from above the sea. A racing sailboat sails by itself while you drag a round tug to shove rival yachts, race marks, crates, icebergs, cargo ships, whales, oil platforms and mines out of its way. Heavy things resist, ramming at speed hits harder, and cross tides, wind gusts and swells push everything around. The sea changes colour as you pass through eight named stretches, starting with a crowded regatta start, and the distance in metres is your score. A protect-the-vessel, push-the-obstacles survival game for phone or mouse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=Saira+Stencil+One&display=swap" rel="stylesheet">
 <style>
@@ -84,7 +84,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
   padding-bottom: 90px;
 }
 .panel[hidden] { display: none; }
-.panel h1 { font-family: var(--display); font-weight: 400; font-size: clamp(52px, 17vw, 84px); line-height: .9; margin: 0; text-wrap: balance; }
+.panel h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 14vw, 70px); line-height: .9; margin: 0; text-wrap: balance; }
 .panel h1 span { color: var(--signal); }
 .panel p { margin: 0; font-size: 19px; line-height: 1.35; max-width: 30ch; }
 .panel .stat { font-family: var(--display); font-size: 30px; font-variant-numeric: tabular-nums; }
@@ -113,8 +113,8 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
   </div>
   <div id="banner"></div>
   <div id="title" class="panel">
-    <h1>Hold <span>Fast</span></h1>
-    <p>Your boat sails by itself. Drag anywhere to move the tug and shove everything out of its way.</p>
+    <h1>Garm <span>Sailing</span> Game</h1>
+    <p>Your yacht sails by itself. Drag anywhere to move the tug and shove everything out of its way.</p>
     <button class="go" id="start" type="button">Cast off</button>
   </div>
   <div id="over" class="panel" hidden>
@@ -156,6 +156,7 @@ addEventListener('resize', resize);
 const SEA_LEN = 3000; // px of travel, shown as 300 m
 const SEAS = [
   { name: 'Harbour Mouth', a: '#3fb7bd', b: '#1c8ba3', tide: 0, wind: 0, swell: 0, mix: { flotsam: 5, containers: 2, wall: 2 } },
+  { name: 'Race Start',    a: '#35b0d6', b: '#17709e', tide: 0, wind: 150, swell: 0, mix: { fleet: 6, rounding: 2, flotsam: 1 } },
   { name: 'Shipping Lane', a: '#2f8fc4', b: '#1b5f9c', tide: 40, wind: 0, swell: 0, mix: { ship: 4, cross: 3, containers: 3, flotsam: 1 } },
   { name: 'Whale Road',    a: '#1f6fa8', b: '#123f7a', tide: 20, wind: 0, swell: 150, mix: { whale: 5, flotsam: 2, ship: 1 } },
   { name: 'Oil Field',     a: '#c58a5a', b: '#5d5f7c', tide: 0, wind: 280, swell: 0, mix: { platform: 4, wall: 2, flotsam: 2, cross: 1 } },
@@ -189,6 +190,8 @@ const DEFS = {
   ship:      { m: 80,  drag: .6,   wind: .25, surf: .3,  cs: () => [{ x: -56, y: 0, r: 20 }, { x: -19, y: 0, r: 20 }, { x: 19, y: 0, r: 20 }, { x: 54, y: 0, r: 17 }] },
   whale:     { m: 110, drag: .6,   wind: .03, surf: .2,  cs: () => [{ x: 34, y: 0, r: 20 }, { x: 4, y: 0, r: 20 }, { x: -26, y: 0, r: 13 }, { x: -56, y: 0, r: 11 }] },
   platform:  { m: 380, drag: .45,  wind: 0,   surf: .08, cs: () => [{ x: -22, y: -22, r: 26 }, { x: 22, y: -22, r: 26 }, { x: -22, y: 22, r: 26 }, { x: 22, y: 22, r: 26 }] },
+  yacht:     { m: 22,  drag: .9,   wind: .5,  surf: .6,  cs: () => [{ x: -14, y: 0, r: 10 }, { x: 5, y: 0, r: 10 }, { x: 21, y: 0, r: 6 }] },
+  mark:      { m: 4,   drag: 1.2,  wind: .5,  surf: 1,   cs: () => [{ x: 0, y: 0, r: 15 }] },
   mine:      { m: 2.5, drag: 1.3,  wind: .3,  surf: .9,  cs: () => [{ x: 0, y: 0, r: 14 }] },
 };
 const PAINT = ['#d8442f', '#2d6fb5', '#e8b730', '#3c9a5f', '#8a5a9c', '#e07b39'];
@@ -213,13 +216,15 @@ function add(type, x, y, o = {}) {
     b.a = rand(0, TAU);
   }
   if (type === 'ship') { b.hull = pick(['#7d2f2a', '#23364d', '#2b2f33', '#35584a']); b.load = Array.from({ length: 10 }, () => pick(PAINT)); }
-  if (type === 'ship' || type === 'whale') b.ha = Math.atan2(b.tvy, b.tvx);
+  if (type === 'ship' || type === 'whale' || type === 'yacht') b.ha = Math.atan2(b.tvy, b.tvx);
+  if (type === 'yacht') { b.a = b.ha; b.sail = pick(['#f6f1e4', '#f6f1e4', '#ffd23f', '#ff6b5a', '#7fd6c2', '#c9b6ff']); }
   bodies.push(b);
   return b;
 }
 
 // ---------- spawn patterns: each returns how much sea it takes up ----------
 const lane = spread => clamp(W / 2 + (Math.random() + Math.random() - 1) * spread, 24, W - 24);
+const racer = (x, y) => add('yacht', x, y, { tvx: pick([-1, 1]) * rand(45, 72), tvy: -rand(25, 50), tackT: rand(1, 4) });
 const P = {
   flotsam() {
     const n = 6 + ((Math.random() * (3 + seaIdx)) | 0);
@@ -264,6 +269,18 @@ const P = {
     for (let i = 0; i < 3; i++) add('barrel', x + rand(-110, 110), -190 - rand(0, 80));
     return 320;
   },
+  // a racing fleet beating upwind on both tacks, slower than you, so you sail up through it
+  fleet() {
+    const n = 5 + ((Math.random() * 3) | 0);
+    for (let i = 0; i < n; i++) racer(40 + (i + .5) * (W - 80) / n + rand(-12, 12), -40 - (i * 2 % 3) * 95 - rand(0, 40));
+    return 330;
+  },
+  rounding() {
+    const x = lane(90);
+    add('mark', x, -70);
+    for (let i = 0; i < 4; i++) racer(clamp(x + rand(-120, 120), 30, W - 30), -150 - i * 55);
+    return 380;
+  },
   mines() {
     const n = 3 + ((Math.random() * 3) | 0);
     for (let i = 0; i < n; i++) add('mine', lane(130), -30 - i * 75);
@@ -276,8 +293,8 @@ function spawn() {
   let r = Math.random() * tot, name;
   for (const k in mix) { r -= mix[k]; if (r <= 0) { name = k; break; } }
   let len = P[name]();
-  if (seaIdx >= 6 && Math.random() < .35 && bodies.length < 40) len = Math.max(len, P[pick(['flotsam', 'mines'])]());
-  nextSpawn = dist + len + Math.max(90, 240 - seaIdx * 20);
+  if (seaIdx >= SEAS.length - 1 && Math.random() < .35 && bodies.length < 40) len = Math.max(len, P[pick(['flotsam', 'mines'])]());
+  nextSpawn = dist + len + Math.max(90, (240 - seaIdx * 18) * (1 - .12 * Math.max(0, 1 - seaIdx / 5)));
 }
 
 // ---------- sound ----------
@@ -424,7 +441,7 @@ function step(h) {
 
 function weather(dt) {
   const sea = SEAS[seaIdx], on = state === 'play' ? 1 : 0;
-  const grow = 1 + Math.max(0, dist - SEA_LEN * 6) / 12000;   // the Long Haul keeps getting rougher
+  const grow = 1 + Math.max(0, dist - SEA_LEN * (SEAS.length - 1)) / 12000;   // the Long Haul keeps getting rougher
   env.tide += (sea.tide * on * grow - env.tide) * Math.min(1, dt * .6);
   // gusts: pick a new wind every few seconds, sometimes calm
   env.gustT -= dt;
@@ -473,7 +490,8 @@ function weather(dt) {
 function update(dt) {
   time += dt;
   if (state === 'play') {
-    const target = Math.min(250, 125 + seaIdx * 13 + Math.max(0, dist - SEA_LEN * 6) / 400);
+    const early = Math.max(0, 1 - seaIdx / 5);   // the first seas run about 20% harder: faster water and tighter gaps
+    const target = Math.min(250, (125 + seaIdx * 12) * (1 + .1 * early) + Math.max(0, dist - SEA_LEN * (SEAS.length - 1)) / 400);
     S += (target - S) * Math.min(1, dt * 1.5);
     dist += S * dt;
     const si = Math.min(SEAS.length - 1, (dist / SEA_LEN) | 0);
@@ -500,6 +518,10 @@ function update(dt) {
     if (b.deep > 0) {
       b.deep -= dt;
       if (b.deep <= 0) { foam(b.x, b.y, 30, 170); noise(.5, .25, 900); }
+    }
+    if (b.type === 'yacht') {
+      b.tackT -= dt;
+      if (b.tackT <= 0 || (b.x < 40 && b.tvx < 0) || (b.x > W - 40 && b.tvx > 0)) { b.tackT = rand(2.5, 5); b.tvx = -b.tvx; b.ha = Math.atan2(b.tvy, b.tvx); }
     }
     if (b.fuse >= 0) { b.fuse -= dt; if (b.fuse <= 0 && !b.dead) explode(b); }
     if (b.type === 'ship' && Math.random() < dt * 14) {
@@ -597,6 +619,22 @@ const DRAW = {
     ctx.fillStyle = '#ff9a3d'; ctx.beginPath(); ctx.arc(60, 60, fl, 0, TAU); ctx.fill();
     ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(60, 60, fl * .5, 0, TAU); ctx.fill();
   },
+  yacht(b) {
+    const side = b.tvx > 0 ? 1 : -1;
+    ctx.fillStyle = '#f6f1e4'; ctx.strokeStyle = '#0b2331'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(29, 0); ctx.bezierCurveTo(14, -11, -10, -11, -24, -7); ctx.lineTo(-24, 7); ctx.bezierCurveTo(-10, 11, 14, 11, 29, 0); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = b.col; ctx.beginPath(); ctx.roundRect(-20, -4, 14, 8, 2); ctx.fill();
+    ctx.fillStyle = b.sail; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(6, 0); ctx.quadraticCurveTo(-4, side * 15, -24, side * 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(28, 0); ctx.quadraticCurveTo(18, side * 11, 5, side * 6); ctx.lineTo(6, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0b2331'; ctx.beginPath(); ctx.arc(6, 0, 2, 0, TAU); ctx.fill();
+  },
+  mark() {
+    ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#0b2331'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, 14, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#0b2331'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 8, 0, TAU); ctx.stroke();
+    ctx.fillStyle = '#ff7a1a'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(13, -5); ctx.lineTo(0, -10); ctx.fill();
+  },
   mine(b) {
     ctx.strokeStyle = '#11181d'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath();
     for (let i = 0; i < 8; i++) { const q = i / 8 * TAU; ctx.moveTo(Math.cos(q) * 10, Math.sin(q) * 10); ctx.lineTo(Math.cos(q) * 17, Math.sin(q) * 17); }
@@ -619,14 +657,22 @@ function drawBoat() {
   ctx.scale(k, k);
   ctx.fillStyle = 'rgba(5,25,40,.22)';
   ctx.beginPath(); ctx.ellipse(4, 4, 14, 34, 0, 0, TAU); ctx.fill();
+  // hull, bow up
   ctx.fillStyle = '#f6f1e4'; ctx.strokeStyle = '#0b2331'; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.moveTo(0, -36); ctx.bezierCurveTo(15, -20, 15, 10, 11, 30); ctx.lineTo(-11, 30); ctx.bezierCurveTo(-15, 10, -15, -20, 0, -36); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, -37); ctx.bezierCurveTo(14, -18, 14, 12, 9, 31); ctx.lineTo(-9, 31); ctx.bezierCurveTo(-14, 12, -14, -18, 0, -37); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#d9a45f';
-  ctx.beginPath(); ctx.moveTo(0, -28); ctx.bezierCurveTo(10, -16, 10, 8, 7.5, 26); ctx.lineTo(-7.5, 26); ctx.bezierCurveTo(-10, 8, -10, -16, 0, -28); ctx.fill();
-  ctx.fillStyle = '#f6f1e4'; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.roundRect(-7, -8, 14, 19, 3); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#2f8fc4'; ctx.beginPath(); ctx.roundRect(-5.5, -6.5, 11, 5, 1.5); ctx.fill();
-  ctx.fillStyle = '#d8442f'; ctx.beginPath(); ctx.moveTo(0, 20); ctx.lineTo(7, 23); ctx.lineTo(0, 26); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(0, -29); ctx.bezierCurveTo(9.5, -15, 9.5, 10, 6, 27); ctx.lineTo(-6, 27); ctx.bezierCurveTo(-9.5, 10, -9.5, -15, 0, -29); ctx.fill();
+  ctx.fillStyle = '#0b2331'; ctx.beginPath(); ctx.roundRect(-5, 12, 10, 12, 2); ctx.fill();          // cockpit
+  ctx.fillStyle = '#ff7a1a'; ctx.fillRect(-9, 29, 18, 3);                                           // team stripe on the transom
+  // sails fill to leeward of the wind; default to a gentle starboard set when calm
+  let q = clamp(env.wind / 200, -1, 1); if (Math.abs(q) < .35) q = q < 0 ? -.35 : .35;
+  q += Math.sin(time * 2.3) * .04;
+  ctx.fillStyle = '#ffffff'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(0, -9); ctx.quadraticCurveTo(q * 36, 4, q * 21, 28); ctx.closePath(); ctx.fill(); ctx.stroke();      // main
+  ctx.fillStyle = '#ff7a1a'; ctx.beginPath(); ctx.moveTo(q * 5.5, 3); ctx.quadraticCurveTo(q * 15, 8, q * 11.5, 18); ctx.lineTo(q * 7.5, 9); ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath(); ctx.moveTo(0, -35); ctx.quadraticCurveTo(q * 24, -24, q * 11, -10); ctx.lineTo(0, -9); ctx.closePath(); ctx.fill(); ctx.stroke(); // jib
+  ctx.fillStyle = '#0b2331'; ctx.beginPath(); ctx.arc(0, -9, 2.4, 0, TAU); ctx.fill();               // mast
   ctx.restore();
 }
 function drawTug() {
@@ -731,7 +777,7 @@ function titleScene() {
 function start() {
   audioInit();
   bodies = []; parts = [];
-  S = 90; dist = 0; seaIdx = 0; nextSpawn = 160; sinkT = 0; shake = 0;
+  S = 110; dist = 0; seaIdx = 0; nextSpawn = 160; sinkT = 0; shake = 0;
   fronts = []; env.tide = env.wind = env.windTo = env.lift = 0; env.gustT = 2; env.swellT = 3;
   tug.x = tug.tx = W / 2; tug.y = tug.ty = boat.y - 120; tug.vx = tug.vy = 0;
   state = 'play';

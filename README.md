@@ -1,6 +1,6 @@
 # CLAUDE-CODE
 Default Cloud Repository
 
-## Hold Fast
+## Garm Sailing Game
 
-A one-finger arcade game in `hold-fast/index.html`: a boat sails by itself while you drag a tug to shove crates, icebergs, ships, whales, oil platforms and mines out of its way. Open the file in a browser to play.
+A one-finger arcade game in `garm-sailing/index.html`: a racing sailboat sails by itself while you drag a tug to shove rival yachts, crates, icebergs, ships, whales, oil platforms and mines out of its way. Open the file in a browser to play.
