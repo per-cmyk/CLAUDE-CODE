@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Garm Sailing Game</title>
-<meta name="claude:search" content="Garm Sailing Game is a one-finger arcade game seen from above the sea. A racing sailboat sails by itself while you drag a round tug to shove rival yachts, race marks, crates, icebergs, cargo ships, whales, oil platforms and mines out of its way. Obstacles often arrive in built formations with a weak point to find, so it plays as a real-time puzzle. Heavy things resist, ramming at speed hits harder, and cross tides, wind gusts and swells push everything around. The sea changes colour as you pass through eight named stretches, starting with a crowded regatta start, and the distance in metres is your score. A protect-the-vessel, push-the-obstacles survival game for phone or mouse.">
+<meta name="claude:search" content="Garm Sailing Game is a one-finger arcade game seen from above the sea. A racing sailboat sails by itself while you drag a round tug to shove rival yachts, race marks, crates, icebergs, cargo ships, whales, oil platforms and mines out of its way. Obstacles often arrive in built formations with a weak point to find, so it plays as a real-time puzzle. Heavy things resist, ramming at speed hits harder, and cross tides, wind gusts and swells push everything around. The sea changes colour as you pass through eight named stretches, starting with a crowded regatta start, and the distance in metres is your score. A generated house soundtrack builds and eases with the action and can be switched off. A protect-the-vessel, push-the-obstacles survival game for phone or mouse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=Saira+Stencil+One&display=swap" rel="stylesheet">
 <style>
@@ -56,14 +56,14 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 #wx { font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-top: 2px; min-height: 18px; color: var(--foam); }
 #right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 #best { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
-#mute {
+#mute, #music {
   pointer-events: auto;
   font: 600 13px var(--body); letter-spacing: .1em; text-transform: uppercase;
   color: var(--hull); background: rgba(7, 26, 38, .45);
   border: 1.5px solid rgba(246, 241, 228, .6); border-radius: 4px;
   padding: 6px 10px; cursor: pointer;
 }
-#mute:focus-visible, .go:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+#mute:focus-visible, #music:focus-visible, .go:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
 
 #banner {
   position: absolute; left: 0; right: 0; top: 24%;
@@ -108,6 +108,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
     </div>
     <div id="right">
       <button id="mute" type="button" aria-pressed="false">Sound on</button>
+      <button id="music" type="button" aria-pressed="true">Music on</button>
       <div id="best">Best 0 m</div>
     </div>
   </div>
@@ -369,9 +370,77 @@ function spawn() {
 // ---------- sound ----------
 let ac = null, muted = false, lastThud = 0;
 function audioInit() {
-  if (ac || muted) return;
-  try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; }
+  if (!ac) {
+    if (muted && !musicOn) return;
+    try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; }
+  }
+  if (ac) { if (ac.state === 'suspended') ac.resume().catch(() => {}); musicInit(); }
 }
+
+// ---------- music: a generated house track whose layers follow how hard the game is right now ----------
+let musicOn = true, mus = null, heat = 0;   // heat 0..1 = current intensity
+try { musicOn = localStorage.getItem('garm.music') !== 'off'; } catch (e) {}
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+// Am7, Fmaj7, C, G: one bar each
+const PROG = [{ b: 45, c: [57, 60, 64, 67] }, { b: 41, c: [57, 60, 64, 65] }, { b: 48, c: [55, 60, 64, 67] }, { b: 43, c: [55, 59, 62, 67] }];
+function musicInit() {
+  if (!ac || mus) return;
+  const out = ac.createGain(), lp = ac.createBiquadFilter(), duck = ac.createGain();
+  const dly = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain();
+  out.gain.value = 0; lp.type = 'lowpass'; lp.frequency.value = 600; lp.Q.value = .7;
+  dly.delayTime.value = .375; fb.gain.value = .32; wet.gain.value = .25;
+  duck.connect(lp); dly.connect(fb).connect(dly); dly.connect(wet).connect(lp);
+  lp.connect(out).connect(ac.destination);
+  const nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = nb.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  mus = { out, lp, duck, dly, nb, step: 0, next: 0 };
+}
+function mNote(type, freq, t, dur, vol, cut, echo) {
+  const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+  o.type = type; o.frequency.value = freq; f.type = 'lowpass'; f.frequency.value = cut;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+  o.connect(f).connect(g).connect(mus.duck); if (echo) g.connect(mus.dly);
+  o.start(t); o.stop(t + dur + .02);
+}
+function mNoise(t, dur, vol, type, freq) {
+  const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = mus.nb; f.type = type; f.frequency.value = freq;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+  src.connect(f).connect(g).connect(mus.lp); src.start(t, Math.random() * .5, dur + .03);
+}
+function musicStep(s, t, len) {
+  const k = s & 15, ch = PROG[s >> 4], h = heat;
+  if (k % 4 === 0) {                                             // four on the floor, with the rest ducking under it
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + .11);
+    g.gain.setValueAtTime(.5 + .4 * h, t); g.gain.exponentialRampToValueAtTime(.001, t + .3);
+    o.connect(g).connect(mus.lp); o.start(t); o.stop(t + .32);
+    mus.duck.gain.setValueAtTime(.35, t); mus.duck.gain.linearRampToValueAtTime(1, t + len * 3);
+  }
+  if (k === 0) for (const n of ch.c) mNote('sawtooth', mtof(n), t, len * 16, .03, 900);                  // pad
+  if (h > .1 && k % 4 === 2) mNoise(t, .16, .1, 'highpass', 7000);                                      // offbeat open hat
+  if (h > .2 && k % 4 === 2) mNote('sawtooth', mtof(ch.b), t, .2, .24, 300 + h * 900);                  // offbeat bass
+  if (h > .6 && (k === 7 || k === 15)) mNote('sawtooth', mtof(ch.b + 12), t, .12, .16, 300 + h * 900);
+  if (h > .35 && (k === 4 || k === 12)) mNoise(t, .16, .22, 'bandpass', 1500);                           // clap
+  if (h > .5 && k % 2 === 1) mNoise(t, .04, .05, 'highpass', 9000);                                     // sixteenth hats
+  if (h > .5 && (k === 0 || k === 3 || k === 6 || k === 10 || k === 13))                                 // chord stabs
+    for (const n of ch.c) mNote('sawtooth', mtof(n + 12), t, .16, .045, 1400 + h * 1500, true);
+  if (h > .75 && k % 2 === 0) mNote('square', mtof(ch.c[(k / 2 * 3) % 4] + (k >= 8 ? 24 : 12)), t, .12, .03, 2500, true);   // lead
+}
+function musicTick() {
+  if (!mus) return;
+  const on = musicOn && !paused, now = ac.currentTime;
+  mus.out.gain.setTargetAtTime(on ? .55 : 0, now, .15);
+  if (!on) { mus.next = 0; return; }
+  if (mus.next < now) mus.next = now + .05;
+  mus.lp.frequency.setTargetAtTime(500 * Math.pow(2, heat * 5.2), now, .3);
+  while (mus.next < now + .15) {
+    const len = 60 / (120 + heat * 8) / 4;
+    musicStep(mus.step, mus.next, len);
+    mus.next += len; mus.step = (mus.step + 1) % 64;
+  }
+}
+setInterval(musicTick, 40);
 function tone(freq, dur, vol, type = 'sine') {
   if (!ac || muted) return;
   const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
@@ -575,6 +644,11 @@ function update(dt) {
   }
 
   weather(dt);
+  let near = 0;
+  for (const b of bodies) if (b.deep <= 0 && Math.abs(b.x - boat.x) < 150 && b.y > boat.y - 420 && b.y < boat.y + 40) near++;
+  const rough = Math.min(1, (Math.abs(env.wind) / 300 + Math.abs(env.tide) / 70 + fronts.length * .5) / 2);
+  const want = state === 'play' ? clamp(.12 + seaIdx / (SEAS.length - 1) * .5 + Math.min(1, near / 10) * .3 + rough * .15, 0, 1) : .06;
+  heat += (want - heat) * Math.min(1, dt * (want > heat ? .9 : .5));
   for (let i = 0; i < 4; i++) step(dt / 4);
 
   // keep the finger target close to the tug so it never winds up behind something heavy
@@ -917,6 +991,15 @@ el('mute').addEventListener('click', e => {
   e.currentTarget.setAttribute('aria-pressed', muted);
   if (!muted) audioInit();
 });
+el('music').addEventListener('click', e => {
+  musicOn = !musicOn;
+  try { localStorage.setItem('garm.music', musicOn ? 'on' : 'off'); } catch (err) {}
+  e.currentTarget.textContent = musicOn ? 'Music on' : 'Music off';
+  e.currentTarget.setAttribute('aria-pressed', musicOn);
+  if (musicOn) audioInit();
+});
+el('music').textContent = musicOn ? 'Music on' : 'Music off';
+el('music').setAttribute('aria-pressed', musicOn);
 document.addEventListener('visibilitychange', () => { paused = document.hidden; });
 
 // ---------- go ----------
