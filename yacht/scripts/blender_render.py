@@ -29,7 +29,7 @@ SHOTS = {
 }
 # partitions removed for a shot, as naval boxes (x0, x1, y0, y1) tested against object centres
 HIDE = {'guest': [(7.9, 9.95, -0.3, -0.1), (8.4, 9.5, -0.2, 0.2)], 'crew': [(7.4, 8.9, 0.9, 1.0)]}
-EXPO = {'saloon': -1.3, 'saloon-aft': -1.2, 'nav': -1.2, 'galley': -1.1, 'cockpit': -0.5}
+EXPO = {'saloon': -1.3, 'saloon-aft': -1.2, 'nav': -1.2, 'galley': -1.1, 'cockpit': -0.5, 'owner': -0.9, 'owner-aft': -1.0}
 # warm lights where the deckhead fittings would be: (x, y, z, watts, size)
 LIGHTS = [
     (4.3, 0.0, 1.62, 70, 1.4), (6.2, -1.3, 1.5, 30, 0.6), (6.0, 1.4, 1.5, 25, 0.5),

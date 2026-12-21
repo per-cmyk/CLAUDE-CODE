@@ -7,6 +7,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const root = new URL('../site', import.meta.url).pathname;
 const out = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : root + '/renders/walkaround.mp4';
 const test = process.argv.includes('--test');
+const opt = (k, d) => { const a = process.argv.find((x) => x.startsWith('--' + k + '=')); return a ? +a.split('=')[1] : d; };
+const FROM = opt('from', 0), TO = opt('to', 99), PORT = 8768 + FROM; // --from/--to capture a range of scenes, to split the work
 const FPS = 25, W = 1280, H = 720;
 const N = (x, y, z) => [8.95 - x, z, y]; // naval (x aft, y starboard, z up) -> scene
 
@@ -32,14 +34,15 @@ function along(keys, time) {
 }
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
-const srv = http.createServer((req, res) => { const f = path.join(root, decodeURIComponent(req.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e) { res.writeHead(404); res.end(); } else { res.writeHead(200, { 'content-type': types[path.extname(f)] || 'text/plain' }); res.end(d); } }); }).listen(8768);
+const srv = http.createServer((req, res) => { const f = path.join(root, decodeURIComponent(req.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e) { res.writeHead(404); res.end(); } else { res.writeHead(200, { 'content-type': types[path.extname(f)] || 'text/plain' }); res.end(d); } }); }).listen(PORT);
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const pg = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 pg.on('pageerror', (e) => console.log('PAGEERR', e.message));
-await pg.goto('http://localhost:8768/render.html?h=semi2'); await pg.waitForTimeout(3000);
+await pg.goto(`http://localhost:${PORT}/render.html?h=semi2`); await pg.waitForTimeout(3000);
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'film-'));
 let n = 0;
 for (const [si, sc] of SCENES.entries()) {
+  if (si < FROM || si > TO) continue;
   const secs = sc.secs ?? sc.keys[sc.keys.length - 1][0];
   await pg.evaluate(({ sc }) => {
     const v = window.viewer; document.getElementById('cap').textContent = sc.cap;
@@ -49,7 +52,7 @@ for (const [si, sc] of SCENES.entries()) {
   const frames = test ? [0, Math.floor(secs * FPS / 2)] : Array.from({ length: Math.round(secs * FPS) }, (_, i) => i);
   for (const f of frames) {
     const t = f / FPS;
-    if (sc.area) await pg.evaluate(({ a }) => window.viewer.spin(window.base, a, 0.55), { a: sc.spin[0] + (sc.spin[1] - sc.spin[0]) * t / secs });
+    if (sc.area) await pg.evaluate(({ a }) => window.viewer.spin(window.base, a, 1.0), { a: sc.spin[0] + (sc.spin[1] - sc.spin[0]) * t / secs });
     else { const [p, l] = along(sc.keys, t); await pg.evaluate(({ p, l, fov }) => window.viewer.pose(p, l, fov), { p: N(...p), l: N(...l), fov: sc.fov }); }
     await pg.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     await pg.screenshot({ path: path.join(dir, test ? `t${si}_${f}.jpg` : `f${String(n++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92 });

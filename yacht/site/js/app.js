@@ -71,8 +71,8 @@ $('verdict').innerHTML = [
 // ---------- pictures and film
 $('hd').innerHTML = [['saloon', 'Deck saloon looking forward: nav station to starboard, watch seat to port, the stair down to the cabins between them'],
   ['saloon-aft', 'Deck saloon looking aft to the cockpit: dinette to starboard, galley to port'], ['nav', 'Nav station and the view over the bow'], ['galley', 'Galley'],
-  ['owner', 'Owner’s suite'], ['owner-aft', 'Owner’s suite looking aft: sofa, wardrobe, door to the head'], ['guest', 'Guest cabin, upper berths folded down'], ['crew', 'Crew cabin'],
-  ['cockpit', 'Cockpit under the hardtop'], ['ext-bow', 'From off the bow'], ['ext-stern', 'From the quarter'], ['ext-deck', 'Side deck: solid rail, handrails, granny bars']]
+  ['owner', 'Owner’s suite'], ['owner-aft', 'Owner’s suite looking aft: sofa, wardrobe, door to the head'], ['guest', 'Guest cabin, upper berths folded down'], ['crew', 'Crew cabin from its door: berth with the fold-away upper, own head to the left'],
+  ['cockpit', 'Cockpit under the hardtop, from the starboard wheel, looking into the saloon'], ['ext-bow', 'From off the bow'], ['ext-stern', 'From the quarter'], ['ext-deck', 'From the masthead: solar on the hardtop, flush hatches, the rails and granny bars']]
   .map(([k, t]) => `<figure><img src="./renders/hd/${k}.jpg" alt="${esc(t)}" loading="lazy" width="1600" height="1000"><figcaption>${esc(t)}</figcaption></figure>`).join('');
 
 // ---------- fleet comparison
@@ -98,7 +98,7 @@ $('hd').innerHTML = [['saloon', 'Deck saloon looking forward: nav station to sta
 
 // ---------- water ballast: with, without, heavier bulb
 {
-  const cs = [v3, dry, hb], nm = ['With water ballast', 'Without', 'Without, 800 kg more bulb'];
+  const cs = [v3, dry, hb], nm = ['With water ballast', 'Without', 'Without, +800 kg bulb'];
   const d = (f, dg = 2) => (c, i) => f(c).toFixed(dg) + (i ? ` <span class="note">${sgn(pct(f(c), f(v3)))}%</span>` : '');
   const rw = [
     ['Light ship, kg', (c) => fmt(c.light)], ['Cost against the boat as drawn', (c, i) => ['–', '−€45k', '−€40k'][i]],
@@ -111,7 +111,7 @@ $('hd').innerHTML = [['saloon', 'Deck saloon looking forward: nav station to sta
   const h = (v) => 1000 / v;
   $('wbtext').innerHTML = `<p><b>What you lose.</b> About ${Math.abs(pct(upv(dry, 16), upv(v3, 16))).toFixed(0)}% of upwind VMG from 14 knots of wind up, and ${Math.abs(pct(reachAt(dry, 22).v, reachAt(v3, 22).v)).toFixed(0)}–${Math.abs(pct(reachAt(dry, 25).v, reachAt(v3, 25).v)).toFixed(0)}% on a pressed reach in 20 knots and more. On a 1,000-mile beat in 16 knots that is ${fmt(h(upv(dry, 16)) - h(upv(v3, 16)))} hours in six days. In light air and from 130° aft there is no difference, because the tanks are empty there anyway.</p>
     <p><b>What you gain.</b> €45k, ${fmt(v3.light - dry.light)} kg, two fewer through-hulls and one less thing to manage before each tack. The tanks also take 1.6 m³ a side out of the lockers outboard of the guest and crew cabins.</p>
-    <p><b>The heavier bulb is a poor substitute.</b> It gets back about half the loss in 16–20 knots, but you carry the 800 kg everywhere, so she is slower in light air and off the wind. Its real merit is ${hb.avs - v3.avs}° more vanishing stability.</p>
+    <p><b>The heavier bulb is a poor substitute.</b> It gets back half to three quarters of the loss in 16–20 knots, but you carry the 800 kg everywhere, so she is slower in light air, off the wind and, on these numbers, once reefed in 25 knots. Its real merit is ${hb.avs - v3.avs}° more vanishing stability.</p>
     <p><b>My recommendation:</b> keep it. For a fast cruiser the test is whether the system earns its weight, and 3% to windward for 1% of the boat’s weight does. If you want to defer the decision, have the yard weld the tank boundaries in during the hull build, which I would put at under €10k, and fit valves and transfer pipe later. A third option to price is the Bestevaer approach of larger tanks (2,000 L a side) with a lighter bulb.</p>`;
 }
 
