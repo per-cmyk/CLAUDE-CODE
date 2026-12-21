@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Garm Sailing Game</title>
-<meta name="claude:search" content="Garm Sailing Game is a one-finger arcade game seen from above the sea. A racing sailboat sails by itself while you drag a round tug to shove rival yachts, race marks, crates, icebergs, cargo ships, whales, oil platforms and mines out of its way. Heavy things resist, ramming at speed hits harder, and cross tides, wind gusts and swells push everything around. The sea changes colour as you pass through eight named stretches, starting with a crowded regatta start, and the distance in metres is your score. A protect-the-vessel, push-the-obstacles survival game for phone or mouse.">
+<meta name="claude:search" content="Garm Sailing Game is a one-finger arcade game seen from above the sea. A racing sailboat sails by itself while you drag a round tug to shove rival yachts, race marks, crates, icebergs, cargo ships, whales, oil platforms and mines out of its way. Obstacles often arrive in built formations with a weak point to find, so it plays as a real-time puzzle. Heavy things resist, ramming at speed hits harder, and cross tides, wind gusts and swells push everything around. The sea changes colour as you pass through eight named stretches, starting with a crowded regatta start, and the distance in metres is your score. A protect-the-vessel, push-the-obstacles survival game for phone or mouse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=Saira+Stencil+One&display=swap" rel="stylesheet">
 <style>
@@ -155,14 +155,14 @@ addEventListener('resize', resize);
 // ---------- seas: each stretch has its own water and its own traffic ----------
 const SEA_LEN = 3000; // px of travel, shown as 300 m
 const SEAS = [
-  { name: 'Harbour Mouth', a: '#3fb7bd', b: '#1c8ba3', tide: 0, wind: 0, swell: 0, mix: { flotsam: 5, containers: 2, wall: 2 } },
-  { name: 'Race Start',    a: '#35b0d6', b: '#17709e', tide: 0, wind: 150, swell: 0, mix: { fleet: 6, rounding: 2, flotsam: 1 } },
-  { name: 'Shipping Lane', a: '#2f8fc4', b: '#1b5f9c', tide: 40, wind: 0, swell: 0, mix: { ship: 4, cross: 3, containers: 3, flotsam: 1 } },
-  { name: 'Whale Road',    a: '#1f6fa8', b: '#123f7a', tide: 20, wind: 0, swell: 150, mix: { whale: 5, flotsam: 2, ship: 1 } },
-  { name: 'Oil Field',     a: '#c58a5a', b: '#5d5f7c', tide: 0, wind: 280, swell: 0, mix: { platform: 4, wall: 2, flotsam: 2, cross: 1 } },
-  { name: 'Ice Edge',      a: '#9fd3e6', b: '#4f9cc4', tide: 65, wind: 190, swell: 0, mix: { bergs: 6, whale: 1, flotsam: 1 } },
-  { name: 'Mine Belt',     a: '#1d3a5c', b: '#0b1c33', tide: 45, wind: 0, swell: 190, mix: { mines: 5, ship: 2, flotsam: 1 } },
-  { name: 'The Long Haul', a: '#2a5a6e', b: '#0f2b3d', tide: 70, wind: 300, swell: 210, mix: { flotsam: 2, containers: 1, wall: 2, ship: 2, cross: 2, whale: 2, platform: 2, bergs: 2, mines: 2 } },
+  { name: 'Harbour Mouth', a: '#3fb7bd', b: '#1c8ba3', tide: 0, wind: 0, swell: 0, mix: { flotsam: 3, containers: 2, wall: 1, rack: 2, arc: 2 } },
+  { name: 'Race Start',    a: '#35b0d6', b: '#17709e', tide: 0, wind: 150, swell: 0, mix: { fleet: 4, rounding: 2, abreast: 3, flotsam: 1 } },
+  { name: 'Shipping Lane', a: '#2f8fc4', b: '#1b5f9c', tide: 40, wind: 0, swell: 0, mix: { ship: 3, cross: 3, containers: 2, flotsam: 1, lever: 3, funnel: 3 } },
+  { name: 'Whale Road',    a: '#1f6fa8', b: '#123f7a', tide: 20, wind: 0, swell: 150, mix: { whale: 5, flotsam: 1, ship: 1, arc: 2, rack: 2 } },
+  { name: 'Oil Field',     a: '#c58a5a', b: '#5d5f7c', tide: 0, wind: 280, swell: 0, mix: { platform: 4, wall: 1, flotsam: 1, cross: 1, gate: 3, ringmine: 3 } },
+  { name: 'Ice Edge',      a: '#9fd3e6', b: '#4f9cc4', tide: 65, wind: 190, swell: 0, mix: { bergs: 4, whale: 1, flotsam: 1, keystone: 3, channel: 3 } },
+  { name: 'Mine Belt',     a: '#1d3a5c', b: '#0b1c33', tide: 45, wind: 0, swell: 190, mix: { mines: 3, ship: 2, flotsam: 1, fuse: 3, ringmine: 2, gate: 2 } },
+  { name: 'The Long Haul', a: '#2a5a6e', b: '#0f2b3d', tide: 70, wind: 300, swell: 210, mix: { flotsam: 2, containers: 1, wall: 2, ship: 2, cross: 2, whale: 2, platform: 2, bergs: 2, mines: 2, rack: 1, arc: 1, lever: 2, funnel: 2, gate: 2, ringmine: 2, keystone: 2, channel: 2, fuse: 2 } },
 ];
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 SEAS.forEach(s => { s.ca = hex(s.a); s.cb = hex(s.b); });
@@ -224,6 +224,7 @@ function add(type, x, y, o = {}) {
 
 // ---------- spawn patterns: each returns how much sea it takes up ----------
 const lane = spread => clamp(W / 2 + (Math.random() + Math.random() - 1) * spread, 24, W - 24);
+const fx = () => W / 2 + rand(-45, 45);
 const racer = (x, y) => add('yacht', x, y, { tvx: pick([-1, 1]) * rand(45, 72), tvy: -rand(25, 50), tackT: rand(1, 4) });
 const P = {
   flotsam() {
@@ -280,6 +281,74 @@ const P = {
     add('mark', x, -70);
     for (let i = 0; i < 4; i++) racer(clamp(x + rand(-120, 120), 30, W - 30), -150 - i * 55);
     return 380;
+  },
+  // ----- formations: built shapes with a weak point, each a small puzzle -----
+  // a billiard rack, point first: ram the point and it breaks apart, lean on it and it stays a wedge
+  rack() {
+    const x = fx(), n = seaIdx > 2 ? 5 : 4, col = pick(PAINT);
+    for (let r = 0; r < n; r++) for (let i = 0; i <= r; i++) add('barrel', x + (i - r / 2) * 25, -30 - r * 22, { col: r % 2 ? '#f6f1e4' : col });
+    return n * 22 + 60;
+  },
+  // a dome that closes over the boat: break the crown before you sail in under it
+  arc() {
+    const x = fx(), R = 95, col = pick(PAINT);
+    for (let i = 0; i <= 10; i++) { const q = Math.PI + Math.PI * i / 10; add('barrel', x + Math.cos(q) * R, -40 + Math.sin(q) * R, { col: i % 2 ? col : '#f6f1e4' }); }
+    return R + 80;
+  },
+  // two heavy arms of containers meeting at a single barrel: knock out the barrel and the arms swing open
+  funnel() {
+    const x = W / 2 + rand(-20, 20), col = pick(PAINT), col2 = pick(PAINT);
+    for (const sd of [-1, 1]) for (let k = 0; k < 4; k++) {
+      const t = (k + .5) / 4 * .9;
+      add('container', x + sd * 140 * (1 - t), -40 - 165 * t, { a: Math.atan2(-165, -sd * 140), col: k % 2 ? col : col2 });
+    }
+    add('barrel', x, -40 - 160, { col: '#f6f1e4' });
+    return 260;
+  },
+  // a ring of drums round a mine: set the mine off and the ring flies apart, from a safe distance
+  ringmine() {
+    const x = fx(), col = pick(PAINT);
+    add('mine', x, -95);
+    for (let i = 0; i < 10; i++) { const q = i / 10 * TAU; add('barrel', x + Math.cos(q) * 50, -95 + Math.sin(q) * 50, { col: i % 2 ? col : '#f6f1e4' }); }
+    return 200;
+  },
+  // a wall of ice with one gap, corked with crates: clear the cork, the ice is too heavy to shift in time
+  keystone() {
+    for (let k = 0; k < 7; k++) if (k !== 3) add('berg', 20 + k * 60, -70, { r: 27 });
+    for (let i = -1; i <= 1; i++) add('crate', 200, -70 + i * 27);
+    return 170;
+  },
+  // an ice channel with cargo jammed in it: push the jam up and out the far end
+  channel() {
+    for (let r = 0; r < 5; r++) for (const sd of [-1, 1]) add('berg', 200 + sd * 52, -50 - r * 52, { r: 24 });
+    add('crate', 200, -76); add('barrel', 200, -154); add('crate', 200, -232);
+    return 340;
+  },
+  // a drum wall with a mine for a keystone
+  gate() {
+    const col = pick(PAINT);
+    for (let r = 0; r < 2; r++) for (let x = 20; x < W; x += 30) if (Math.abs(x - 200) > 16) add('barrel', x, -30 - r * 30, { col: r ? col : '#f6f1e4' });
+    add('mine', 200, -45);
+    return 140;
+  },
+  // a line of mines close enough to set each other off: light one end early, while it is far away
+  fuse() {
+    for (let i = 0; i < 5; i++) add('mine', 44 + i * 78, -40 - (i % 2) * 18);
+    return 150;
+  },
+  // a drifting hulk lying across the lane, resting on ice: push the free end and it swings like a lever
+  lever() {
+    const sd = pick([-1, 1]);
+    const h = add('ship', 200 + sd * 40, -90, { a: sd > 0 ? 0 : Math.PI });
+    h.ha = undefined; h.hull = '#6b4a3a';
+    add('berg', 200 + sd * 95, -42, { r: 26 });
+    return 220;
+  },
+  // a rank of racing yachts in echelon, tacking together
+  abreast() {
+    const tk = pick([-1, 1]), sp = rand(50, 65), up = -rand(30, 45), tt = rand(1.5, 3);
+    for (let i = 0; i < 6; i++) add('yacht', 45 + i * 62, -50 - (tk > 0 ? i : 5 - i) * 16, { tvx: tk * sp, tvy: up, tackT: tt, sync: true });
+    return 220;
   },
   mines() {
     const n = 3 + ((Math.random() * 3) | 0);
@@ -521,10 +590,10 @@ function update(dt) {
     }
     if (b.type === 'yacht') {
       b.tackT -= dt;
-      if (b.tackT <= 0 || (b.x < 40 && b.tvx < 0) || (b.x > W - 40 && b.tvx > 0)) { b.tackT = rand(2.5, 5); b.tvx = -b.tvx; b.ha = Math.atan2(b.tvy, b.tvx); }
+      if (b.tackT <= 0 || (!b.sync && ((b.x < 40 && b.tvx < 0) || (b.x > W - 40 && b.tvx > 0)))) { b.tackT = b.sync ? 3.5 : rand(2.5, 5); b.tvx = -b.tvx; b.ha = Math.atan2(b.tvy, b.tvx); }
     }
     if (b.fuse >= 0) { b.fuse -= dt; if (b.fuse <= 0 && !b.dead) explode(b); }
-    if (b.type === 'ship' && Math.random() < dt * 14) {
+    if (b.type === 'ship' && b.ha !== undefined && Math.random() < dt * 14) {
       const c = Math.cos(b.a), s = Math.sin(b.a);
       parts.push({ x: b.x - c * 78 + rand(-8, 8), y: b.y - s * 78 + rand(-8, 8), vx: 0, vy: 0, life: 0, max: .9, r: rand(2, 5), col: '#eafafa' });
     }
