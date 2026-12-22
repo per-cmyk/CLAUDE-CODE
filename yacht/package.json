@@ -1,0 +1,17 @@
+{
+  "name": "deck-saloon-58",
+  "version": "1.0.0",
+  "description": "Concept study: 58 ft aluminium deck-saloon fast cruiser. Parametric hulls, hydrostatics, VPP and 3D model.",
+  "scripts": {
+    "study": "node src/study.mjs",
+    "test": "node src/calibrate.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "type": "module"
+}

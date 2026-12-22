@@ -1,0 +1,143 @@
+{
+ "note": "Published particulars of reference yachts, collected from builder pages and press tests via search extracts (not verified against spec sheets). disp is light displacement in kg unless noted; sa is upwind sail area (main + jib) in m2; lengths in m.",
+ "boats": [
+  {
+   "id": "swan58",
+   "name": "Swan 58",
+   "kind": "GRP performance cruiser",
+   "hull": 17.96,
+   "lwl": 17.09,
+   "beam": 5.27,
+   "disp": 25400,
+   "ballast": 7500,
+   "draft": 2.7,
+   "sa": 214,
+   "gennaker": 334,
+   "measured": {
+    "source": "ORC certificate, via windregatta (row alignment flagged as uncertain)",
+    "vmg": {
+     "8": 5.02,
+     "10": 5.69,
+     "12": 6.08,
+     "14": 6.31,
+     "16": 6.46,
+     "20": 6.64
+    },
+    "twa": {
+     "12": 41.1,
+     "16": 40.1,
+     "20": 39.6
+    }
+   }
+  },
+  {
+   "id": "swan65",
+   "name": "Swan 65",
+   "kind": "GRP performance cruiser",
+   "hull": 20.11,
+   "lwl": 18.38,
+   "beam": 5.62,
+   "disp": 27250,
+   "ballast": 6570,
+   "draft": 3.5,
+   "sa": 240,
+   "measured": {
+    "source": "Yachting World test: just over 9 kn at about 40 deg true in 15-18 kn",
+    "vmg": {
+     "16": 6.9
+    }
+   }
+  },
+  {
+   "id": "garcia60",
+   "name": "Garcia Exploration 60",
+   "kind": "Aluminium centreboard explorer",
+   "hull": 18.27,
+   "lwl": 16.77,
+   "beam": 5.4,
+   "disp": 35000,
+   "ballast": 9650,
+   "draft": 3.65,
+   "sa": 195,
+   "dispNote": "not stated whether light",
+   "zb": -0.7
+  },
+  {
+   "id": "garcia52",
+   "name": "Garcia Exploration 52",
+   "kind": "Aluminium centreboard explorer",
+   "hull": 15.84,
+   "lwl": 14.59,
+   "beam": 4.8,
+   "disp": 18880,
+   "ballast": 6574,
+   "draft": 2.9,
+   "sa": 121,
+   "measured": {
+    "source": "yacht.de test: just over 7 kn at 45 deg true in 15 kn, 1.5 m swell",
+    "vmg": {
+     "15": 5.0
+    }
+   },
+   "zb": -0.6
+  },
+  {
+   "id": "oyster595",
+   "name": "Oyster 595",
+   "kind": "GRP luxury deck saloon",
+   "hull": 18.1,
+   "lwl": 16.81,
+   "beam": 5.36,
+   "disp": 30807,
+   "ballast": 9000,
+   "draft": 2.68,
+   "sa": 177,
+   "ballastNote": "ballast not published; assumed"
+  },
+  {
+   "id": "hr57",
+   "name": "Hallberg-Rassy 57",
+   "kind": "GRP bluewater cruiser",
+   "hull": 17.44,
+   "lwl": 16.77,
+   "beam": 5.11,
+   "disp": 28000,
+   "ballast": 9900,
+   "draft": 2.43,
+   "sa": 181
+  },
+  {
+   "id": "bestevaer56",
+   "name": "Bestevaer 56ST",
+   "kind": "Aluminium pilothouse cruiser",
+   "hull": 17.58,
+   "lwl": 15.6,
+   "beam": 4.64,
+   "disp": 21000,
+   "ballast": 4000,
+   "draft": 3.5,
+   "sa": 145,
+   "lwlNote": "waterline not published; assumed"
+  },
+  {
+   "id": "pogo50",
+   "name": "Pogo 50",
+   "kind": "Ultralight planing cruiser",
+   "hull": 15.2,
+   "lwl": 14.6,
+   "beam": 5.15,
+   "disp": 8900,
+   "ballast": 3200,
+   "draft": 3.5,
+   "sa": 151,
+   "gennaker": 200,
+   "lwlNote": "waterline assumed",
+   "measured": {
+    "source": "TackRegatta fleet data",
+    "vmg": {
+     "20": 6.71
+    }
+   }
+  }
+ ]
+}
