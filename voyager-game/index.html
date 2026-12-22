@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bullhound Voyager</title>
+<meta name="claude:search" content="Bullhound Voyager is a knowledge quiz game about Bullhound Capital's 2026 year, its funds and portfolio companies. The player pilots a blocky pixel-art spaceship outward past stars and galaxies by typing one answer to each of seven open prompts in 25 seconds; rarer answers score more and fly further along a star chart. A multiple-choice training mode has shields and a scan lifeline. Voxel, retro pixel look with a starfield; a trivia game, a quiz ladder, a space explorer quiz.">
+<style>
+@font-face { font-family: "PS2P"; src: url(data:font/woff2;base64,d09GMgABAAAAADDgABAAAAAAo5QAADB/AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYcgzwGYACEbAiBYgmaFhEICoKJUIHrZAuDRAABNgIkA4Z0BCAFhEoHhF4MgTEbyJFVB2LEHeDgkiZSjEQIGweAQH3FQFVvB3IcbeUK+A9wihJYG6OnUAshhGYwU8sJisSmGdGEOziHGsMYsqVz0we/TuoFtPqyNKPSs/LvM7A+RxU8I/hz29u6bf1GpfgMuypbQre8/NnueIYU2tGu8t/PwLaRP8nJC8/De9afm7QdQBnYK2GwylrveWn/ASjxj7d7G/DGv8iSwOPpzHIv//91ZvdJXyacUYBky5JBMrHs/PG3HQAyBmEBQ9xUe3rPQp9yi3a7av1PW0owvQNqnua7upM2RBvSkRGkoGRzFcCizKirnjbA5n/TqkoSmFHg2/2YkDYfj+6lQ6YnR/z/X6Pd9/58sTHZv5Y2LxYaPojNOQzifyuRUIiNVPGQKIWMnc2HqKbl9OQNku7+HRIDKi7EDAAwpLbQVvnRG1Km9RPNmZBlUBu6DF1G4sxB6CTBVaJOVAlANO6XalL/2qGBBkDOyK6z0dkk1dSsziok10KhipXPIfpR8AnCaTaJJa369XQGzB8w8v9nqlVaVQAIUOPINS6yfEvt7vkgkT1nMv9yE10G/l9dxa5CN8SGEwCBOgKiHCjKYKQ11OqhuhtUE9I80j+uc1jjOLrzkZYacbzRGWczb7K7LJrJzqXJJUlyOsb0DbRPSUh27Zdfhec7NNGQVhEQW0REQc2k9n+ytWtu+C8tYPf5ySPPistc5oIc2a14jGl1uk42W8spJBZUUMrQFJIvt0cAW75+9YSbKKioCGCtjqUoJXedJiTtjhX9sMcTKb72GtYwmzGgYMQSKxC4zzZggQHKPx2omLBeq+8AGlDt/3KDr0Kt73T37N6Rkmb/zn3IQ6eFxNSY8rMJJt6zkUFqyWGPARAsEfxRcMWaYKANhbnECQTeUkGjNeFafxmRob3p4Qq2mBgxMrH9cAqNSbRBdiKGgruqB5uFymLGoWCPiZmgnkHrMYpfM5qxmGYqhLCmAlIap10RDRoRR2OoeeNKBAH8tlDCVFOBUTszU0NT4Sa38ifSmEF9KrMxgjJVaQFq063STlKOIl5WvrIFN1j8NCrFYQga6lMA9alUFRYBKK/bBFoN/TpXVEQbFP7qptAw4ArYiZdpJLMkpnHbr5xU7ir3VdFcNW/NXwsqszo1rPWBp54T+AYNsxm4t9dIkGVxstGborlonprvrtqtYv4E1He8ew/Gb9/fbr+Nvw2/bsLjefIXZeDjAY8rH9d4bP9o06OMP/1bjQCQAOq4DjKbr5xMJoHk/21A5R8W8B97OM15FrKSVczmIH+xlv9ZzJ8s4hhHOMo8zmHAFjsOOOGOB5544U8AGkGChYoVL0GiJMkyZMqSLddy5rCCGyzhAXnKlKuptgYaaqSxllppra12Ouihl9766Ke/CpWqVBtmKddYxgl28i+72Mdu9nOdi9znErr1nGQdl3nIVY4zlWnc4RQXmMtdpjDSBmYyg1nMxxIjJqxZYMUGe9xwxgVX/PDGB18cCREpTLhoEQ4RJV2KVGlyxOmrSL4CJQoVK1VDfXXUVU8LTTXTXC3tddFRJ910dpiuBhtgoEGG6GmoGN2tYTVb2MpmKv8xvvNdGWg+Oj3V2van6O01OtSnvxn9EQzkSUujRPiFUf4xXcEGccb3ArD0C6ETS3SdeuJZU6tMiMfIZzwlI/32wIP5geyrhCYuEEK6DQgiOkuyqcVjS8nGIfjtOJn5pMkM+0TvoEfXyGvKRth86rVo9fE8eHz93M+DUlhrqhUCCtdEOmQmWWDax0qqxEG+nYJj5I/THvHZ0VAai/IBrEEavwMmIQS1IisEIY77oxAsZRs9kBnpEFTEuqeiO7p0pxI6kCaWzBYtGodFmTkUgDyjkAC1n2zSJijn9NDPjEDW8oqsUho3yMwNH9fV9GTwEnQA+ZYnWWqKFo50OV+x6RbtBpLBiGvUnR67gNBdojQ7Js1JEyo5S7eNMZ/uFwe/GGajI3uFx0BysRvfncdu3H6InmtpGxCvaZOMT1qZLLGvR2ZE9LKecGg2DztMe5KaWnFj3Y6yIak71OX4xYwxNU0RmJAATOyRNn6fPPJa6Tq0tGXQLpI04sL9xSxDNmmCSkAsihnpHNddYBCkJ2mw1TJsg5G5eSv8YphnPc2/WkTkyWhokMjVIvbSti9s0Q1zXweW+ufRqHFowy9tfY+pRIvFh8fsgrDY2SQcFqTpgGHLdc+gZLgSeKDBzUiqDsrGui+zuI8sV/NHbfhyTst3AWUUG5FGJBanBgbEgME4YvosWZiFvN8CxPUuSRD9hoh+fwfE7aFNSKNtz7Du0KNfd/TpZBOHSJr+E40SQhi4PCkxl8UPlkrulmt2QdyyXLcL0URlEtnCZLKVMbKNKWQ7c5EdzE12Mg/ZxbzjWSPm35SuydK2F1SkKxslXaO5Tkk1/mhHK2nGH/+g3m0PrYKWnnQP3U01oEmCSSTJZKIzRlJMIQZzEZO5SZp5SIZ5G7ZBvV5J/vTI6AQd6YNLqLQFle2yb1UwzLeZb9FrigYYBFuzLum2BMbwjEoZgZSsr2uTuiq2ikLrI385TFSXDRSuW6NicAO3XfUvQ6PBaiRrFAHt9wn1bwDA8IHcLpXh9Ul+v9QMagxGvp8Q/JfIsm6qybFs9JkgiYNvb900RYJqoKIKoW+Powv54z4RxxP8vgqw6dd7bRrDtL6Ws2wZQl1F4hgzrtj96vSK9lEuCFDn1ugu2nlUMveRGcBRASfe4z75hv8qaaOa+ksyR7dfcB616RHIOtcVSj+SiX2polfj58dVJBEPhbJIhzzSHUuqqOjRfHkfVRKAzJR+uq10ekSfknFHZctGJBnxnaPsgMX45IqRqEivkJmaaWM0KSNyn9mm8nCw7JjDhllQTLJf6tZIspujh220H2FwsKLrsOCkLEPfHU77CrVotZIa14HKUoy5DHXOwinPFzFwfVsWU+Libu8OVhCFilcB36mLZd7fN+IHY6blPUeEX1cng0cdqlIYXrNcO+/9ppvq+KW5jNCcn/aGYas98KkDw3Y7ayu42Qpzq89pZKJiYZKIHFQXpaZYyem6r8bu3JZ+ytAUDzOWNYX6/Z9i4L6gDfiqj6/ltko4SkEHrGQ0jlbbHPZYTa8FLamlkZw83ZdZ3+hegz09GrdTtdae7D96wBRQd2xVLxMHDZt3cmgrqCNBhX7Wk8G8w2Ytj/FQ77QjpgGGRI8yIse2EehxRuTEIDCiJxmRU9sI9DSj08+YrwA2QM/GiJy7iUDPx4hceBFA9GKMyKWbCPRyjNQV1VSwqxCRa9sIdMKITAeBMZ0xIvNtBLpgpJf46IBdx5jcuIlAb8ZI3yJA6O0YkTs3EejdGJ28Z6CzkPo+OMZ+jT+ge9XD2ceI8slHBrGSxwmKPUkQeVpCVzp9Fu/S7+Jd/T3BG/3BupEfE0R+ShD5uQTnRn+JO/TXuEN/izv0d4uQ5wkiLxJEXpbQI/RVvEdfx3v0TbxH31qEvEsQeZ+gcz7YX71MurRu4dr0LFdyav3zefxzbosIYjbjAMATADkK8hOcKuDyHTABEahzYJ5TVPg/YDlGUaFMc0K05lhDImGLnquSqEpuky1LuBs5s6oyagy8jIokJoIKKAV6f/Vx5bQfe3fRrnUDxx0EIHWXvJJGpqCaUGEqs0F0cGip9cQdvWKqA9RdCYSGa0iDqM+jNth2sGl40HhKpvI9s3rvafbkL8thm2nbycxCzh/cMTk9/+h7m6ZZO/8YEcQQqGfavcz2/unjYAf9k8G2syiLyw8e/DczsH0w2geCGALknv0gA6tKGaDYr+vw7Whp7p7nA2Rj/kD/kKPfMyxsyI2W3pnbYNOTFFDfDjaU8O1NB/LvPW0a8smTbT9NNk19P6U0eKV/MNXTmBOHROTsiYUgM/Swe4tMZJK/ykyWG6amfU9SAGgRIQhFTv734EnGonHkJHm7fhh66xHBAqCC6j3rTZ094JL4cP5kCRECFkyGn+F50/rnZYmCS9DZBYOFQJgzoUWnw1cnjiVvuAZrDNqZqii2Oi5DOQtyTV8G/UgW8BKWvqoqJn38jsH5ibcGqzFlOJ4TPSeu4HwmjXWDDU58OyQdWuOmtZzueF6kSTUPIFGjoIzocsCxwn2gzmucT71M85uG+BVw3AyEuppHVtJqT/yvwbfJDiMKiQbDZw/B8rar2G4lybDuddDA0U7OtwrnO6EmIhrWGlK7+3CWcBNSGr0rayU6NxgxRIXsehw3KNUzIC2DTBIRFrq1QRS9lhGrEToT1YU5VAsLa6/FQuftxLwJK0o/1wVYgAvQovEdaRtE6IvoBOQwOrUkMkDGNEveQVThTJG0s81xU5GgvxQjCSY8pfwGtuj7B5yV5cA5Vz0mxBDmoM3si79gKmXaZwZ6CaTaOlITCgLcyvvoAMNUTqgTfHBKptQrYG6219OCQ9YY2Np9xm/g5FwUS2hWIVI80s4CA9rRNjvEwt5L53pggCd6GRfnrAQ9TcfEDl8Lj+06arGFErZhPWTYvyqhr47FbRIOxt06JEY0RG1hUWWumhX77cEFDUIrG0ru4JnCtcFiTrr2vsDFHcvWPrBPiJKEhqcdCFDFvaMNi6ayUWXAo78nRsulVANJDyfEJIGullDYOjPG3ijsqI5o/rCc4vmC1zWL0b+HHOfmT1r6Vr8zj6oWp9znvqFoBkO0mFyDIemR3AJUwbfgzVmY9JKCZwm1NrLLsADjoFPmJZWoCEHibb8iTkZz4yWDd6bCG8DAM6it/GTVCdoFoAoWaEcsS4GcNMCuWdaeC9HObBLDKupuwiaRnudkM+p1/KhVB6lG1YLzNTehfohjZsC1Pko52yZqf6aHeRNw8S4KSbLGBbeclZhQxFyLSLpCARYExZ25lDU63AFjmn/KWopYMsnTwBy4A/PKlZi7w0owxNjSNslLrb1GWOv2sy1KrsnUHhWvDC9RUO1KRZjIKcd4ZHdvZEh8ZYn4AmGsMpBKEosBsXayurhaTLpSWEYjzYUiFvJhuMqO57EAb6zpqPMm0oZzLeEIqBsGZrW/8ECLTvtAVocDiVgi0z5a8hIsiC+DzmlzKgQkOIQSvMbcdfzGuEd3z3FF5T38ahGAAvM1s/w/Lx9jo6i1TiyK7MPw0sICwKiosWGGa3bnoMjIWnmGQ13O4TZ1ysDyuRQb4ZKBIwLdT1q7d9rBT/Ya7IUZaZsKVVHvIKoVOk6ouT0IodQV1bpiZ4kzHJpWrOjBLdgit3eI0zlE7rB8+ESxyxxTvoycsym4Bbd1357UpCSVSVW5y198yhad+/rFH2NWYPwNGFba7eDVYZ2Be7MyRu0F3FN+S9fQsnOpLPbEbIxv2VciCR7g0g8QDofzSlw9cfTorAuf9cmyHguuA6sKPQYtiaTllpOtAgCXkuQ18ECXzTBwm+hCL4wYDO0XTCct22/k4BXb8EDHHX5aHuOBhzx4H8wCjeatJvICA8oufImp5Qv7nmDgC7Mg87GV+XSA8DeaFv8A5+3A7oJaBgYKxA5Af7yVb2htSItS8biWZE9sxch9mK8yaiF07+IW5bsMjN5T3dgJlwjCjXCIeuudNtQ6aefQFXjkuBgIEsKa2wLH12RdnWspBrgL6DrypG/VoS3ATlca8CwkT/FYQ6/9RYUQ023PefxUnS2uwfXlHwKiFRL+tMsm+jcacqTxmuf8DnPOb/ZFnQYS5wNtcIpTWATNT7ay4fLk1Gsfa2f8+gWcdBGlle5AEhRIbkojSZCkSRAgkuRDs66QHB369a8M4UOC8gn264/6kuh4mF83ulYokuJ8jsQc4JW/bDX478uuw8a+Z1oBNeSH+nCSkoiIKLweD45LzfxpgKZRUt1LcbeIr7C0FKLteodgB486NNDJgtI5PcVTpsq3qyaBlhD79vf5uqtYzF7wEFV/LgKN2eyCgwqtH+QLlkJTMmVcZZ/RYVASesV6RO9dUNlloFfOeXQZSlZK55S595WYfXrYBVgyeSSIWgnxjPdYBEDUl51FUCa27BKkOaEtg5lRBzMTyDuCmetRxtTOWTlup8PInC6Ngp6QIs9EUyNXjidK0aZbXkd/RBS15E70ae6S1s4mmN51jqGUC40U/NmJPGC6uTjEcA+SMbD/YRkpSp01MteqZ/WAYYMhco62LJyqDuDRflmsIgLtjmxXT+REi03WOSkFhdeAs5YtkHR9GQuOFylgKPHiwedqrtBNThiAFwVl264Yq6Hrg24EKpfbw4bZymSDYjqx3/S1ECQWhhwMXUs4yROlWJZ3kRym8LYtbc1TmWDjHI9mea/twl5tajYX7kUCthBXfEEqkQfFfNdARKqGi34IkMcbFvvBcPo4C2MahUR97HIrglhybIR53j6mXLIG4xIkss+uL0m0X0v+K9/pWjUA5l6kVVa9lCqRR+21Plkg9QfBQufoz6kB4vB1V8rWiZdjMfbIx7zC+QrZs29CfBKgwr0qCkF2+DHCiqEm8jWjsQ4h4sWLiO8t35o3euNDw8mHzGMWGIHcEpn91/UY2z/HjKumpkOUF6cJCF4p6jDuwhWV2r9lIU2KQ1Fyh6+S8Ib40IBwPTdnVua/px3EAYbGJp9d+M7Eq1sb+1slyOh+JjGHcC8ug8mJjz1SEwS6ptww60SVZpTVFA5hMRO6slqxxiti96pwPykeEAHNma2/A5XNEEtiv63Em99ZPKYQ0pyjC/hJ9soROx3GA4pgc9kAIFycCtIIenoNGzXasryp8NSNfWltUrzuLnv+yZAzms/HZshG701+gfOF6I9FO+xuphQXrZ5vBOISuBFe0YOgUT5sUTvjInolf0uyobCfZfXWqndEjTyouQYuO8E1aSufPGyqjN+VZZBByeB5nu58UDmHyiURAXSuraNs2OdyDgjEczOS0tpJFoU6KgQbvnKSF40xXVgPTuq+eF+uKUmbuf5st4jxfAgjFyawnrSOkZPQQncfCZHzrJYtwCsfiUhrf6bSDioX2pSt/pF1itrnnqFo1FQhEu4Hll4vrr1uRfEqiPY9J/lWBJepKi5DLEODCGuER5j89YR1EEfbHB14u8euFJfOurqrdO/vPwlDM0OFPLzVOuY1KHwxprHv7RGlGRydVB6e6mm5F01IIFAoocqNfuVaf0GEUG1PgJUg+/qsAZ+zF5jVO4a93qB6KZmT1zS2/f2qE1yZuiL8/t/J27Wxw0qXEvEdQezDlfLV/gWPKWAiK6NPfOVOoiGS8y4YoXKFhJDamzE6O6wbYOPIjf76W2joB+/+EUDX7+hjc5dno1rYwV31mqH30N+qj67yHDeAurLnueH88Hxu2XFbN2JmJDHBrcCjRkjaZvia3EFn+CD48twoHEhCSluPyvtR1+qI9HYfgN5mzAXvaO/QZN8NwMI9u9NlFS1/XLQ2RpR8S3H2eGcZz7KH7c1poisHtG6W/Js7Jgt3jIPPopYY43gzQVOLtflCHF268BiXfyBaC96n6xit1//5pLUoVmSve/Njrk1XgOwqHKRwkNRuPkdHnAmqYWN2BmEqpLXCW0CAyNRopRi9AIoZlXRuCRZHv+plLnmLLpGZeKUzwUWXMcj0Uxov6vqwkVsiMqpkqfTIMT50quW1XANteM1Z5ZCT9U1u8TnFPtjSzyMebCycKODBaPQ3wZX/1JkWuo8Kh9l4/9pJMAx5E8l9HFpdyYadxhB1BvTXDqemXjOZvPT6anlzfo6aPisrzTgXjexDR4EkR5SL8SyLbo9z8cr/pjGCxqmxNECE65/nTuMF1X2l4SpIhJUrknN533dEqCW+83vDIW6JKvi0E1g1scyl8GfCnhf6yksy+/DbdlPPhKga+dZygmKEx1V2G8ElX+KdHD0h26sddscLQjRFNL4eHXzci3tY/JJr7Vn5B/bbHeVRVLbxUKbGWTZ3+QvRwQ1zz/vwg3vP3h/aXr32DaR1J842ayq+Hluoy1pZbZcUvXaTW2Kh+YRxz1Fjl3d98IiR09X0v5/28xui+H9UvpLid83/jr/H/39nS0qQv1uH/s9/Pj+LMhQFdAwKonxoJMtpmMEb5Zc1AVzXWWx2kU+6y9GhoDL/YFgVbjC9n1sF/yDBFFas55taL5935hE7ndSbpUOjp9yHC8KrYEBAKejGNq351nC/rtfFZrwzmC/8pLtHpuc9tQnT+7nb9V9MqOqzdph39Ky78+lcvrz7XTMM6LSCjhsrTituCpKIm/BwIsoSw9F14/qyep3aZrfrWgHKHltcysU+6R6R+5idaJ1w4X4myffJQ+vBS/EM61X2viC9n0lbutpxoevSP2xEaTFudhIibO8AL6tzSZtMZ1yk2nG9l86hxfqEtdIbYJe/cCG3KjCenzNfiP+l8iHU1ZNBIOf78tj98MJBrn6wq1uyP8uE8IHkFgO3ZuvdfEje3buToaWDjgSv1MFx2Eb2lltXlY3JeJFIzdi8APgeGex+0RyNZHq9UJ8A5a0COK7DPcSirXysYy9TO+n0oqvox/PkjG7jdM8fINzRGKTk28Qd/y431tU2Ydf1MVkEuwRwwZPufQQ/FqbrDc7fz8zPL+DHFGeXP/vyswZ9eSc84j75+ONvQyrosCD1g8NCbZjIKfJgIpGUSmuLZLbq0mgI1Qmrxw0kq4nqz2Lab5gPAU7EQ6JIKoNBs+hQjs1CaelsW0c6FiEC1UBFfX7stXz6J340I5kSSxqD0ghRQEqohRzUSnJ9yBl9D9H7JT4QfI7ZbzvS9RHyxf3izoTWMTISlFRSuqoX8qz+DlrQfy6FVWVOXeeLAiLnqff5tXnux/E17kIVP46GJi75UKLJD0AT6TDKSIgxRvZO2u5Du6gWgTplntATcZ2AExM8orxjwzmmaI37GpZyOSbUCUaYJZJIKq4667kwZuM4TPoeQmzUgFRdQif02Eqa0NjPnTJPQcaQrltzm0KUZYCGPe1qW+Ea2cekDy9puOcNDWqiJu9LUfatD64Kk87eRZlwqNsbZJ+QTpAJvuBeNWOypipHf8WVSHhOzo5WbN0ZuJ0sewCtoqu1e1MJE0KvPvcotYPDQicZ0wH0Ehs3Ru9Bvs8GKNkvWWYx6QJ2N5KV2amNFogHsDnIuNC2DDc55IyM6qUQjRcVlFoqn1TD+1LY0jWLkP0wUSgUEgHBMmHy5D461z1ArRf/pJsTqkviCT0lxwScMmmTmIVKrW0qfKqutASLXISIb8hNGSJ7MtRiKPEe4yU3LyxAa0ZEdzAt3KNtupvKLMfQvACAmrC7XJ/46nSNj1yFJ8DCWSwQV1a77BfTfQEMm2m2Hhbzg8MnXcJuRkditpUFAHorAKyMVSirH3c/t12tqVPuE6O3QI9XOIm3gl6oj0WdSauyuBvPpGbUwifzXd9Bg2aPe2kTUNa+W3wJTUVP+DsuvLldRnowyAGD7dfylGPFRkF1PDLXBnHlLlQCqaSSvSHz69UOKFNySqODt5Tn+/CAAgViRgfIQlmLUJs1Ivd+esCQYBkOeOoOEIZYvqbOsV2vJhFXq7y6e5E4nyzs9nXT4uyO+zmo0JtKSIQ5rEW4X6bSV00zmyyVikJK9LgzU+JqbFrOmJG2irALK9a7CFMAtXsETxOg3OZqLmgsvEMJfWxeOE8FSoQgHLhYAy2Sc53F5oDvAcMczjH9m/LTgWXSMB3L2tqtWbXab0bZcSPRcKs3u5oXpzpqu1pkhoW+2mzVB0dRtDCMGmDLXVyxV+rR+kiCWlgHT9w6SrF8LIE74vuU+Qfwyeei+NmnY2pyS/L046knOLnzUaFC6IQxSUm2jF/T8G2gJe/n6LGHibi4J92N5r1L7BNQJojju8YjCuVgf4YcGHCp8aCr4+J2YfETFFZVxeJnNiwgalLIZKL7AlguzDTN/4Z4C3AmHxJqSQe6Dbng7osfMguBAmMlq/LxlNYrsVTYzEHOvO3NMuuU8Rvw9KkofvI8NYfR0TGn+5m/+thMYgqeME8qh1RPH8NjpTngUiy0dlQ6vgc6FjSnT6bhkiashd5gfD+3rMP1OMNaIF9c66xWy28aw1p8QiakhgyLUN9AI7CI4qJEs7XavvlDB3cryZpiAoMMOrxs5Zm4TI0fK1MuvieHgV143KrK3T2t8kwrB5RawIWqwhM/IKAZi0NGw4NS9jS40kRcdfO2Ng4baM9tncmKLr74wqs4DzRwxc5e+aPfR4PEWfq3u7GMKtURtdbKs6D9GHJeyMB0FDQIVTEqzLLFEj4SVjf8qa1aH40RJoS3NFFttEZOAmdBOU5bNh5Ofi43PgQBgaLHOuU84WNA6+LeNFZKq5Ko61ax/w5fWZaRfvsJ0PfYm0UQUDQSahinCT1caZmAwb00zNtQ5TU0RRAnHNkipQnlyrhv1YHVid9+RAKf8PH7GRHIOVos8/52gUVSO0R+pyKQKwT5UCe2uUK6Wrs3YWkCTGuxc2BQLpi22fn5PiRVNB1KWJwnNAvnG5ok0w0UoXKDlAgcXFWjwAEWWpQclzlCdXUy4aMoiAnhefLMDYSw2ImayMRZ51AfZ+KhlsqR2hIQhZ0Mh7uk/1qLSJbCJgJVrQ4OabpqazJFNBEt0x3joe6G43BRaEEk33MVyXfSRw2SJxfFF/D6UnS+xtASDp/V4owxHTApyA+brJr3IDlfTHuR1McktExIp4FtggADw5af1MLw5CVNJJqlNgS0mo5tXZWaNk9pVduCK1J4fo/yYw5hJ0/Oxuzt+SYrLPQNZp2YeCCpEnBr4MEAK/WMQWBN1/5IzUmZB7LEFtaLu2lfEOZPOppVbTctiPW+mU7oHMnxdjdFQTPv0RkLssZWungLw1UKnnITmD6XukcUgx5SU7m8SA9mBF5IhqBClZXD1mxHgxsl4vQOpQ54A0GUy8OtKJROa3e+Hn6YNgPkrcBFwvfbq6vH7TZQlQg2dLwSwkqbwijZgBKLhUgkt3VxBX+Fh+k+HaO8WtRNawR4ZuR3cfqPMEx33H1jt1VYuE0PikV0eb8OFiasgqGHcgNeLIV99sV369uN3q8zr5V2QBdydmCG2xwe0ztnd1t1FBSu7wetLnbuLpyoM2WfaP/tbLA1fl+TE0ySyejbVsX5xzEYT3dHXcwukfDq/anxUwmOElwmFhJqes9os+IML7u4m0S+rTzsceYVC1lrfrf0uxc5LJQEuX4MRomt6NZh6y42WWEh2Z1dKrMjeU/wCldWZkskh1xLyijN/1jifQeEVMWc+A07gMXUZSUQuT14LfKcT1ajzWlXJFtAtr8Two2TEgciYzzskL+oKOMSXYfJSiQVJraPSDUoer2QtwZGUjQJrmpOozW+4E+VzrlSwVH2ONJKM8wcSe2PMBrV2KYQcW9qmcd2YP2bj9xKVoSWRjVvg7dFsew5H1hrDGhxpIJ6tWPnz0ue84HW5Xmf+XyWxQTs6atYB68OJrUnllE8HUAkikFRnEsIQnCitYJrgcWaRzlE6mw0oVeRyoTQ2Fjyxp6/RJq/h17zjWOrYTy2cBOIHr1VCqw0MxmRMSRXIAYhDhHxlQuC5SVSaFDLzlXA5srWeRkygI6JmTeF+5PTIxlQgO4cx2JBnNrOa2KWTBDiuZwlQPu/n9c/nAf/bTQVRfbDqEjlMDvVEqtd1Hl3PB6opLtNoU4eE3pSCyaATXvKlwfg4Vks/fQY3P3vafmzMceAoqCxUge8APpGQIiUtpAB3th1T16/SwpJLAPldDO021c47xspyJgIGJBfQhdfLENADCq4anHU6N6FjWW15nrkOByMLEvDEuSJNi5keB7b5ClBrAdvPP1JTuyDK5Aqhk2/aWZ6QxdizayeMH3E0g26h1jDR2S1KeXboq7pNYwbsSCF334alHU3HG6nv9LsWtZ3ozklpbsq3fGEiMpeAtXax16az2uT9yI2pMmvX7vo4Z9CBgv39rp31+O8WZxR5PExwlQQdZ1WEuA8nR12zu2+jZfkTtpE4meYmOsPH9iJFtgSOg143E0/NKHZfwQXdJiDklJeWUnhnKK9zUeJvAYcs4eDoHcy4Ro+n6XOsVCYSq7TNUkRJhr6I/PzGhbZdiWNwA88qAvZC+q2qfXVcxsvOtybxL14fdjjOb/tv19INwDQRw40+KdFuPUdfP/6HyCEG3SeJBGpOUW7CFzMlvQ2XEoWkw2d68dyXxD1kpdKWNf7Biw4O6tPFLF/yEyW7DfKtIu//ps+9UfK41y70YrpBthfP7lPI1rUwZyM+yu6e3e/xtNQoPpXL+FWWw5C9CNPsIqQgBpRv6wU3KSmO5+vQcciFaj0hjom4LSR7cFJpWQFg0Q0BcapoGkVtieQPL7JxEETVKZ6g9TWcLjYN/BmSCicyqCo4PrO1Tfl/hBGN2Xa47tL9wGSva1oE3CoIU0W78HfXddIlsrRUUhVed+UBFtPnKc/7FZlnAqkstY2ofN2/viKIMzoYAiSGBVLBDe8G2Wq0Rpyh/RXpYY9CbIJ6N75502w9rfYQBH8DWQCU6bYOJOHlSpbGyLt+7FTNWWbCFL7kKie6lA4jVQUsUpYIhsLwI1JZ63oBuGTDUWO6+kFFRaFYlmwxQQZ9MFkb6INV5sy02kRWMgTPkKmfIPwSjNz8boBFmre1pcRzALrt65avNa03n1Hj/Fr54niM7rwDDpQ408IN1iovGGCPXgUFE7qw6r9WCiYD+VQ6bFTnhA+5dM15A6q0rrBflO/PvErGqqc5UGJlI/P5HBpDWq625vpJsH7T4xBNub1D/6aAGGu1R/bnRnz71duEwLsJxruLK9TZsG2NErkkoZD7RZQn5AdpWRWHqJ2pDqIo58LmS3M+2PYNH2Kz/SWixAoWBRZCR8c5Fl/hoK4VHqByiHDoabYVDF30qDtmzZP7twPQ799TOOpv9kqQz88mD2NAS6VinHWtnLZzMzM2x+Yj2a/bCCw/QrOplnQw8amCddb+O0f4ymnCU+o6Us0UqOt6vaeqp7KoSovuMU4bNj/TOPrD4lDvG8sgU5xIQ/3uNPye2+ur2QukhCkmDJMmmAVssN6MtGaXNsfiVhR6GPIg/QYu37Mk3QztUvXXvBqmmWD19K8/pFmae4z68Neq1UrDMPdhNBF4hj3uB6XJiELkY2wJQpM2QGvbMq/h22Ij11+cLg2e+5AAiwF58bDofZv14qF8dbkTjxc9I7z0HeJXRtfJEY5MnqXz5s9+76uQ8CXvC88TFCuu7rVQhWsfRNr0mEG3wGIsJ2MvDdB98FfMZFJWUZUAoLgqjDAHyR2viDfd1oRgje7fGMW9wtDuAHnZslNRhLRYvdky/rZ5WvdTsrQUsMlmffCh+k/HFb+LCoZJiGWiTitLq5piEzRdyplalnObNyFA1hQNPyj/Gn4MIJlzdcm4bEHUwtGHSfMIdFH1qslz4MFgJ1dlfEwPPHQHl4qIGqeChc5SluSRiVQ3ilL6eKMrCQwaUChl0J5AtgzbdElU8VHl4t7Gp482doPJ8k/GhLEVXhMdko1a2WfyxbO7dBYI7mBCMyFvM4Li4/jCcXUD1uWHgEsqXpSk/3X5VWSiAQ0yEBklw6rmZNcVPXUNL9AtEb41YqSqfv+CwS+mwpyplJnLBOcEu/w4aW9QFLRIIcFMiwXTUh+7QWlpDlG1RCc3yflAnsJ/rXAej6XUXRy7YNR+o5SZyTCl6JTPFQiUFnAKBXL7Wwf5OnL6JAkOi7DC8nz9K+ETfrrcCcLez4eFEKUo6BnclEfV3glKkxjEw+da9TfJkDMxkbUPSoNyTyhV1QwYXo/TYgeDyd56aPV5YkrbKwO8tUAldyYV+7kjozlkhgYChGxQuUKpNIwzhN6VCgmzO5Nl7LIg+1MRS7v1g4qufy2chyj2rXK7x02Di/ouyrnHEOWauFcCSoovyWgpgm74sflHTYOJd4PXG6VRZTAglFgDkChRXACyGuWnJa6oDHGS/5WI2L6NQkMknpP5QV151YbLFhz0CX0Ce9yj0BJIL9SjiJ2Z/Um/qK0pg1QXylItO83MIjH4b74yYyslFnyMCsPwsKAS1BpF3JDxIn0NT7RGRK5oYu3kJOSMsMJY2+O+7VLjfprC3t49SO5uK6ewz8I83uBL74Wi776Um8Z+FLqLvqwGb/qxlbKarnFLWfiKGwaKVWuUB8oLcq0me7e78OvFHr/68EnsTevAK8YE61krjZUUE6eB+i0eZ1e1oUIbxvmvGut6jjI3OQKgst9OdKnaCuOdIB001DHzBjtUMqO3relgrOX9N5pivxGWUrGb6hcZMG/S7afqtZHD7sT4r83vLfmY+e6TMPM5enM67L+Gh06pXxhs2v0TuEjna4KfKNrZ0ivyETh7PlwjyQ/IO9kGdXdTIM7mLb2Hqv9hOJfYUJtiOXXxKWvdhxXTtuPuWfTbbWR6i8+bCC4xLmKBm4jX8S80mihIACo9hOsu+YJvazUJsxeMHD4WJt6fuhFaPUQKGJlMESM6mgBXhOnXAAhR6PzQLBuWSf0liomdH6ziLc3At3qBbZvcOQueueNywPJjTTQdnWbGuBP1kcSy84M44EsZuwA9Fq/fFWrVKcK7doLdhox+P8QEuyCqwKHFRAmG+5wecXAEuBN9brhCtLb2q3BzZ+3fdWUCrEnPmOjL62viFfc0XoPgYMZD3R+vD+PY+iVH2flbY9VJEX+Q/ri8fFp38bT02V8VMYRAnA9OJ/pbhrv+Hn55E9/DdDfPzwAv9hIUEn6voovHjSvHhN6krtr8Z2ui3LOAWgzUabzIJKdW6QL4WDBK6wm225h0brcVYf2t/YdonATC7uFuj/wAtEN0Op5h0wQ5XiyTqWLySox+/ReXLa45eDI5TDJ4wO/3O3AjaCO98nWUm0lJwaqWu0JLjHx0XPQDdSOcmWHzL0ouvz88yeGqBSd8BCNW6w5AZwwHm8OnJY4DWenui51gBjg5ivWMFmVNIzUXHn7Adx9HxMWY+uMPuACur9PQoAQRkKejNPw7u5r5Wd1lOZFjB+v89M1JJ2XNO6/+HxPp4fzaYgQ2qCxTTnzp1Ps/OLhwZSLRz4lbWZdCJXxhAto3efl05Bc9I/OJT591d+ZP2Nr6/UlnWI9mXt6/jn3/uquf94sPZzTeBkZwP1I3dR3GR7zPG3wmObXPKf5/llYMrnb/+AgkiWWV9nMmq2cNIK4vDtwN/N/feRgvdST59fuxOnUNxV0ztK+nJwNi9JKupjSWm3Y28kpbaCEiZN79dQBUYzYfA131g/Bs0yc3FgONF/YJRqVL3CZ/XlCYGMB8kQWQxhzY/RrsUyAyMPMYhOzZQWH2GTzWDhhIzKnVCWgMKKyIV+GP6yHSkzEn90/paqkAvUvluSv1fr9tlHPs96N2W94kRhbDZekLx4LYOhoORBLL/JUhPeh5V9XUyk710b617RJSrVl/L87Je9Xkk49oRqZwykyqo8xpePU2ugJuVQS9oYgAATw6G9M8Vo455OlKv4B8D0cn6H08arn/rz5AQ3Y/hoNBioEwEClXQgRMSv2HyujMz5/67vUA1guvqrO8TzfdDTVhNX7P4OuMq5ffHPsrR75Xu+cNa6bvDt+76azJ2B6GLZL63wmSzDey9ZNGRqeJXcSGPJSXd8OHf+z1ELy+4C++I5Of6um0+lklwg8IYMtISxQKNDQNGC33UQQwJJuVMRgBe6KNTQk+PJ6SMGex0MqeZYOGYhRNWTEmzZDJiKk2PZ0DHqoEK8ZIEv86YN1NkhP3a7Ig3EG232eP/v9DdJdvPrK1NHAIF0NNlhjFToapEKSBmI10lV3lfq0NpvpapCsa/XXj0ayOAm1tiKqRVrLd6G1c/9Vk61YS42UysZiguHVtxbrb4ChZqh116Odf4ZKWaOJQbuGlsSZWvvrpavORblQZdQ9zAic5QidtdYuhiowzDi0q53BAFyrQqQYGtV6cnOD6MHGtKtyswuNshhUNOvpqC+2yw/KnaDzoIx5hx5Y+d3xBERBQSXEGU7RyQY628hsQoXpItwzInR1mrOcI1KUaDHOc4GLXCJWnPioBrO78YNf5grdXWMOm9hMslcfv3K9dBmuc4Mebn7Sy8wcL8hVoufHuti9uNnXYkp1bS33nBoGmO/3z0A11VJbHbeoUKVapbrqqR8DDTQ0RCNDDTfCMEvQbaGx1zTRVDNTaK6FkUYzhlEfCfPU2njJXto6zBEWsBAXXHH7EBn+ES//p4tRTGLBfj7yic/YyXeMSfjhwDoMLMOEE0GWYsSaP84UaaeDPAVssGUbW3EUS9awloMc4gTb2cFOdnFcrIznABZibQJ/iw32vGU3GoEC+IOOlostlmIXe4JZmcxEpjGV6YyjvacUxkEcxYkZPOQ2Myl2lwfo/Y8d3VleHjt8+Or92N3bO0w+u392+bK7Qyeuxq/d8rjrXR77+73h6eTVq1dudE6nLzN9/PbVpw+vp+EDiOZO/2+VzD36rxNpTqf5h/c5cj3wVdcZOvQL/570hejrBdJf6rD56wL34Pvd7XpuDDnouo9mns/0ZuzMOS/zNHyZM9eJifZEUt6bf/B/y/Poc/9zF8DgBQkX8K2G5OoyhiU1/P6EJ/9yXiULZp7yx/McxNbKfNt3tcPlET6aSZ4DU+WpHW4WyP2i/9+s2JdNyXPmV2UxgWEXAAA=) format("woff2"); font-display: block; }
+:root {
+  --red: #BA2325; --night: #212D5A; --jet: #0E0E10; --white: #EDECE8; --pap: #C7CAC2;
+  --yellow: #F7B500; --blue: #6093AC; --green: #6EE650; --panel: #0A0C18;
+  --u: clamp(7px, 1.15vmin + 2px, 12px);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--jet); color: var(--white); overflow: hidden; }
+body { font-family: "PS2P", ui-monospace, monospace; font-size: var(--u); line-height: 1.6; -webkit-font-smoothing: none; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+#app { position: fixed; inset: 0; display: flex; flex-direction: column; padding: calc(var(--u) * 1.4); gap: var(--u); }
+#hud { display: flex; align-items: center; gap: calc(var(--u) * 1.2); flex-wrap: wrap; text-shadow: 2px 2px 0 #000; }
+#hud .brand { display: flex; align-items: center; gap: var(--u); margin-right: auto; }
+#hud canvas { width: calc(var(--u) * 3.4); image-rendering: pixelated; }
+.stat { background: rgba(10, 12, 24, .82); border: 2px solid var(--pap); padding: calc(var(--u) * .6) var(--u); white-space: nowrap; }
+.stat b { color: var(--yellow); font-weight: normal; }
+#shields i { display: inline-block; width: var(--u); height: var(--u); margin-left: 4px; background: var(--red); box-shadow: inset -2px -2px 0 rgba(0,0,0,.4), inset 2px 2px 0 rgba(255,255,255,.35); }
+#shields i.off { background: #333645; }
+#spacer { flex: 1; min-height: 18vh; pointer-events: none; }
+#panel { background: rgba(10, 12, 24, .93); border: 3px solid var(--white); box-shadow: 0 0 0 3px #000, 6px 6px 0 3px rgba(0,0,0,.5); padding: calc(var(--u) * 1.6); max-width: 980px; width: 100%; margin: 0 auto; max-height: 56vh; overflow-y: auto; }
+#panel h1 { font-size: calc(var(--u) * 2.4); margin: 0 0 var(--u); color: var(--yellow); font-weight: normal; line-height: 1.3; text-shadow: 3px 3px 0 #3a2a00; }
+#panel h2 { font-size: calc(var(--u) * 1.5); margin: 0 0 var(--u); font-weight: normal; line-height: 1.5; }
+#panel p { margin: 0 0 var(--u); color: var(--pap); }
+.tag { color: var(--yellow); margin-bottom: calc(var(--u) * .8); display: flex; justify-content: space-between; gap: var(--u); }
+#fuel { height: calc(var(--u) * 1.1); background: #1b2b1b; border: 2px solid #000; margin-bottom: var(--u); }
+#fuel div { height: 100%; width: 100%; background: var(--green); box-shadow: inset 0 2px 0 #c0ff98; }
+#fuel.low div { background: var(--red); box-shadow: inset 0 2px 0 #ff8080; }
+#answers { display: grid; grid-template-columns: 1fr 1fr; gap: var(--u); }
+@media (max-width: 620px) { #answers { grid-template-columns: 1fr; } }
+button { font: inherit; color: var(--white); background: #2a2c3a; border: 0; padding: calc(var(--u) * 1.1) var(--u); text-align: left; cursor: pointer; line-height: 1.5;
+  box-shadow: inset -3px -3px 0 #15161f, inset 3px 3px 0 #50536a, 0 0 0 2px #000; }
+button:hover:not(:disabled), button:focus-visible { background: #3a3d55; outline: 3px solid var(--yellow); outline-offset: 2px; }
+button:disabled { cursor: default; }
+button .k { color: var(--yellow); margin-right: var(--u); }
+button.right { background: #1d6b3a; box-shadow: inset -3px -3px 0 #0f3f21, inset 3px 3px 0 #48c878, 0 0 0 2px #000; }
+button.wrong { background: #7a1a1c; box-shadow: inset -3px -3px 0 #440d0e, inset 3px 3px 0 #d45052, 0 0 0 2px #000; }
+button.gone { opacity: .28; }
+button.cta { background: var(--red); box-shadow: inset -3px -3px 0 #6d1213, inset 3px 3px 0 #e86466, 0 0 0 2px #000; text-align: center; }
+button.cta:hover:not(:disabled), button.cta:focus-visible { background: #d32c2e; }
+.row { display: flex; gap: var(--u); flex-wrap: wrap; align-items: center; margin-top: var(--u); }
+.row .grow { flex: 1; }
+#fact { border-left: 4px solid var(--yellow); padding-left: var(--u); margin-top: var(--u); min-height: calc(var(--u) * 3.2); }
+#fact.bad { border-color: var(--red); }
+#fact strong { font-weight: normal; color: var(--green); }
+#fact.bad strong { color: #ff7a7c; }
+.map { display: flex; gap: 6px; flex-wrap: wrap; margin: var(--u) 0; }
+.map span { padding: calc(var(--u) * .5) calc(var(--u) * .8); background: #1a1c2a; color: #7d8096; border: 2px solid #000; }
+.map span.done { color: var(--white); background: #1d6b3a; }
+.map span.here { color: #000; background: var(--yellow); }
+.big { font-size: calc(var(--u) * 2.6); color: var(--white); line-height: 1.3; }
+.big small { font-size: var(--u); color: var(--pap); }
+input { font: inherit; color: var(--white); background: #05060d; border: 0; padding: calc(var(--u) * 1.1) var(--u); min-width: 0; text-transform: uppercase;
+  box-shadow: inset 3px 3px 0 #000, 0 0 0 2px var(--pap); }
+input:focus { outline: 3px solid var(--yellow); outline-offset: 2px; }
+input::placeholder { color: #5d6078; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--u) 0; }
+.chip { background: #1a1c2a; border: 2px solid #000; padding: calc(var(--u) * .45) calc(var(--u) * .7); color: var(--pap); }
+.chip b { color: var(--yellow); font-weight: normal; margin-left: .4em; }
+.chip small { color: #8d90a6; font-size: 1em; }
+.chip.mine { background: #1d6b3a; color: var(--white); outline: 2px solid var(--green); }
+.chip.zero { background: #4a1516; }
+.chart { margin-top: var(--u); }
+.chart .track { position: relative; height: calc(var(--u) * 1.1); background: #101226; border: 2px solid #000; margin-bottom: calc(var(--u) * .6); }
+.chart .track div { height: 100%; background: var(--yellow); box-shadow: inset 0 2px 0 #ffe58a; }
+.chart .track i { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1px; background: #5d6078; }
+.chart .track i.on { background: var(--white); }
+.chart .tag { margin: 0; color: var(--pap); }
+.loot { --tc: #ff7a7c; display: flex; align-items: center; gap: calc(var(--u) * 1.4); border: 3px solid var(--tc); box-shadow: 0 0 0 3px #000; background: color-mix(in srgb, var(--tc) 16%, #0a0c18);
+  padding: var(--u) calc(var(--u) * 1.4); margin: 0 0 var(--u); animation: lootIn .3s steps(4) both; }
+.loot .gem { width: calc(var(--u) * 6.4); flex: none; image-rendering: pixelated; animation: gemPop .45s steps(5) both, gemBob 1s steps(4) .45s infinite alternate; filter: drop-shadow(0 0 calc(var(--u) * .8) var(--tc)); }
+.loot .tname { color: var(--tc); letter-spacing: .12em; }
+.loot .lootPts { font-size: calc(var(--u) * 3.2); color: var(--white); text-shadow: 3px 3px 0 #000; line-height: 1.35; }
+.loot .lootAns { color: var(--pap); line-height: 1.5; }
+.loot.t4 { animation: lootIn .3s steps(4) both, lootPulse .7s steps(2) .3s infinite; }
+.loot.t5 { animation: lootIn .3s steps(4) both, lootHue 1.6s steps(8) .3s infinite; }
+.loot.t5 .lootPts { color: #ffe9a8; }
+@keyframes lootIn { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes gemPop { 0% { transform: scale(0) rotate(-40deg); } 70% { transform: scale(1.35) rotate(8deg); } 100% { transform: none; } }
+@keyframes gemBob { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+@keyframes lootPulse { from { box-shadow: 0 0 0 3px #000; } to { box-shadow: 0 0 0 3px #000, 0 0 0 6px var(--tc); } }
+@keyframes lootHue { from { filter: hue-rotate(0deg); box-shadow: 0 0 0 3px #000, 0 0 0 6px var(--tc); } to { filter: hue-rotate(360deg); box-shadow: 0 0 0 3px #000, 0 0 0 6px var(--tc); } }
+.chip img, .cargo img { image-rendering: pixelated; width: calc(var(--u) * 1.6); vertical-align: middle; margin-right: .4em; }
+.cargo { display: flex; align-items: center; flex-wrap: wrap; gap: calc(var(--u) * .6); margin: 0 0 var(--u); color: var(--pap); }
+.cargo img { width: calc(var(--u) * 3.6); margin: 0; animation: gemPop .4s steps(5) both; }
+.cargo i { width: calc(var(--u) * 2.4); height: calc(var(--u) * 2.4); margin: calc(var(--u) * .6); background: #4a1516; border: 2px solid #000; display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .loot, .loot .gem, .cargo img { animation: none !important; } }
+button.chip { font: inherit; cursor: pointer; text-align: left; }
+button.chip[aria-expanded="true"] { outline: 2px solid var(--yellow); }
+.more { border: 2px solid var(--pap); background: #05060d; padding: var(--u); margin: 0 0 var(--u); max-height: 24vh; overflow-y: auto; }
+.more .chips { margin-bottom: 0; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="app">
+  <div id="hud">
+    <div class="brand"><canvas id="dog" width="22" height="17"></canvas><span>BULLHOUND VOYAGER</span></div>
+    <div class="stat" id="galaxyStat" hidden>GALAXY <b id="gName"></b></div>
+    <div class="stat" id="distStat" hidden><b id="dist">0</b> LIGHT YEARS</div>
+    <div class="stat" id="shieldStat" hidden>SHIELDS<span id="shields"></span></div>
+    <button id="mute" aria-pressed="false" title="Sound on or off (M)">SOUND ON</button>
+  </div>
+  <div id="spacer"></div>
+  <main id="panel" aria-live="polite"></main>
+</div>
+
+<script>
+/* ------------------------------------------------------------------ content
+   Each question: g = galaxy index, q = question, a = answers (the FIRST is correct,
+   they are shuffled when shown), f = the fact shown after answering. */
+const GALAXIES = [
+  { name: "FUND VII NEBULA",        tint: [33, 45, 90],   glow: [247, 181, 0],  blurb: "Fundraising and the LP community." },
+  { name: "QUANTUM CLUSTER",        tint: [48, 24, 96],   glow: [170, 120, 255], blurb: "Qubits, error suppression and quantum software." },
+  { name: "AI INFRASTRUCTURE BELT", tint: [70, 22, 40],   glow: [235, 95, 110], blurb: "Models, data, silicon and light." },
+  { name: "PHYSICAL AI SYSTEM",     tint: [80, 44, 14],   glow: [240, 130, 50], blurb: "Intelligence that moves in the real world." },
+  { name: "CONSUMER & FINTECH SPIRAL", tint: [16, 50, 90], glow: [70, 150, 240], blurb: "Household names in the portfolio." },
+  { name: "LIQUIDITY SUPERNOVA",    tint: [10, 60, 50],   glow: [60, 220, 130], blurb: "Capital returned to LPs in 2026." },
+  { name: "ENGINE ROOM DEEP FIELD", tint: [20, 20, 30],   glow: [237, 236, 232], blurb: "How the team sourced, debated and travelled." },
+  { name: "HERITAGE CONSTELLATION", tint: [60, 16, 18],   glow: [186, 35, 37],  blurb: "The oldest light: companies from earlier funds." },
+];
+const QUESTIONS = [
+  {"g": 0, "q": "How much has Fund VII raised (headline figure)?", "a": ["€322m", "€180m", "€250m", "€410m"], "f": "Fund VII reached €322m across 7 closes."},
+  {"g": 0, "q": "By what multiple did Fund VII grow during 2026?", "a": ["4.3x", "1.8x", "2.5x", "6.1x"], "f": "Fund VII grew from €75.6m to €322m in 2026, 4.3x in one year."},
+  {"g": 0, "q": "Across how many closes was Fund VII raised?", "a": ["7", "3", "5", "9"], "f": "€322m was raised across 7 closes."},
+  {"g": 0, "q": "Fund VII LPs come from how many countries?", "a": ["25+", "5+", "10+", "60+"], "f": "The LP base spans 25+ countries."},
+  {"g": 0, "q": "How many institutional LPs joined Fund VII in 2026?", "a": ["6", "2", "4", "11"], "f": "Six institutional LPs joined Fund VII in 2026."},
+  {"g": 0, "q": "Together, what did the six institutional LPs commit to Fund VII?", "a": ["€220m", "€90m", "€150m", "€300m"], "f": "The six institutions committed €220m, about 68% of the fund."},
+  {"g": 0, "q": "Roughly how many founders and tech entrepreneurs are in the Bullhound LP base?", "a": ["500+", "50+", "150+", "2,000+"], "f": "500+ founders and tech entrepreneurs invest alongside sovereign and institutional LPs."},
+  {"g": 1, "q": "What does OQC stand for?", "a": ["Oxford Quantum Circuits", "Open Quantum Cloud", "Orbital Qubit Company", "Optical Quantum Computing"], "f": "OQC is Oxford Quantum Circuits."},
+  {"g": 1, "q": "What kind of quantum processors does OQC build?", "a": ["Superconducting", "Trapped-ion", "Neutral-atom", "Diamond-vacancy"], "f": "OQC builds enterprise superconducting quantum processors."},
+  {"g": 1, "q": "OQC's $330M Series C in 2026 was Europe's largest-ever what?", "a": ["Private quantum round", "Seed round", "University spin-out IPO", "Quantum SPAC merger"], "f": "OQC's $330M Series C was Europe's largest-ever private quantum round."},
+  {"g": 1, "q": "What is Q-CTRL best known for?", "a": ["Quantum error-suppression software", "Superconducting chip fabs", "Photonic network switches", "Robot foundation models"], "f": "Q-CTRL builds AI error-suppression software and quantum sensing."},
+  {"g": 1, "q": "How large was Q-CTRL's Series C?", "a": ["$290M", "$90M", "$150M", "$600M"], "f": "Q-CTRL raised a $290M Series C."},
+  {"g": 1, "q": "Multiverse Computing's CompactifAI does what?", "a": ["Compresses LLMs", "Cools quantum chips", "Labels training data", "Routes drone fleets"], "f": "CompactifAI is Multiverse Computing's LLM compression technology."},
+  {"g": 1, "q": "How large was the first close of Multiverse Computing's Series C?", "a": ["€301M", "€51M", "€120M", "€750M"], "f": "Multiverse Computing announced a €301M Series C first close."},
+  {"g": 2, "q": "What does Cohere build?", "a": ["Enterprise LLMs and agentic RAG", "Humanoid robots", "Quantum sensors", "Fitness wearables"], "f": "Cohere builds frontier sovereign enterprise LLMs and agentic RAG."},
+  {"g": 2, "q": "Salience Labs' technology serves which market?", "a": ["AI datacenter networking", "Consumer fintech", "Racket sports clubs", "Satellite imaging"], "f": "Salience Labs builds optical circuit switching for hyperscale AI datacenters."},
+  {"g": 2, "q": "What does d-Matrix design?", "a": ["AI inference silicon", "Quantum processors", "Delivery robots", "Language-learning apps"], "f": "d-Matrix builds AI inference silicon using digital in-memory compute."},
+  {"g": 2, "q": "Which founder said Bullhound 'holds its own' with the best funds in Silicon Valley?", "a": ["Sid Sheth, d-Matrix", "Jack Boyer, OQC", "Vaysh Kewada, Salience Labs", "Nick Mealey, ConnexAI"], "f": "Sid Sheth, co-founder and CEO of d-Matrix: 'I know the best funds in Silicon Valley well, and Bullhound holds its own with all of them.'"},
+  {"g": 3, "q": "What does Sereact build?", "a": ["An intelligence layer for robots", "Optical datacenter switches", "Quantum error correction", "A neobank"], "f": "Sereact builds a zero-shot vision-language intelligence layer for physical robots."},
+  {"g": 3, "q": "How large was Sereact's Series B?", "a": ["$110M", "$11M", "$45M", "$350M"], "f": "Sereact raised a $110M Series B."},
+  {"g": 3, "q": "Quantum Systems is active in which field?", "a": ["Autonomous aerial intelligence", "Quantum computing", "Payments", "Language learning"], "f": "Quantum Systems builds autonomous eVTOL aircraft for aerial intelligence. Despite the name, it is not a quantum computing company."},
+  {"g": 3, "q": "Bullhound's 2026 theme: intelligence moved from software into silicon, quantum and...?", "a": ["Physical robotics", "Social media", "Crypto tokens", "Streaming video"], "f": "2026: intelligence moved from software into silicon, quantum and physical robotics."},
+  {"g": 3, "q": "How many new investments did Fund VII make in 2026?", "a": ["6", "2", "12", "20"], "f": "Fund VII deployed €144m into six new companies in 2026."},
+  {"g": 3, "q": "How much capital went into the six new investments in 2026?", "a": ["€144m", "€44m", "€88m", "€290m"], "f": "€144m was deployed into six new companies."},
+  {"g": 4, "q": "Which valuation milestone did Revolut reach in 2026?", "a": ["$90bn", "$9bn", "$33bn", "$250bn"], "f": "Revolut's secondary buyback in 2026 was priced at a $90bn valuation."},
+  {"g": 4, "q": "How large was WHOOP's Series G?", "a": ["$575M", "$75M", "$200M", "$1.5BN"], "f": "WHOOP raised a $575M Series G."},
+  {"g": 4, "q": "WHOOP belongs to which category?", "a": ["Health and human performance", "Quantum software", "Food delivery", "Enterprise LLMs"], "f": "WHOOP is a health and human performance company."},
+  {"g": 4, "q": "Playtomic is the number one global platform for what?", "a": ["Racket sports booking", "Second-hand goods", "Ride hailing", "Language tutoring"], "f": "Playtomic is the #1 global racket sports booking and community platform."},
+  {"g": 4, "q": "Which of these is an active Bullhound holding in global fintech?", "a": ["Revolut", "Cohere", "Sereact", "OQC"], "f": "Revolut is the portfolio's global fintech standout."},
+  {"g": 5, "q": "How much was distributed to LPs in 2026 (gross)?", "a": ["€88.8m", "€18.8m", "€48.8m", "€188m"], "f": "€88.8m gross was distributed in 2026, about €81m net to LPs after carry."},
+  {"g": 5, "q": "Across how many distributions was capital returned in 2026?", "a": ["5", "1", "3", "12"], "f": "There were five distributions in 2026."},
+  {"g": 5, "q": "Which company was the largest liquidity contributor in 2026?", "a": ["Revolut", "Delivery Hero", "Wallapop", "LendInvest"], "f": "Revolut secondary buybacks drove the two largest distributions."},
+  {"g": 5, "q": "Fund V made its first-ever distribution in 2026 after exiting which company?", "a": ["Delivery Hero", "Revolut", "WHOOP", "Wallapop"], "f": "Fund V's first-ever distribution followed the Delivery Hero exit in June 2026."},
+  {"g": 5, "q": "Fund III's 2026 distribution came from which exit?", "a": ["Wallapop", "Revolut", "Delivery Hero", "Playtomic"], "f": "Fund III distributed €3.3m in February 2026 from the Wallapop exit."},
+  {"g": 5, "q": "At what valuation was the May 2026 Revolut secondary buyback priced?", "a": ["$75bn", "$15bn", "$45bn", "$140bn"], "f": "Fund IV's €49.3m distribution in May 2026 came from a Revolut buyback at a $75bn valuation."},
+  {"g": 6, "q": "In how many cities was the team on the ground in 2026?", "a": ["17", "4", "9", "42"], "f": "17 cities across Europe, the Americas, MENA and Asia-Pacific."},
+  {"g": 6, "q": "The team flew 1,381,124 miles in 2026. How many times around the Earth is that?", "a": ["55.5x", "5.5x", "15x", "120x"], "f": "1,381,124 miles is about 55.5 times around the Earth."},
+  {"g": 6, "q": "How many hours did partners spend on Investment Committee calls?", "a": ["112", "12", "48", "365"], "f": "112 hours on IC calls, more than 4.5 days of nonstop debate."},
+  {"g": 6, "q": "How many companies did the team assess in 2026?", "a": ["300+", "30+", "90+", "2,500+"], "f": "300+ companies assessed, 6 investments: under 1% conversion."},
+  {"g": 6, "q": "How many Claude tokens did the team process in 2026?", "a": ["118 billion", "118 thousand", "118 million", "118 trillion"], "f": "118.0 billion Claude tokens were processed by the team."},
+  {"g": 6, "q": "Which city hosted the team's MENA sourcing mission?", "a": ["Doha", "Cairo", "Riyadh", "Tel Aviv"], "f": "Doha was the MENA stop among the 17 cities."},
+  {"g": 6, "q": "Complete the Bullhound sign-off: Technology. Growth. ...?", "a": ["Winners.", "Scale.", "Returns.", "Impact."], "f": "Technology. Growth. Winners."},
+  {"g": 1, "q": "In which country is Q-CTRL based?", "a": ["Australia", "Canada", "Finland", "Spain"], "f": "Q-CTRL is an Australian quantum infrastructure software company."},
+  {"g": 1, "q": "Who is the CEO of Q-CTRL?", "a": ["Michael J. Biercuk", "Magnus Hillestad", "Tony Frazier", "Aidan Gomez"], "f": "Michael J. Biercuk is the CEO of Q-CTRL."},
+  {"g": 1, "q": "In which country is Multiverse Computing based?", "a": ["Spain", "Canada", "Germany", "Australia"], "f": "Multiverse Computing is based in Spain."},
+  {"g": 1, "q": "Which university city gives OQC the 'O' in its name?", "a": ["Oxford", "Oslo", "Ottawa", "Osaka"], "f": "OQC is Oxford Quantum Circuits, a UK company."},
+  {"g": 2, "q": "Who is Cohere's co-founder and CEO?", "a": ["Aidan Gomez", "Nik Storonsky", "Will Ahmed", "Sid Sheth"], "f": "Aidan Gomez is co-founder and CEO of Cohere."},
+  {"g": 2, "q": "Cohere's Aidan Gomez co-authored which landmark AI paper?", "a": ["The transformers paper", "The Bitcoin white paper", "The PageRank paper", "The AlphaGo paper"], "f": "Aidan Gomez is one of the authors of the paper that introduced transformers."},
+  {"g": 2, "q": "In which country is Cohere based?", "a": ["Canada", "Germany", "United Kingdom", "Sweden"], "f": "Cohere is based in Canada."},
+  {"g": 2, "q": "In which country is Salience Labs based?", "a": ["United Kingdom", "United States", "Germany", "Canada"], "f": "Salience Labs is a UK silicon photonics company."},
+  {"g": 2, "q": "Which chip giant is d-Matrix working with to bring its Raptor XPU into AI factories?", "a": ["NVIDIA", "Nokia", "Sony", "Ericsson"], "f": "d-Matrix announced a collaboration to bring Raptor XPU into the NVIDIA AI factory ecosystem."},
+  {"g": 2, "q": "How large was the d-Matrix round led by Bullhound Capital?", "a": ["$275m", "$27m", "$75m", "$2.75bn"], "f": "Bullhound Capital led a $275m round into d-Matrix."},
+  {"g": 3, "q": "Sereact applies physical AI to automate what kind of site?", "a": ["Warehouses", "Hospitals", "Padel clubs", "Bank branches"], "f": "Sereact builds physical AI for warehouse automation."},
+  {"g": 3, "q": "In which country is Sereact based?", "a": ["Germany", "Spain", "Canada", "Australia"], "f": "Sereact is based in Germany."},
+  {"g": 3, "q": "In which country is Quantum Systems based?", "a": ["Germany", "Australia", "United States", "Norway"], "f": "Quantum Systems is a German maker of intelligence and reconnaissance drones."},
+  {"g": 3, "q": "What does LeoLabs monitor?", "a": ["Objects in space", "Ocean shipping lanes", "Stock prices", "Employee attendance"], "f": "LeoLabs provides space object monitoring software."},
+  {"g": 4, "q": "Who is the CEO and co-founder of Revolut?", "a": ["Nik Storonsky", "Christian Faes", "Will Ahmed", "Robel Efrem"], "f": "Nik Storonsky is CEO and co-founder of Revolut."},
+  {"g": 4, "q": "In which year was Revolut launched?", "a": ["2015", "2008", "2011", "2019"], "f": "Revolut launched in 2015."},
+  {"g": 4, "q": "Who is the founder and CEO of WHOOP?", "a": ["Will Ahmed", "Sid Sheth", "Nik Storonsky", "Ian Thomas"], "f": "Will Ahmed is the founder and CEO of WHOOP."},
+  {"g": 4, "q": "In which US city is WHOOP headquartered?", "a": ["Boston", "San Francisco", "Austin", "Miami"], "f": "WHOOP is headquartered in Boston, Massachusetts."},
+  {"g": 4, "q": "In which country is Playtomic based?", "a": ["Spain", "Sweden", "United Kingdom", "Germany"], "f": "Playtomic is based in Spain."},
+  {"g": 4, "q": "Which Spanish portfolio company is a mobile marketplace for second-hand goods?", "a": ["Wallapop", "Typeform", "Stratio", "Genially"], "f": "Wallapop is a Spanish consumer-to-consumer mobile marketplace."},
+  {"g": 5, "q": "Who co-founded LendInvest with Ian Thomas?", "a": ["Christian Faes", "Nik Storonsky", "Will Ahmed", "Aidan Gomez"], "f": "LendInvest was co-founded by Christian Faes and Ian Thomas in 2008."},
+  {"g": 5, "q": "In which country is Delivery Hero based?", "a": ["Germany", "Netherlands", "Spain", "Sweden"], "f": "Delivery Hero is a German delivery platform, backed from both Fund IV and Fund V."},
+  {"g": 7, "q": "Which Bullhound fund invested in Spotify?", "a": ["Fund III", "Fund I", "Fund VI", "Fund VII"], "f": "Spotify was a Fund III investment."},
+  {"g": 7, "q": "Which Bullhound fund invested in Slack?", "a": ["Fund IV", "Fund I", "Fund II", "Fund VII"], "f": "Slack was a Fund IV investment."},
+  {"g": 7, "q": "Which Swedish payments company appears in three Bullhound funds?", "a": ["Klarna", "Mentimeter", "Matsmart", "Tiptapp"], "f": "Klarna is held across Funds III, IV and V."},
+  {"g": 7, "q": "Which portfolio company is a 3D development platform with Danish origins?", "a": ["Unity", "Vivino", "Tradeshift", "Typeform"], "f": "Unity was a Fund IV investment."},
+  {"g": 7, "q": "Which portfolio company is a privacy search engine?", "a": ["DuckDuckGo", "Discord", "Patreon", "HackerOne"], "f": "DuckDuckGo is held in Fund V."},
+  {"g": 7, "q": "Vivino is a marketplace app for which product?", "a": ["Wine", "Sneakers", "Fishing gear", "Concert tickets"], "f": "Vivino is a wine marketplace app from Denmark."},
+  {"g": 7, "q": "Which portfolio company runs a white-hat hacker platform?", "a": ["HackerOne", "Tradeshift", "Genially", "Partnerize"], "f": "HackerOne sits in the cybersecurity theme."},
+  {"g": 7, "q": "What does France's Ecovadis rate companies on?", "a": ["Sustainability (ESG)", "Credit scores", "Wine quality", "Chip performance"], "f": "Ecovadis is a French ESG rating platform held in Fund VI."},
+  {"g": 7, "q": "Who is the CEO of Sanity?", "a": ["Magnus Hillestad", "Tony Frazier", "Robel Efrem", "Vlad Yatsenko"], "f": "Magnus Hillestad is the CEO of Sanity, a headless CMS."},
+  {"g": 7, "q": "Besides San Francisco, in which Nordic capital does Sanity have a base?", "a": ["Oslo", "Stockholm", "Copenhagen", "Helsinki"], "f": "Sanity is headquartered in San Francisco with a base in Oslo."},
+  {"g": 7, "q": "ConnexAI's software powers which business function?", "a": ["Contact centres", "Warehouses", "Wine cellars", "Recording studios"], "f": "ConnexAI provides end-to-end contact centre software."},
+  {"g": 7, "q": "Who is Lingokids' learning platform designed for?", "a": ["Children", "Hedge fund analysts", "Truck drivers", "Anglers"], "f": "Lingokids is a kids e-learning platform from Spain."},
+  {"g": 7, "q": "Robel Efrem is CEO and co-founder of which esports company?", "a": ["Challengermode", "Resolution Games", "Quixel", "Fishbrain"], "f": "Challengermode is a Swedish esports tournament platform."},
+  {"g": 7, "q": "Which country is EdTech company Headway from?", "a": ["Ukraine", "Poland", "Spain", "Norway"], "f": "Headway is an EdTech company from Ukraine held in Fund VI."}
+];
+
+/* Open prompts for the voyage mode. Each answer: [shown name, points, extra spellings..., optional note in {}].
+   Points say how rare the answer is: the obvious pick scores low, the one few people think of scores high. */
+const PROMPTS = [
+  { p: "Name a company Fund VII invested in during 2026.", note: "The first year of Fund VII investing.", a: [
+    ["Cohere", 40], ["OQC", 50, "oxford quantum circuits", "oxford quantum"], ["Sereact", 70], ["Q-CTRL", 75, "qctrl", "q ctrl"], ["Salience Labs", 80, "salience"]] },
+  { p: "Name a city where the team was on the ground in 2026.", note: "17 cities across four regions.", a: [
+    ["London", 20], ["San Francisco", 30, "sf", "san fran"], ["Berlin", 40], ["Boston", 50], ["Singapore", 50], ["Tokyo", 55], ["Barcelona", 55], ["Oxford", 60], ["Cambridge", 60], ["Miami", 65], ["Seoul", 70],
+    ["Stuttgart", 80], ["Doha", 80], ["Valencia", 85], ["Phoenix", 90], ["Kuala Lumpur", 90, "kl"], ["Manila", 100]] },
+  { p: "Name a company behind a 2026 distribution to LPs.", note: "€88.8m gross was returned across five distributions.", a: [
+    ["Revolut", 30], ["Delivery Hero", 60, "deliveryhero"], ["Wallapop", 80], ["LendInvest", 95, "lend invest"]] },
+  { p: "Name one of the six active portfolio standouts of 2026.", note: "All six are still held.", a: [
+    ["Revolut", 25], ["WHOOP", 40], ["d-Matrix", 60, "dmatrix", "d matrix"], ["Multiverse Computing", 65, "multiverse"], ["Quantum Systems", 75, "quantum-systems"], ["Playtomic", 80]] },
+  { p: "Name a portfolio company working on quantum technology.", note: "Quantum Systems builds drones, not qubits, so it does not count.", a: [
+    ["OQC", 45, "oxford quantum circuits", "oxford quantum"], ["Q-CTRL", 65, "qctrl", "q ctrl"], ["Multiverse Computing", 75, "multiverse"]] },
+  { p: "Name a founder or CEO of a portfolio company.", note: "First name plus surname, or just the surname.", a: [
+    ["Nik Storonsky", 35, "storonsky", "nikolay storonsky", "{Revolut}"], ["Will Ahmed", 55, "ahmed", "{WHOOP}"], ["Aidan Gomez", 55, "gomez", "{Cohere}"], ["Sid Sheth", 65, "sheth", "{d-Matrix}"],
+    ["Vlad Yatsenko", 80, "yatsenko", "{Revolut}"], ["Michael Biercuk", 85, "biercuk", "michael j biercuk", "{Q-CTRL}"], ["Magnus Hillestad", 90, "hillestad", "{Sanity}"], ["Christian Faes", 90, "faes", "{LendInvest}"],
+    ["Ian Thomas", 95, "{LendInvest}"], ["Tony Frazier", 95, "frazier", "{LeoLabs}"], ["Vaysh Kewada", 85, "kewada", "{Salience Labs}"], ["Nick Mealey", 85, "mealey", "{ConnexAI}"], ["Robel Efrem", 100, "efrem", "{Challengermode}"]] },
+  { p: "Name a company Bullhound backed before Fund VII.", note: "Two decades of funds leave a long list.", a: [
+    ["Spotify", 25], ["Klarna", 35], ["Revolut", 35], ["Slack", 45], ["WHOOP", 50], ["Unity", 55], ["Discord", 55], ["Delivery Hero", 60, "deliveryhero"],
+    ["DuckDuckGo", 65, "duck duck go", "ddg"], ["Patreon", 65], ["d-Matrix", 70, "dmatrix", "d matrix"], ["Multiverse Computing", 70, "multiverse"], ["Playtomic", 70], ["Typeform", 70], ["Wallapop", 75], ["Vivino", 75],
+    ["Avito", 75], ["LeoVegas", 75, "leo vegas"], ["MUBI", 75], ["Quantum Systems", 80, "quantum-systems"], ["Q-CTRL", 80, "qctrl", "q ctrl"], ["Jobandtalent", 80, "job and talent", "job&talent"], ["Believe", 80, "believe digital", "believedigital"], ["Mentimeter", 80],
+    ["Busuu", 80], ["MariaDB", 80, "maria db"], ["HackerOne", 85, "hacker one"], ["Sanity", 85], ["Lingokids", 85], ["ConnexAI", 85, "connex ai", "connex"], ["LendInvest", 85, "lend invest"], ["Signavio", 85],
+    ["Tradeshift", 85], ["Interactive Investor", 85, "ii", "interactiveinvestor"], ["Zound Industries", 85, "zound", "marshall"], ["Mathem", 85, "mat hem"], ["Ecovadis", 90], ["SesameHR", 90, "sesame hr", "sesame"], ["LeoLabs", 90, "leo labs"], ["RavenPack", 90, "raven pack"],
+    ["Resolution Games", 90, "resolutiongames", "resolution"], ["Quixel", 90], ["Fishbrain", 90], ["Matsmart", 90], ["Genially", 90], ["Partnerize", 90], ["Definitive Healthcare", 90, "dhc"], ["Metapack", 90],
+    ["Zuto", 90], ["MyOptique", 90, "my optique", "glasses direct"], ["Headway", 95], ["Challengermode", 95, "challenger mode"], ["causaLens", 95, "causa lens"], ["CoverManager", 95, "cover manager"], ["Stratio", 95], ["Tiptapp", 95],
+    ["Neonode", 95], ["Bullguard", 95], ["Fjord", 95], ["Greetz", 95], ["Auctionata", 95], ["Instabridge", 95], ["Ontruck", 95], ["Flatfrog", 95],
+    ["Heliatek", 95], ["KnC Miner", 95, "knc", "kncminer"], ["Tunigo", 95], ["we7", 95, "we 7"], ["13th Lab", 100, "13thlab", "thirteenth lab"], ["Acco", 100], ["Alex and Alexa", 100, "alexandalexa", "alex & alexa"], ["Bluewater Bio", 100, "bluewater"],
+    ["Burt", 100], ["Cibeles", 100], ["Dynamic Action", 100, "dynamicaction"], ["Elias", 100], ["Firecomms", 100], ["Goo", 100], ["La Gran Familia", 100, "lagranfamilia", "la gran familia mediterranea"], ["MediaIQ", 100, "media iq", "miq"],
+    ["MigoLand", 100, "migo land"], ["Multiwave", 100], ["Muzicall", 100], ["myThings", 100, "my things"], ["Nivo", 100], ["Order Dynamics", 100, "orderdynamics"], ["Polygonflow", 100], ["Poppermost", 100],
+    ["Private Outlet", 100, "privateoutlet"], ["RealityMine", 100, "reality mine"], ["Sesamy", 100], ["Seventy", 100], ["Skinkers", 100], ["The Cloud", 100, "cloud"], ["Vint", 100], ["Zinwave", 100]] },
+  { p: "Name a Spanish company in the portfolio.", note: "Spain is one of the portfolio's strongest hubs.", a: [
+    ["Playtomic", 50], ["Wallapop", 55], ["Multiverse Computing", 60, "multiverse"], ["Typeform", 65], ["Jobandtalent", 70, "job and talent", "job&talent"], ["Busuu", 75], ["Lingokids", 80], ["SesameHR", 90, "sesame hr", "sesame"],
+    ["RavenPack", 90, "raven pack"], ["Genially", 90], ["CoverManager", 95, "cover manager"], ["Stratio", 95], ["Ontruck", 95], ["Cibeles", 100], ["La Gran Familia", 100, "lagranfamilia", "la gran familia mediterranea"]] },
+  { p: "Name a German company in the portfolio.", note: "From delivery to drones to robot brains.", a: [
+    ["Delivery Hero", 40, "deliveryhero"], ["Sereact", 70], ["Quantum Systems", 75, "quantum-systems"], ["Signavio", 85], ["Auctionata", 95], ["Heliatek", 95]] },
+  { p: "Name a UK company in the portfolio.", note: "Fintech, quantum, photonics and more.", a: [
+    ["Revolut", 30], ["OQC", 55, "oxford quantum circuits", "oxford quantum"], ["MUBI", 75], ["Salience Labs", 75, "salience"], ["LendInvest", 85, "lend invest"], ["ConnexAI", 85, "connex ai", "connex"], ["Interactive Investor", 85, "ii", "interactiveinvestor"],
+    ["Metapack", 90], ["Zuto", 90], ["MyOptique", 90, "my optique", "glasses direct"], ["Partnerize", 90], ["causaLens", 95, "causa lens"], ["Bullguard", 95], ["Fjord", 95], ["we7", 95, "we 7"],
+    ["Alex and Alexa", 100, "alexandalexa", "alex & alexa"], ["Bluewater Bio", 100, "bluewater"], ["Dynamic Action", 100, "dynamicaction"], ["MediaIQ", 100, "media iq", "miq"], ["Muzicall", 100], ["Nivo", 100], ["Order Dynamics", 100, "orderdynamics"], ["RealityMine", 100, "reality mine"],
+    ["Skinkers", 100], ["The Cloud", 100, "cloud"], ["Zinwave", 100]] },
+  { p: "Name a 2026 round of more than a quarter of a billion that Bullhound led or joined.", note: "Five rounds cleared the bar.", a: [
+    ["Cohere", 35, "{Series E}"], ["WHOOP", 55, "{$575M Series G}"], ["OQC", 60, "oxford quantum circuits", "{$330M Series C}"], ["Multiverse Computing", 75, "multiverse", "{€301M Series C first close}"], ["Q-CTRL", 80, "qctrl", "q ctrl", "{$290M Series C}"]] },
+  { p: "Name a portfolio company building AI infrastructure: models, data, chips or networking.", note: "Intelligence moved from software into silicon.", a: [
+    ["Cohere", 35], ["d-Matrix", 60, "dmatrix", "d matrix"], ["Multiverse Computing", 75, "multiverse"], ["Salience Labs", 80, "salience"]] },
+  { p: "Name someone quoted about Bullhound in the 2026 review.", note: "Founders, a chairman and a co-investor.", a: [
+    ["Sid Sheth", 60, "sheth", "{d-Matrix}"], ["Jack Boyer", 75, "boyer", "jack boyer obe", "{OQC}"], ["Nick Mealey", 80, "mealey", "{ConnexAI}"], ["Vaysh Kewada", 85, "kewada", "{Salience Labs}"], ["Nicole Conner", 95, "conner", "{Airbus Ventures}"]] },
+  { p: "Name a Bullhound fund that made a distribution in 2026.", strict: true, note: "Five distributions from three funds.", a: [
+    ["Fund IV", 40, "fund 4", "iv", "4", "{three distributions}"], ["Fund V", 70, "fund 5", "v", "5", "{its first ever}"], ["Fund III", 85, "fund 3", "iii", "3", "{Wallapop exit}"]] },
+  { p: "Name a Nordic-rooted company Bullhound has backed.", note: "Stockholm, Copenhagen, Helsinki and Oslo all feature.", a: [
+    ["Spotify", 25], ["Klarna", 35], ["Unity", 65], ["Vivino", 75], ["LeoVegas", 75, "leo vegas"], ["Mentimeter", 80], ["MariaDB", 80, "maria db"], ["Sanity", 85],
+    ["Tradeshift", 85], ["Zound Industries", 85, "zound", "marshall"], ["Mathem", 85, "mat hem"], ["Resolution Games", 90, "resolutiongames", "resolution"], ["Quixel", 90], ["Fishbrain", 90], ["Matsmart", 90], ["Challengermode", 90, "challenger mode"],
+    ["Tiptapp", 95], ["Neonode", 95], ["Instabridge", 95], ["Flatfrog", 95], ["KnC Miner", 95, "knc", "kncminer"], ["Tunigo", 95], ["13th Lab", 100, "13thlab", "thirteenth lab"], ["Burt", 100],
+    ["Elias", 100], ["Goo", 100], ["MigoLand", 100, "migo land"], ["Polygonflow", 100], ["Poppermost", 100], ["Sesamy", 100], ["Seventy", 100], ["Vint", 100]] },
+];
+/* The star chart: what you pass as your points add up. */
+const LANDMARKS = [
+  [0, "LAUNCH PAD", "Engines hot."],
+  [40, "THE MOON", "384,400 km out. The team's 1.38m miles flown in 2026 would cover the round trip almost three times."],
+  [90, "MARS", "The red planet, in Bullhound Traffic Red."],
+  [140, "THE ASTEROID BELT", "Millions of rocks. The team screened 300+ companies to find six."],
+  [190, "JUPITER", "The largest planet in the solar system."],
+  [240, "SATURN", "Rings made of ice and rock."],
+  [290, "PLUTO", "Out past the planets."],
+  [340, "VOYAGER 1", "The farthest human-made object, launched in 1977."],
+  [390, "THE OORT CLOUD", "The icy edge of the solar system."],
+  [440, "ALPHA CENTAURI", "The nearest star system, about 4.4 light years away."],
+  [490, "THE ORION NEBULA", "A stellar nursery roughly 1,300 light years out."],
+  [540, "THE GALACTIC CENTRE", "About 26,000 light years from home."],
+  [590, "ANDROMEDA", "The nearest large galaxy, 2.5 million light years away."],
+  [640, "THE EDGE OF THE OBSERVABLE UNIVERSE", "A near-perfect voyage ends here."],
+];
+const VOYAGE_PROMPTS = 7, EPOCH = Date.UTC(2026, 11, 1);
+const PER_GALAXY = 4, START_SHIELDS = 3, FUEL_SECONDS = 25;
+const RANKS = [[0, "DECKHAND"], [800, "CADET"], [3000, "NAVIGATOR"], [7000, "PILOT"], [12000, "CAPTAIN"], [17000, "COMMODORE"], [26000, "ADMIRAL OF THE FLEET"]];
+
+/* ------------------------------------------------------------------ helpers */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = (n) => Math.round(n).toLocaleString("en-GB");
+function hsh(...v) { let h = 2166136261; for (const x of v) { h = Math.imul(h ^ (x | 0), 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return (h >>> 0) / 4294967296; }
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ------------------------------------------------------------------ sound */
+let actx = null, muted = false;
+function beep(freq, dur = 0.08, type = "square", vol = 0.05, when = 0) {
+  if (muted) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + when;
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur);
+  } catch (e) { /* audio refused: play silently */ }
+}
+const sfx = {
+  right: () => [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.1, "square", 0.05, i * 0.07)),
+  wrong: () => [220, 165, 110].forEach((f, i) => beep(f, 0.16, "sawtooth", 0.05, i * 0.1)),
+  click: () => beep(880, 0.04),
+  warp: (d = 0) => { for (let i = 0; i < 10; i++) beep(200 + i * 90, 0.07, "triangle", 0.05, d + i * 0.05); },
+  tier: (tr) => {
+    const tunes = [[], [523, 659], [523, 659, 784], [523, 659, 784, 1047], [523, 659, 784, 1047, 1319, 1568], [523, 659, 784, 1047, 784, 1047, 1319, 1568, 2093]];
+    tunes[tr].forEach((f, i) => { beep(f, tr >= 4 ? 0.16 : 0.1, "square", 0.05, i * 0.075); if (tr >= 4) beep(f / 2, 0.16, "triangle", 0.05, i * 0.075); });
+    if (tr === 5) [2093, 2637, 3136].forEach((f, i) => beep(f, 0.3, "triangle", 0.035, 0.72 + i * 0.05));
+  },
+  scan: () => [990, 1320].forEach((f, i) => beep(f, 0.06, "square", 0.04, i * 0.06)),
+};
+
+/* ------------------------------------------------------------------ game state (plain JSON so it survives a page update) */
+let S = { phase: "title", gi: 0, qi: 0, deck: [], order: [], picked: -1, removed: [], shields: START_SHIELDS, dist: 0, streak: 0, right: 0, asked: 0, scan: 1, fuel: FUEL_SECONDS, gained: 0, best: 0 };
+try { S.best = Number(localStorage.getItem("voyager-best")) || 0; } catch (e) {}
+Object.assign(S, { mode: "training", vp: [], vi: 0, vres: [], pts: 0, daily: true, typed: "" });
+window.claude?.hot?.snapshot(() => S);
+
+/* ---- voyage mode: type one answer, rarer answers fly further */
+const norm = (t) => String(t).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+const spellings = (ans) => [ans[0], ...ans.slice(2).filter((x) => !/^\{/.test(x))].map(norm);
+const noteOf = (ans) => { const n = ans.slice(2).find((x) => /^\{/.test(x)); return n ? n.slice(1, -1) : ""; };
+/* approximately right is good enough: typos, missing letters, doubled letters and unfinished names all count */
+const squash = (t) => t.replace(/(.)\1+/g, "$1");
+function matchAnswer(prompt, text) {
+  const t = norm(text); if (!t) return -1;
+  let best = -1, bestD = 99;
+  prompt.a.forEach((ans, i) => spellings(ans).forEach((sp) => {
+    let d = 99;
+    if (sp === t) d = -1;
+    else if (prompt.strict || sp.length < 4) return;
+    else if (squash(sp) === squash(t)) d = 0;
+    else if (t.length >= 4 && (sp.startsWith(t) || (t.startsWith(sp) && sp.length >= 5))) d = 0.5;
+    else {
+      const allow = sp.length >= 13 ? 4 : sp.length >= 9 ? 3 : sp.length >= 6 ? 2 : 1, e = lev(sp, t);
+      if (e <= allow && (e <= 1 || sp[0] === t[0])) d = e;
+    }
+    if (d < bestD) { best = i; bestD = d; }
+  }));
+  return best;
+}
+function seeded(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const dayNumber = () => Math.floor((Date.now() - EPOCH) / 86400000) + 1;
+function newVoyage(daily) {
+  const rnd = daily ? seeded(dayNumber() * 7919) : Math.random, idx = PROMPTS.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  S = { ...S, more: -1, mode: "voyage", daily, phase: "prompt", vp: idx.slice(0, VOYAGE_PROMPTS), vi: 0, vres: [], pts: 0, gi: 0, fuel: FUEL_SECONDS, typed: "", shields: START_SHIELDS, dist: 0 };
+  render();
+}
+const landmarkAt = (pts) => LANDMARKS.filter((l) => pts >= l[0]).pop();
+/* ------------------------------------------------------------------ dynamic values
+   Every accepted answer is tallied for four weeks. An answer used more than its base value
+   predicts pays less; one that is neglected pays more. Tallies are shared between players
+   when the page has a database, and kept on this device as well. */
+const WEEKS_KEPT = 4, weekNow = () => Math.floor(Date.now() / 604800000);
+const pkey = (prompt) => { let h = 0; for (const c of prompt.p) h = (h * 31 + c.charCodeAt(0)) | 0; return "p" + (h >>> 0).toString(36); };
+const akey = (prompt, i) => pkey(prompt) + "_" + norm(prompt.a[i][0]);
+const crowd = { mine: { w: {} }, others: {}, agg: {}, db: null, id: null, synced: false, canWrite: true, writing: false, dirty: false, live: false };
+function cleanTally(d) {
+  const out = { w: {} }, now = weekNow(), w = d && typeof d.w === "object" && d.w ? d.w : {};
+  for (const wk of Object.keys(w)) {
+    if (!(+wk > now - WEEKS_KEPT && +wk <= now) || typeof w[wk] !== "object" || !w[wk]) continue;
+    out.w[wk] = {};
+    for (const k of Object.keys(w[wk]).slice(0, 2000)) { const n = Math.floor(+w[wk][k]); if (n > 0 && /^[a-z0-9_]{3,80}$/.test(k)) out.w[wk][k] = Math.min(n, 500); }
+  }
+  return out;
+}
+function reAggregate() {
+  const agg = {};
+  for (const d of [crowd.mine, ...Object.values(crowd.others)]) for (const wk of Object.keys(d.w)) for (const k of Object.keys(d.w[wk])) agg[k] = (agg[k] || 0) + d.w[wk][k];
+  crowd.agg = agg;
+}
+const usesOf = (prompt, i) => crowd.agg[akey(prompt, i)] || 0;
+function valueOf(prompt, i) {
+  const base = prompt.a[i][1];
+  let W = 0, N = 0; prompt.a.forEach((a, k) => { W += 105 - a[1]; N += usesOf(prompt, k); });
+  if (!N) return base;
+  const expected = (N * (105 - base)) / W, f = Math.max(0.3, Math.min(1.5, Math.sqrt((expected + 3) / (usesOf(prompt, i) + 3))));
+  return Math.max(5, Math.min(100, Math.round((base * f) / 5) * 5));
+}
+function saveMine() {
+  try { localStorage.setItem("voyager-tally", JSON.stringify(crowd.mine)); } catch (e) {}
+  if (!crowd.db || !crowd.id || !crowd.synced || !crowd.canWrite) return;
+  if (crowd.writing) { crowd.dirty = true; return; }
+  crowd.writing = true; crowd.dirty = false;
+  crowd.db.doc("tally/" + crowd.id).set(JSON.parse(JSON.stringify(crowd.mine)))
+    .catch((e) => { if (e && e.code !== "unavailable" && e.code !== "resource_exhausted") crowd.canWrite = false; })
+    .then(() => { crowd.writing = false; if (crowd.dirty) saveMine(); });
+}
+function tallyAnswer(prompt, i) {
+  const wk = String(weekNow()), k = akey(prompt, i);
+  crowd.mine = cleanTally(crowd.mine); (crowd.mine.w[wk] = crowd.mine.w[wk] || {})[k] = (crowd.mine.w[wk][k] || 0) + 1;
+  reAggregate(); saveMine();
+}
+try { crowd.mine = cleanTally(JSON.parse(localStorage.getItem("voyager-tally") || "{}")); } catch (e) {}
+reAggregate();
+async function initCrowd() {
+  try {
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db) return;
+    crowd.db = db; crowd.id = user ? await user.id() : null;
+    db.collection("tally").onSnapshot((snap) => {
+      const others = {}; let remote = null;
+      for (const d of snap.docs) { if (!d.exists) continue; if (d.id === crowd.id) remote = cleanTally(d.data()); else others[d.id] = cleanTally(d.data()); }
+      crowd.others = others; crowd.live = true;
+      if (!crowd.synced && !snap.metadata.fromCache) {
+        /* first confirmed read: take the larger of this device's count and the stored one */
+        let changed = !remote;
+        if (remote) for (const wk of Object.keys(remote.w)) for (const k of Object.keys(remote.w[wk])) {
+          const mine = (crowd.mine.w[wk] = crowd.mine.w[wk] || {}); if ((mine[k] || 0) < remote.w[wk][k]) mine[k] = remote.w[wk][k];
+        }
+        if (remote && JSON.stringify(remote) !== JSON.stringify(cleanTally(crowd.mine))) changed = true;
+        crowd.synced = true; if (changed && Object.keys(crowd.mine.w).length) saveMine();
+      }
+      reAggregate();
+      if (S.phase === "title") render();
+    }, () => { crowd.live = false; });
+  } catch (e) { /* no shared tally in this view: values follow this device only */ }
+}
+
+function submitAnswer(text) {
+  if (S.phase !== "prompt") return;
+  const prompt = PROMPTS[S.vp[S.vi]], hit = matchAnswer(prompt, text), before = S.pts;
+  const got = hit >= 0 ? valueOf(prompt, hit) : 0, uses = hit >= 0 ? usesOf(prompt, hit) : 0;
+  S.vres.push({ hit, got, uses, base: hit >= 0 ? prompt.a[hit][1] : 0, text: String(text).slice(0, 40) });
+  if (hit >= 0) tallyAnswer(prompt, hit); S.pts += got; S.phase = "reveal"; S.typed = ""; S.fresh = true;
+  S.gi = Math.min(GALAXIES.length - 1, Math.floor(S.pts / 90));
+  S.passed = LANDMARKS.filter((l) => l[0] > before && l[0] <= S.pts).map((l) => l[1]);
+  if (got) { const tr = tierOf(got); fx.warp = 0.5 + tr * 0.45; burst(tr); sfx.tier(tr); if (S.passed.length) sfx.warp(0.25 + tr * 0.12); } else { fx.shake = 1; fx.flash = 0.6; sfx.wrong(); }
+  render();
+}
+function nextPrompt() {
+  if (S.vi + 1 < S.vp.length) { S.vi++; S.phase = "prompt"; S.fuel = FUEL_SECONDS; S.typed = ""; return render(); }
+  S.phase = "summary";
+  if (S.pts > (S.bestPts || 0)) { S.bestPts = S.pts; try { localStorage.setItem("voyager-best-points", String(S.pts)); } catch (e) {} }
+  render();
+}
+try { S.bestPts = Number(localStorage.getItem("voyager-best-points")) || 0; } catch (e) {}
+/* rarity tiers: every answer mines a block, and rarer answers mine rarer ore */
+const TIERS = [
+  { name: "NOT ON THE CHART", col: [255, 122, 124], em: "🟥" },
+  { min: 1, name: "COMMON", ore: "IRON", say: "The obvious one.", col: [214, 216, 222], em: "⬜", block: "iron", n: 10 },
+  { min: 45, name: "UNCOMMON", ore: "GOLD", say: "A solid find.", col: [250, 200, 40], em: "🟨", block: "gold", n: 22 },
+  { min: 65, name: "RARE", ore: "DIAMOND", say: "A rare find.", col: [90, 220, 235], em: "🟦", block: "diamond", n: 40 },
+  { min: 85, name: "EPIC", ore: "AMETHYST", say: "A deep cut.", col: [190, 120, 255], em: "🟪", block: "purple", n: 70 },
+  { min: 95, name: "LEGENDARY", ore: "STAR CORE", say: "Top of the chart.", col: [255, 150, 40], em: "🟧", block: "core", n: 120 },
+];
+const tierOf = (p) => TIERS.reduce((best, t, i) => (t.min && p >= t.min ? i : best), 0);
+const tierBlock = (p) => TIERS[tierOf(p)].em;
+const tierCss = (p) => `rgb(${TIERS[tierOf(p)].col.join(",")})`;
+const imgCache = {};
+const blockImg = (kind) => imgCache[kind] || (imgCache[kind] = BL[kind].toDataURL());
+const RAINBOW = [[255, 80, 80], [255, 170, 50], [255, 235, 80], [90, 230, 120], [90, 220, 235], [190, 120, 255]];
+function burst(tr) {
+  const t = TIERS[tr];
+  fx.col = t.col; fx.loot = { t: 0, tr }; fx.glow = tr >= 4 ? 0.9 : tr === 3 ? 0.45 : 0; fx.ring = tr >= 3 ? 1 : 0; if (tr === 5) fx.shake = 0.7;
+  if (reduceMotion) return;
+  for (let i = 0; i < t.n; i++) {
+    const a = Math.random() * 6.283, v = 30 + Math.random() * (50 + tr * 34), life = 0.5 + Math.random() * (0.5 + tr * 0.22);
+    const col = tr === 5 ? RAINBOW[i % 6] : t.col.map((c) => Math.min(255, c * (0.65 + Math.random() * 0.5)) | 0);
+    fx.parts.push({ x: SW * 0.5, y: SH * 0.26 + 8, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.7 - 18, life, max: life, col, s: Math.random() < 0.3 ? 3 : 2 });
+  }
+}
+let cntTimer = 0;
+function countUp(el, to) {
+  clearInterval(cntTimer); if (!el) return;
+  if (reduceMotion || !to) { el.textContent = to; return; }
+  let n = 0; const step = Math.max(1, Math.round(to / 16));
+  cntTimer = setInterval(() => { n = Math.min(to, n + step); el.textContent = n; if (n < to) beep(500 + n * 6, 0.03, "square", 0.02); else clearInterval(cntTimer); }, 30);
+}
+function chartHtml() {
+  const next = LANDMARKS.find((l) => l[0] > S.pts), here = landmarkAt(S.pts), top = LANDMARKS[LANDMARKS.length - 1][0];
+  return `<div class="chart"><div class="track"><div style="width:${Math.min(100, (S.pts / top) * 100)}%"></div>${LANDMARKS.slice(1).map((l) => `<i style="left:${(l[0] / top) * 100}%" class="${S.pts >= l[0] ? "on" : ""}"></i>`).join("")}</div>
+    <div class="tag"><span>AT: ${esc(here[1])}</span><span>${next ? "NEXT: " + esc(next[1]) + " IN " + (next[0] - S.pts) : "CHART COMPLETE"}</span></div></div>`;
+}
+
+function newRun() {
+  const deck = GALAXIES.map((_, g) => shuffle(QUESTIONS.map((q, i) => i).filter((i) => QUESTIONS[i].g === g)).slice(0, PER_GALAXY));
+  S = { ...S, phase: "galaxy", gi: 0, qi: 0, deck, order: [], picked: -1, removed: [], shields: START_SHIELDS, dist: 0, streak: 0, right: 0, asked: 0, scan: 1, fuel: FUEL_SECONDS, gained: 0 };
+  render();
+}
+const curQ = () => QUESTIONS[S.deck[S.gi][S.qi]];
+function startQuestion() {
+  S.phase = "question"; S.order = shuffle([0, 1, 2, 3]); S.picked = -1; S.removed = []; S.fuel = FUEL_SECONDS;
+  render();
+}
+function answer(slot) {
+  if (S.phase !== "question") return;
+  const ok = slot >= 0 && S.order[slot] === 0;
+  S.picked = slot; S.asked++; S.phase = "feedback";
+  if (ok) {
+    S.right++; S.streak++;
+    const base = 100 + Math.round((S.fuel / FUEL_SECONDS) * 50);
+    S.gained = Math.round(base * (S.gi + 1) * (S.streak >= 3 ? 1.5 : 1));
+    S.dist += S.gained; fx.warp = 1; sfx.right();
+  } else {
+    S.streak = 0; S.shields--; S.gained = 0; fx.shake = 1; fx.flash = 1; sfx.wrong();
+  }
+  render();
+}
+function next() {
+  if (S.shields <= 0) return finish();
+  if (S.qi + 1 < S.deck[S.gi].length) { S.qi++; return startQuestion(); }
+  if (S.gi + 1 < GALAXIES.length) { S.gi++; S.qi = 0; S.scan = 1; S.phase = "galaxy"; fx.warp = 2.2; sfx.warp(); return render(); }
+  finish();
+}
+function finish() {
+  S.phase = "over";
+  if (S.dist > S.best) { S.best = S.dist; try { localStorage.setItem("voyager-best", String(S.best)); } catch (e) {} }
+  render();
+}
+function scan() {
+  if (S.phase !== "question" || S.scan < 1) return;
+  S.scan--; sfx.scan();
+  S.removed = shuffle([0, 1, 2, 3].filter((slot) => S.order[slot] !== 0)).slice(0, 2);
+  render();
+}
+
+/* ------------------------------------------------------------------ interface */
+const panel = $("panel");
+function mapHtml() {
+  return '<div class="map">' + GALAXIES.map((g, i) => `<span class="${i < S.gi || (S.phase === "over" && S.shields > 0) ? "done" : i === S.gi ? "here" : ""}">${i + 1}</span>`).join("") + "</div>";
+}
+function render() {
+  const playing = S.phase !== "title";
+  const voyage = S.mode === "voyage" && playing;
+  $("galaxyStat").hidden = $("distStat").hidden = !playing; $("shieldStat").hidden = !playing || voyage;
+  $("galaxyStat").firstChild.textContent = voyage ? "PROMPT " : "GALAXY ";
+  $("gName").textContent = voyage ? Math.min(S.vi + 1, S.vp.length) + "/" + S.vp.length : (S.gi + 1) + "/" + GALAXIES.length;
+  $("dist").textContent = fmt(voyage ? S.pts : S.dist);
+  $("distStat").lastChild.textContent = voyage ? " POINTS" : " LIGHT YEARS";
+  $("shields").innerHTML = Array.from({ length: START_SHIELDS }, (_, i) => `<i class="${i < S.shields ? "" : "off"}"></i>`).join("");
+
+  if (S.phase === "title") {
+    panel.innerHTML = `<h1>BULLHOUND VOYAGER</h1>
+      <h2>${VOYAGE_PROMPTS} prompts. ${FUEL_SECONDS} seconds each. Rarer answers fly further.</h2>
+      <div class="chips">${TIERS.slice(1).map((t) => `<span class="chip" style="border-left:6px solid rgb(${t.col.join(",")})"><img alt="" src="${blockImg(t.block)}">${t.name} <b>${t.min}+</b></span>`).join("")}</div>
+      <p>Each prompt has many right answers about Bullhound Capital's funds, founders and portfolio. Type one. The obvious pick barely moves the ship; the one few people think of sends it past the next star. A perfect voyage reaches the edge of the observable universe.</p>
+      <p>Values move. Every answer given is tallied for four weeks: the more a name is used, the less it pays, and overlooked names pay more. ${crowd.live ? "Tallies are shared between players and visible to the game's owner." : "Tallies are kept on this device."}</p>
+      ${S.bestPts ? `<p>Your furthest voyage: <span style="color:var(--yellow)">${S.bestPts} points, ${esc(landmarkAt(S.bestPts)[1])}</span></p>` : ""}
+      <div class="row"><button class="cta grow" id="go">TODAY'S VOYAGE #${dayNumber()}</button></div>
+      <div class="row"><button class="grow" id="free" style="text-align:center">FREE FLIGHT (RANDOM PROMPTS)</button><button class="grow" id="train" style="text-align:center">TRAINING FLIGHT (MULTIPLE CHOICE)</button></div>`;
+    $("go").onclick = () => { sfx.warp(); fx.warp = 2; newVoyage(true); };
+    $("free").onclick = () => { sfx.warp(); fx.warp = 2; newVoyage(false); };
+    $("train").onclick = () => { sfx.warp(); fx.warp = 2; S.mode = "training"; newRun(); };
+    $("go").focus();
+  } else if (S.phase === "prompt") {
+    const prompt = PROMPTS[S.vp[S.vi]];
+    panel.innerHTML = `<div class="tag"><span>PROMPT ${S.vi + 1} OF ${S.vp.length}</span><span>NAME ONE. RARER FLIES FURTHER</span></div>
+      <div id="fuel" role="progressbar" aria-label="Fuel"><div></div></div>
+      <h2><label for="ans">${esc(prompt.p)}</label></h2>
+      <form id="ansForm" class="row" autocomplete="off"><input id="ans" class="grow" type="text" maxlength="40" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="TYPE ONE ANSWER"><button class="cta" id="go">ENGAGE</button></form>
+      <p style="margin-top:var(--u)">${S.vres.length} answered. Spelling is forgiving. An empty tank scores zero.</p>${chartHtml()}`;
+    const inp = $("ans"); inp.value = S.typed || ""; inp.oninput = () => (S.typed = inp.value);
+    $("ansForm").onsubmit = (e) => { e.preventDefault(); if (inp.value.trim()) submitAnswer(inp.value); };
+    inp.focus(); drawFuel();
+  } else if (S.phase === "reveal") {
+    const prompt = PROMPTS[S.vp[S.vi]], r = S.vres[S.vres.length - 1], mine = r.hit >= 0 ? prompt.a[r.hit] : null;
+    const tr = tierOf(r.got), T = TIERS[tr], worth = prompt.a.filter((a, k) => k !== r.hit && valueOf(prompt, k) > r.got).length;
+    panel.innerHTML = `<div class="tag"><span>${esc(prompt.p)}</span></div>
+      <div class="loot t${tr}" style="--tc:rgb(${T.col.join(",")})">${T.block ? `<img class="gem" alt="" src="${blockImg(T.block)}">` : ""}
+        <div><div class="tname">${mine ? T.name + " · " + T.ore : r.text ? "NOT ON THE CHART" : "OUT OF FUEL"}</div>
+        <div class="lootPts">+<span id="cnt">${r.got}</span></div>
+        <div class="lootAns">${mine ? esc(mine[0]) + ". " + T.say + " " + (worth ? worth + " of " + prompt.a.length + " answers are worth more right now." : "Nothing on the chart is worth more right now.") + (r.got < r.base ? " Used " + r.uses + " time" + (r.uses === 1 ? "" : "s") + " lately, so it paid " + r.got + " instead of " + r.base + "." : r.got > r.base ? " Overlooked lately, so it paid " + r.got + " instead of " + r.base + "." : "") + (norm(r.text) !== norm(mine[0]) && !spellings(mine).includes(norm(r.text)) ? " (You typed “" + esc(r.text) + "”.)" : "") : r.text ? "“" + esc(r.text) + "” mines nothing." : "No answer before the fuel ran out."}</div></div></div>
+      ${S.passed && S.passed.length ? `<p style="color:var(--yellow)">PASSED ${S.passed.map(esc).join(", ")}. ${esc(landmarkAt(S.pts)[2])}</p>` : ""}
+      ${chartHtml()}
+      <div class="row"><button class="cta grow" id="go">${S.vi + 1 < S.vp.length ? "NEXT PROMPT" : "SEE HOW FAR YOU GOT"}</button></div>`;
+    $("go").onclick = () => { sfx.click(); nextPrompt(); }; $("go").focus();
+    if (S.fresh) { S.fresh = false; countUp($("cnt"), r.got); }
+  } else if (S.phase === "summary") {
+    const here = landmarkAt(S.pts), blocks = S.vres.map((r) => tierBlock(r.got)).join("");
+    const share = `BULLHOUND VOYAGER ${S.daily ? "#" + dayNumber() : "free flight"}\n${S.pts} points. Reached ${here[1]}.\n${blocks}`;
+    panel.innerHTML = `<div class="tag"><span>${S.daily ? "TODAY'S VOYAGE #" + dayNumber() : "FREE FLIGHT"} COMPLETE</span></div>
+      <h1>${esc(here[1])}</h1>
+      <p class="big">${S.pts} <small>POINTS. ${esc(here[2])}</small></p>
+      <div class="cargo"><span>CARGO HOLD</span>${S.vres.map((r, i) => (r.got ? `<img alt="${TIERS[tierOf(r.got)].ore}" title="${TIERS[tierOf(r.got)].name}" style="animation-delay:${i * 0.12}s" src="${blockImg(TIERS[tierOf(r.got)].block)}">` : `<i title="Nothing mined"></i>`)).join("")}</div>
+      <p>${TIERS.slice(1).map((t, i) => [t, S.vres.filter((r) => tierOf(r.got) === i + 1).length]).filter((x) => x[1]).reverse().map(([t, n]) => n + " " + t.ore).join(", ") || "Nothing mined this time"}.</p>
+      <p>Tap a result to see what else was on the chart.</p>
+      <div class="chips">${S.vres.map((r, i) => { const pr = PROMPTS[S.vp[i]]; return `<button class="chip ${r.got ? "" : "zero"}" data-more="${i}" aria-expanded="${S.more === i}" style="border-left:6px solid ${tierCss(r.got)}">${i + 1}. ${r.hit >= 0 ? esc(pr.a[r.hit][0]) : "no answer"} <b>${r.got}</b></button>`; }).join("")}</div>
+      ${S.more >= 0 && S.vres[S.more] ? (() => { const pr = PROMPTS[S.vp[S.more]], r = S.vres[S.more]; return `<div class="more" id="more"><div class="tag"><span>${esc(pr.p)}</span></div><p>${esc(pr.note)} ${pr.a.length} answers at today's values, lowest first:</p><div class="chips">${pr.a.map((a, k) => [a, k, valueOf(pr, k)]).sort((x, y) => x[2] - y[2]).map(([a, k, v]) => `<span class="chip ${k === r.hit ? "mine" : ""}" style="border-left:6px solid ${tierCss(v)}">${esc(a[0])}${noteOf(a) ? " <small>" + esc(noteOf(a)) + "</small>" : ""} <b>${v}</b>${v !== a[1] ? ` <small>${v < a[1] ? "▼" : "▲"}</small>` : ""}</span>`).join("")}</div></div>`; })() : ""}
+      ${chartHtml()}
+      <p>Technology. Growth. Winners. Figures as at December 2026, unaudited.</p>
+      <div class="row"><button class="cta grow" id="copy">COPY RESULT TO SHARE</button><button class="grow" id="go" style="text-align:center">BACK TO BASE</button></div>`;
+    $("copy").onclick = async () => { try { await navigator.clipboard.writeText(share); $("copy").textContent = "COPIED"; } catch (e) { $("copy").textContent = "COPY NOT ALLOWED HERE"; } };
+    $("go").onclick = () => { sfx.click(); S.phase = "title"; S.gi = 0; S.more = -1; render(); };
+    panel.querySelectorAll("[data-more]").forEach((el) => (el.onclick = () => { sfx.click(); const k = +el.dataset.more; S.more = S.more === k ? -1 : k; render(); const m = $("more"); if (m) m.scrollIntoView({ block: "nearest" }); }));
+    if (!(S.more >= 0)) $("copy").focus();
+  } else if (S.phase === "galaxy") {
+    const g = GALAXIES[S.gi];
+    panel.innerHTML = `<div class="tag"><span>GALAXY ${S.gi + 1} OF ${GALAXIES.length}</span><span>x${S.gi + 1} DISTANCE</span></div>
+      <h1>${esc(g.name)}</h1><p>${esc(g.blurb)}</p>${mapHtml()}
+      <div class="row"><button class="cta grow" id="go">ENTER GALAXY</button></div>`;
+    $("go").onclick = () => { sfx.click(); startQuestion(); };
+    $("go").focus();
+  } else if (S.phase === "question" || S.phase === "feedback") {
+    const q = curQ(), done = S.phase === "feedback", ok = done && S.picked >= 0 && S.order[S.picked] === 0;
+    const buttons = S.order.map((ai, slot) => {
+      let cls = "";
+      if (done && ai === 0) cls = "right"; else if (done && slot === S.picked) cls = "wrong"; else if (S.removed.includes(slot)) cls = "gone";
+      return `<button data-slot="${slot}" class="${cls}" ${done || S.removed.includes(slot) ? "disabled" : ""}><span class="k">${slot + 1}</span>${esc(q.a[ai])}</button>`;
+    }).join("");
+    panel.innerHTML = `<div class="tag"><span>${esc(GALAXIES[S.gi].name)}</span><span>QUESTION ${S.qi + 1}/${S.deck[S.gi].length}</span></div>
+      <div id="fuel" role="progressbar" aria-label="Fuel"><div></div></div>
+      <h2>${esc(q.q)}</h2><div id="answers">${buttons}</div>
+      ${done ? `<div id="fact" class="${ok ? "" : "bad"}"><strong>${ok ? "CORRECT +" + fmt(S.gained) + " LIGHT YEARS" + (S.streak >= 3 ? " (STREAK x1.5)" : "") : S.picked < 0 ? "OUT OF FUEL. SHIELD LOST" : "WRONG. SHIELD LOST"}</strong><br>${esc(q.f)}</div>
+        <div class="row"><button class="cta grow" id="go">${S.shields <= 0 ? "SEE RESULT" : "WARP ON"}</button></div>`
+      : `<div class="row"><button id="scanBtn" ${S.scan < 1 ? "disabled class='gone'" : ""}><span class="k">S</span>SCAN: REMOVE TWO (${S.scan} LEFT)</button></div>`}`;
+    panel.querySelectorAll("[data-slot]").forEach((b) => (b.onclick = () => answer(Number(b.dataset.slot))));
+    if (done) { $("go").onclick = () => { sfx.click(); next(); }; $("go").focus(); } else { $("scanBtn").onclick = scan; }
+    drawFuel();
+  } else if (S.phase === "over") {
+    const rank = RANKS.filter((r) => S.dist >= r[0]).pop()[1];
+    const survived = S.shields > 0;
+    panel.innerHTML = `<div class="tag"><span>${survived ? "VOYAGE COMPLETE" : "SHIELDS DOWN IN " + esc(GALAXIES[S.gi].name)}</span></div>
+      <h1>${rank}</h1>
+      <p class="big">${fmt(S.dist)} <small>LIGHT YEARS FROM HOME</small></p>
+      <p>${S.right} of ${S.asked} answers correct. ${S.dist >= S.best && S.dist > 0 ? "A new personal best." : "Your best: " + fmt(S.best) + " light years."}</p>
+      ${mapHtml()}
+      <p>Technology. Growth. Winners. Thank you to our LPs and founders for an extraordinary 2026. Figures as at December 2026, unaudited.</p>
+      <div class="row"><button class="cta grow" id="go">FLY AGAIN</button><button class="grow" id="home" style="text-align:center">BACK TO BASE</button></div>`;
+    $("go").onclick = () => { sfx.warp(); fx.warp = 2; newRun(); };
+    $("home").onclick = () => { sfx.click(); S.phase = "title"; S.gi = 0; render(); };
+    $("go").focus();
+  }
+}
+function drawFuel() {
+  const el = $("fuel"); if (!el) return;
+  el.firstElementChild.style.width = Math.max(0, (S.fuel / FUEL_SECONDS) * 100) + "%";
+  el.classList.toggle("low", S.fuel < 7);
+}
+addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (e.target && /^(input|textarea)$/i.test(e.target.tagName)) return;
+  if (k === "m") return $("mute").click();
+  if (S.phase === "question") {
+    if (k >= "1" && k <= "4") { const slot = Number(k) - 1; if (!S.removed.includes(slot)) answer(slot); e.preventDefault(); }
+    else if (k === "s") scan();
+  }
+});
+$("mute").onclick = () => { muted = !muted; $("mute").textContent = muted ? "SOUND OFF" : "SOUND ON"; $("mute").setAttribute("aria-pressed", String(muted)); };
+
+/* ------------------------------------------------------------------ pixel scene */
+const cv = $("scene"), cx = cv.getContext("2d");
+const fx = { warp: 0, shake: 0, flash: 0, glow: 0, ring: 0, col: [255, 255, 255], parts: [], loot: null };
+let SW = 480, SH = 270;
+function resize() { SW = 480; SH = Math.max(200, Math.round((480 * innerHeight) / innerWidth)); if (SH > 900) SH = 900; cv.width = SW; cv.height = SH; cx.imageSmoothingEnabled = false; }
+addEventListener("resize", resize); resize();
+
+/* voxel block sprites: a 16x16 isometric cube with a lit top and two shaded sides */
+function mkBlock(top, side, seed, speck) {
+  const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d");
+  for (let x = 0; x < 16; x++) {
+    const k = x < 8 ? x >> 1 : (15 - x) >> 1;
+    for (let y = 0; y < 16; y++) {
+      let col, f, cell;
+      if (y >= 3 - k && y <= 4 + k) { col = top; f = y === 3 - k ? 1.1 : 1; cell = [x >> 1, y]; }
+      else if (y >= 5 + k && y <= 12 + k) { col = side || top; f = x < 8 ? 0.74 : 0.52; cell = [x >> 1, ((y - 5 - k) >> 1) + 20]; }
+      else continue;
+      const n = hsh(seed, cell[0], cell[1]);
+      if (speck && n > 0.72) col = speck; else f *= 0.9 + 0.2 * hsh(seed + 7, cell[0], cell[1]);
+      g.fillStyle = `rgb(${col.map((v) => Math.min(255, v * f) | 0).join(",")})`; g.fillRect(x, y, 1, 1);
+    }
+  }
+  return c;
+}
+const BL = {
+  hull: mkBlock([237, 236, 232], null, 11), red: mkBlock([186, 35, 37], null, 9, [230, 80, 80]), glass: mkBlock([90, 220, 235], [60, 170, 205], 7, [200, 255, 250]),
+  dark: mkBlock([58, 62, 80], null, 4), stone: mkBlock([128, 130, 138], null, 3), gold: mkBlock([250, 200, 40], [235, 170, 20], 5, [255, 240, 150]),
+  ore: mkBlock([128, 130, 138], null, 6, [250, 200, 40]), purple: mkBlock([150, 90, 230], [120, 60, 200], 12, [220, 190, 255]),
+  emerald: mkBlock([40, 200, 110], [20, 160, 85], 8, [170, 255, 200]), flame: mkBlock([255, 190, 60], [255, 110, 30], 30, [255, 245, 200]),
+  iron: mkBlock([150, 152, 160], null, 21, [226, 208, 190]), diamond: mkBlock([120, 126, 138], null, 22, [90, 235, 245]), core: mkBlock([255, 170, 50], [240, 90, 30], 23, [255, 250, 200]),
+  blue: mkBlock([70, 130, 240], [50, 100, 210], 15, [170, 205, 255]), orange: mkBlock([240, 130, 50], [215, 105, 35], 13, [255, 200, 140]),
+};
+/* the ship, built from blocks on an isometric grid, nose pointing up and to the right */
+const SHIP = [];
+for (let i = 0; i < 6; i++) SHIP.push([0, -i, 0, i === 5 ? "red" : "hull"]);
+SHIP.push([0, -3, 1, "glass"], [0, -4, 1, "glass"], [0, -1, 1, "hull"], [0, 0, 1, "red"], [0, 0, 2, "red"]);
+[[-1, 0], [1, 0], [-2, 0], [2, 0], [-1, -1], [1, -1], [-1, -2], [1, -2]].forEach(([x, y]) => SHIP.push([x, y, 0, Math.abs(x) === 2 ? "red" : "dark"]));
+SHIP.sort((a, b) => a[0] + a[1] - (b[0] + b[1]) || a[2] - b[2]);
+function drawBlocks(list, ox, oy, scale = 1) {
+  for (const [gx, gy, gz, ty] of list) cx.drawImage(BL[ty], Math.round(ox + (gx - gy) * 8 * scale - 8 * scale), Math.round(oy + ((gx + gy) * 4 - gz * 8) * scale), 16 * scale, 16 * scale);
+}
+const stars = Array.from({ length: 150 }, (_, i) => ({ x: hsh(i, 1), y: hsh(i, 2), z: 0.25 + hsh(i, 3) * 0.75, tw: hsh(i, 4) * 6.28 }));
+const rocks = Array.from({ length: 9 }, (_, i) => ({ x: hsh(i, 5), y: hsh(i, 6), z: 0.5 + hsh(i, 7), kind: i }));
+const ROCK_KINDS = ["stone", "ore", "stone", "gold", "purple", "emerald", "blue", "orange", "dark"];
+let tintNow = GALAXIES[0].tint.slice(), travel = 0, last = performance.now();
+
+/* the Bullhound dog: a flag on the ship and crests drifting through every galaxy */
+let dogArt = null;
+function dogSprites() {
+  if (dogArt) return dogArt;
+  const mk = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")); return c; };
+  const paint = (g, col, ox, oy) => { g.fillStyle = col; DOG.forEach((row, y) => [...row].forEach((ch, x) => ch === "#" && g.fillRect(ox + x, oy + y, 1, 1))); };
+  const W = DOG[0].length, H = DOG.length;
+  return (dogArt = {
+    white: mk(W, H, (g) => paint(g, "#EDECE8", 0, 0)),
+    flag: mk(W + 6, H + 6, (g) => { g.fillStyle = "#7d1719"; g.fillRect(0, 0, W + 6, H + 6); g.fillStyle = "#BA2325"; g.fillRect(1, 1, W + 4, H + 4); paint(g, "#EDECE8", 3, 3); }),
+    crest: mk(W + 10, H + 10, (g) => { g.fillStyle = "#EDECE8"; g.fillRect(0, 0, W + 10, H + 10); g.fillStyle = "#0a0c18"; g.fillRect(1, 1, W + 8, H + 8); g.fillStyle = "#BA2325"; g.fillRect(2, 2, W + 6, H + 6); paint(g, "#EDECE8", 5, 5); }),
+  });
+}
+const CRESTS = [{ x: 0.15, y: 0.1, z: 0.35, sc: 1, a: 0.45, k: "white" }, { x: 0.7, y: 0.55, z: 0.6, sc: 2, a: 0.9, k: "crest" }, { x: 0.4, y: 0.9, z: 0.5, sc: 1, a: 0.8, k: "crest" }, { x: 1.0, y: 0.3, z: 0.42, sc: 2, a: 0.4, k: "white" }];
+function planet(px, py, r, glow, seed) {
+  const cell = 4;
+  for (let y = -r; y <= r; y += cell) for (let x = -r; x <= r; x += cell) {
+    if (x * x + y * y > r * r) continue;
+    const light = 0.55 + 0.45 * ((-x - y) / (2 * r)) + (hsh(seed, x, y) - 0.5) * 0.18, band = Math.floor((y + r) / (cell * 2)) % 2 ? 0.86 : 1;
+    cx.fillStyle = `rgb(${glow.map((v) => Math.max(0, Math.min(255, v * light * band)) | 0).join(",")})`;
+    cx.fillRect(Math.round(px + x), Math.round(py + y), cell, cell);
+  }
+}
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (S.phase === "question") {
+    S.fuel -= dt; drawFuel();
+    if (S.fuel <= 0) { S.fuel = 0; answer(-1); }
+  } else if (S.phase === "prompt") {
+    S.fuel -= dt; drawFuel();
+    if (S.fuel <= 0) { S.fuel = 0; const el = $("ans"); submitAnswer(el ? el.value : ""); }
+  }
+  fx.warp = Math.max(0, fx.warp - dt * 1.4); fx.shake = Math.max(0, fx.shake - dt * 2.5); fx.flash = Math.max(0, fx.flash - dt * 2.5);
+  const g = GALAXIES[S.gi] || GALAXIES[0];
+  for (let i = 0; i < 3; i++) tintNow[i] += (g.tint[i] - tintNow[i]) * Math.min(1, dt * 2);
+  const speed = (reduceMotion ? 0.25 : 1) * (0.05 + Math.min(1.5, fx.warp) * 0.9 + (S.phase === "title" ? 0 : 0.03));
+  travel += dt * speed;
+
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+  const bands = 14;
+  for (let i = 0; i < bands; i++) { const f = i / (bands - 1); cx.fillStyle = `rgb(${tintNow.map((v) => (v * (0.25 + 0.75 * f)) | 0).join(",")})`; cx.fillRect(0, Math.floor((i * SH) / bands), SW, Math.ceil(SH / bands) + 1); }
+  if (fx.shake > 0 && !reduceMotion) cx.translate(Math.round((Math.random() - 0.5) * 8 * fx.shake), Math.round((Math.random() - 0.5) * 8 * fx.shake));
+
+  /* distant nebula made of big translucent blocks */
+  for (let i = 0; i < 26; i++) {
+    const nx = ((hsh(i, 40, S.gi) * 1.4 - travel * 0.05) % 1.4 + 1.4) % 1.4 - 0.2, ny = ((hsh(i, 41, S.gi) * 1.3 + travel * 0.03) % 1.3) - 0.15, s = 16 + ((hsh(i, 42) * 4) | 0) * 8;
+    cx.fillStyle = `rgba(${g.glow.join(",")},${0.03 + hsh(i, 43) * 0.05})`; cx.fillRect(Math.round((nx * SW) / 8) * 8, Math.round((ny * SH) / 8) * 8, s, s);
+  }
+  /* stars streak down and to the left, away from the ship's heading */
+  for (const s of stars) {
+    const x = (((s.x - travel * s.z) % 1) + 1) % 1, y = (((s.y + travel * s.z * 0.5) % 1) + 1) % 1, len = 1 + Math.round(fx.warp * 14 * s.z);
+    const b = 120 + ((Math.sin(now / 400 + s.tw) * 0.5 + 0.5) * 135 * s.z) | 0;
+    cx.fillStyle = `rgb(${b},${b},${Math.min(255, b + 30)})`;
+    for (let k = 0; k < len; k++) cx.fillRect(Math.round(x * SW) + k * 2, Math.round(y * SH) - k, s.z > 0.8 ? 2 : 1, s.z > 0.8 ? 2 : 1);
+  }
+  /* a planet for the current galaxy drifts past */
+  const pp = ((travel * 0.12 + S.gi * 0.37) % 1.6) - 0.3;
+  planet(SW * (1.1 - pp), SH * (0.05 + pp * 0.35), 26 + (S.gi % 3) * 8, g.glow, S.gi + 1);
+  /* Bullhound crests drift past at regular intervals */
+  const art = dogSprites();
+  for (const c of CRESTS) {
+    const x = ((((c.x - travel * 0.3 * c.z) % 1.5) + 1.5) % 1.5) - 0.25, y = ((((c.y + travel * 0.15 * c.z) % 1.5) + 1.5) % 1.5) - 0.25, im = art[c.k];
+    cx.globalAlpha = c.a; cx.drawImage(im, Math.round(x * SW), Math.round(y * SH + (reduceMotion ? 0 : Math.sin(now / 700 + c.x * 9) * 2)), im.width * c.sc, im.height * c.sc); cx.globalAlpha = 1;
+  }
+  /* floating blocks */
+  for (const r of rocks) {
+    const x = ((((r.x - travel * 0.35 * r.z) % 1.2) + 1.2) % 1.2) - 0.1, y = ((((r.y + travel * 0.175 * r.z) % 1.2) + 1.2) % 1.2) - 0.1;
+    const sc = r.z > 1.1 ? 2 : 1;
+    cx.drawImage(BL[ROCK_KINDS[(r.kind + S.gi) % ROCK_KINDS.length]], Math.round(x * SW), Math.round(y * SH), 16 * sc, 16 * sc);
+  }
+  /* the ship */
+  const bob = reduceMotion ? 0 : Math.sin(now / 500) * 3, sx = SW * 0.5, sy = SH * 0.26 + bob + (S.phase === "over" && S.shields <= 0 ? 6 : 0);
+  const flick = (now / 70) | 0;
+  if (!(S.phase === "over" && S.shields <= 0)) {
+    const tail = 1 + (flick % 2) + Math.round(fx.warp * 3);
+    const flames = []; for (let i = 1; i <= tail; i++) flames.push([0, i, 0, "flame"]);
+    drawBlocks(flames, sx, sy, 2);
+  }
+  /* mined blocks orbit the ship as cargo; the newest one drops in first */
+  const cargo = S.mode === "voyage" && S.phase !== "title" ? (S.vres || []).filter((r) => r.got) : [];
+  const orbit = (i, front) => {
+    const a = (reduceMotion ? 0 : now / 1100) + (i * 6.283) / Math.max(1, cargo.length), sn = Math.sin(a);
+    if (sn >= 0 !== front) return;
+    cx.drawImage(BL[TIERS[tierOf(cargo[i].got)].block], Math.round(sx + Math.cos(a) * 62 - 8), Math.round(sy + 6 + sn * 20), 16, 16);
+  };
+  const held = cargo.length - (fx.loot ? 1 : 0);
+  for (let i = 0; i < held; i++) orbit(i, false);
+  drawBlocks(SHIP, sx, sy, 2);
+  /* the Bullhound flag flies from the tail fin and streams behind the ship */
+  if (!(S.phase === "over" && S.shields <= 0)) {
+    const fl = art.flag, mx = Math.round(sx), top = Math.round(sy - 58);
+    cx.fillStyle = "#3a3e50"; cx.fillRect(mx - 1, top, 2, 34); cx.fillStyle = "#EDECE8"; cx.fillRect(mx - 1, top - 2, 2, 2);
+    for (let col = 0; col < fl.width; col++) {
+      const d = fl.width - col, wave = reduceMotion ? 0 : Math.round(Math.sin(now / (160 - Math.min(1, fx.warp) * 70) - d / 4) * Math.min(2.5, d / 5));
+      cx.drawImage(fl, col, 0, 1, fl.height, mx - 1 - d, top + wave + Math.round(d / 9), 1, fl.height);
+    }
+  }
+  for (let i = 0; i < held; i++) orbit(i, true);
+  if (fx.ring > 0) {
+    const rr = (1 - fx.ring) * 130; cx.fillStyle = `rgba(${fx.col.join(",")},${fx.ring})`;
+    for (let k = 0; k < 56; k++) cx.fillRect(Math.round((sx + Math.cos(k * 0.1122) * rr) / 2) * 2, Math.round((sy + 8 + Math.sin(k * 0.1122) * rr * 0.55) / 2) * 2, 3, 3);
+    fx.ring = Math.max(0, fx.ring - dt * 1.3);
+  }
+  if (fx.loot) {
+    const L = fx.loot, t = (L.t += dt * (reduceMotion ? 3 : 0.9)), big = 32 + L.tr * 6;
+    const size = Math.round((t < 0.12 ? (t / 0.12) * big * 1.25 : t < 0.2 ? big * 1.25 : t < 0.7 ? big : big - ((t - 0.7) / 0.3) * (big - 16)) / 2) * 2;
+    const ly = sy - 96 + (t > 0.7 ? ((t - 0.7) / 0.3) * 92 : Math.sin(now / 120) * 2);
+    if (t < 0.7 && L.tr >= 3 && !reduceMotion) { cx.fillStyle = `rgba(${fx.col.join(",")},0.5)`; for (let k = 0; k < 8; k++) { const a = now / 300 + k * 0.785, d = size * 0.75 + (k % 2) * 6; cx.fillRect(Math.round(sx + Math.cos(a) * d), Math.round(ly + size / 2 + Math.sin(a) * d), 2, 2); } }
+    cx.drawImage(BL[TIERS[L.tr].block], Math.round(sx - size / 2), Math.round(ly), size, size);
+    if (t >= 1) fx.loot = null;
+  }
+  for (let i = fx.parts.length - 1; i >= 0; i--) {
+    const q = fx.parts[i]; q.life -= dt; if (q.life <= 0) { fx.parts.splice(i, 1); continue; }
+    q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 70 * dt;
+    cx.fillStyle = `rgba(${q.col.join(",")},${Math.min(1, (q.life / q.max) * 2)})`; cx.fillRect(Math.round(q.x), Math.round(q.y), q.s, q.s);
+  }
+  if (fx.glow > 0) { cx.fillStyle = `rgba(${fx.col.join(",")},${fx.glow * 0.3})`; cx.fillRect(-10, -10, SW + 20, SH + 20); fx.glow = Math.max(0, fx.glow - dt * 1.6); }
+  if (fx.flash > 0) { cx.fillStyle = `rgba(186,35,37,${fx.flash * 0.35})`; cx.fillRect(-10, -10, SW + 20, SH + 20); }
+  requestAnimationFrame(frame);
+}
+
+/* ------------------------------------------------------------------ dog crest (pixelated from the Bullhound Capital symbol) */
+const DOG = ["..................#...", ".................###..", "................######", "...............#######", "............#########.", "......############....", "....##############....", "...###############....", "...##############.....", ".#.####..########.....", "...###.......###......", "..####.......##.......", "..###........##.......", ".##..........#........", ".#...........#........", "#............#........", "#............#........"];
+(function () { const c = $("dog").getContext("2d"); c.fillStyle = "#EDECE8"; DOG.forEach((row, y) => [...row].forEach((ch, x) => ch === "#" && c.fillRect(x, y, 1, 1))); })();
+
+/* ------------------------------------------------------------------ boot (restores a game in progress after a page update) */
+function boot(saved) {
+  if (saved && saved.phase && Array.isArray(saved.deck) && saved.deck.every((d) => d.every((i) => QUESTIONS[i])) && (saved.vp || []).every((i) => PROMPTS[i])) S = { ...S, ...saved };
+  render(); requestAnimationFrame(frame);
+}
+initCrowd();
+if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data);
+</script>
+</body>
+</html>
