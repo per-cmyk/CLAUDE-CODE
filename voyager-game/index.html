@@ -278,7 +278,11 @@ const LANDMARKS = [
   [490, "THE ORION NEBULA", "A stellar nursery roughly 1,300 light years out."],
   [540, "THE GALACTIC CENTRE", "About 26,000 light years from home."],
   [590, "ANDROMEDA", "The nearest large galaxy, 2.5 million light years away."],
-  [640, "THE EDGE OF THE OBSERVABLE UNIVERSE", "A near-perfect voyage ends here."],
+  [640, "THE EDGE OF THE OBSERVABLE UNIVERSE", "A near-perfect seven-prompt voyage ends here."],
+  [760, "THE MULTIVERSE", "Past the edge of our universe. Multiverse Computing got here first."],
+  [880, "A PARALLEL UNIVERSE", "Same stars, different winners."],
+  [1000, "THE BIG BANG", "All the way round to where everything started."],
+  [1150, "OFF THE CHART", "Nobody has mapped this far. You have run out of chart."],
 ];
 const VOYAGE_PROMPTS = 7, EPOCH = Date.UTC(2026, 11, 1);
 const PER_GALAXY = 4, START_SHIELDS = 3, FUEL_SECONDS = 25;
@@ -357,7 +361,7 @@ const dayNumber = () => Math.floor((Date.now() - EPOCH) / 86400000) + 1;
 function newVoyage(daily) {
   const rnd = daily ? seeded(dayNumber() * 7919) : Math.random, idx = PROMPTS.map((_, i) => i);
   for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-  S = { ...S, more: -1, mode: "voyage", daily, phase: "prompt", vp: idx.slice(0, VOYAGE_PROMPTS), vi: 0, vres: [], pts: 0, gi: 0, fuel: FUEL_SECONDS, typed: "", shields: START_SHIELDS, dist: 0 };
+  S = { ...S, more: -1, mode: "voyage", daily, phase: "prompt", vall: idx, vp: idx.slice(0, VOYAGE_PROMPTS), vi: 0, vres: [], pts: 0, gi: 0, fuel: FUEL_SECONDS, typed: "", shields: START_SHIELDS, dist: 0 };
   render();
 }
 const landmarkAt = (pts) => LANDMARKS.filter((l) => pts >= l[0]).pop();
@@ -443,6 +447,13 @@ function submitAnswer(text) {
   if (got) { const tr = tierOf(got); fx.warp = 0.5 + tr * 0.45; burst(tr); sfx.tier(tr); if (S.passed.length) sfx.warp(0.25 + tr * 0.12); } else { fx.shake = 1; fx.flash = 0.6; sfx.wrong(); }
   render();
 }
+const EXTEND_BY = 4;
+const extendCount = () => Math.min(EXTEND_BY, ((S.vall || []).length) - S.vp.length);
+function extendVoyage() {
+  const n = extendCount(); if (S.phase !== "summary" || n <= 0) return;
+  S.vp = S.vall.slice(0, S.vp.length + n); S.vi = S.vres.length; S.phase = "prompt"; S.fuel = FUEL_SECONDS; S.typed = ""; S.more = -1;
+  fx.warp = 2; sfx.warp(); render();
+}
 function nextPrompt() {
   if (S.vi + 1 < S.vp.length) { S.vi++; S.phase = "prompt"; S.fuel = FUEL_SECONDS; S.typed = ""; return render(); }
   S.phase = "summary";
@@ -483,8 +494,8 @@ function countUp(el, to) {
   cntTimer = setInterval(() => { n = Math.min(to, n + step); el.textContent = n; if (n < to) beep(500 + n * 6, 0.03, "square", 0.02); else clearInterval(cntTimer); }, 30);
 }
 function chartHtml() {
-  const next = LANDMARKS.find((l) => l[0] > S.pts), here = landmarkAt(S.pts), top = LANDMARKS[LANDMARKS.length - 1][0];
-  return `<div class="chart"><div class="track"><div style="width:${Math.min(100, (S.pts / top) * 100)}%"></div>${LANDMARKS.slice(1).map((l) => `<i style="left:${(l[0] / top) * 100}%" class="${S.pts >= l[0] ? "on" : ""}"></i>`).join("")}</div>
+  const next = LANDMARKS.find((l) => l[0] > S.pts), here = landmarkAt(S.pts), far = S.mode === "voyage" && (S.vp.length > VOYAGE_PROMPTS || S.pts > 640), top = far ? LANDMARKS[LANDMARKS.length - 1][0] : 640;
+  return `<div class="chart"><div class="track"><div style="width:${Math.min(100, (S.pts / top) * 100)}%"></div>${LANDMARKS.slice(1).filter((l) => l[0] <= top).map((l) => `<i style="left:${(l[0] / top) * 100}%" class="${S.pts >= l[0] ? "on" : ""}"></i>`).join("")}</div>
     <div class="tag"><span>AT: ${esc(here[1])}</span><span>${next ? "NEXT: " + esc(next[1]) + " IN " + (next[0] - S.pts) : "CHART COMPLETE"}</span></div></div>`;
 }
 
@@ -547,7 +558,7 @@ function render() {
 
   if (S.phase === "title") {
     panel.innerHTML = `<h1>BULLHOUND VOYAGER</h1>
-      <h2>${VOYAGE_PROMPTS} prompts. ${FUEL_SECONDS} seconds each. Rarer answers fly further.</h2>
+      <h2>${VOYAGE_PROMPTS} prompts. ${FUEL_SECONDS} seconds each. Rarer answers fly further. Extend the journey at the end if you want more.</h2>
       <div class="chips">${TIERS.slice(1).map((t) => `<span class="chip" style="border-left:6px solid rgb(${t.col.join(",")})"><img alt="" src="${blockImg(t.block)}">${t.name} <b>${t.min}+</b></span>`).join("")}</div>
       <p>Each prompt has many right answers about Bullhound Capital's funds, founders and portfolio. Type one. The obvious pick barely moves the ship; the one few people think of sends it past the next star. A perfect voyage reaches the edge of the observable universe.</p>
       <p>Values move. Every answer given is tallied for four weeks: the more a name is used, the less it pays, and overlooked names pay more. ${crowd.live ? "Tallies are shared between players and visible to the game's owner." : "Tallies are kept on this device."}</p>
@@ -583,7 +594,7 @@ function render() {
     if (S.fresh) { S.fresh = false; countUp($("cnt"), r.got); }
   } else if (S.phase === "summary") {
     const here = landmarkAt(S.pts), blocks = S.vres.map((r) => tierBlock(r.got)).join("");
-    const share = `BULLHOUND VOYAGER ${S.daily ? "#" + dayNumber() : "free flight"}\n${S.pts} points. Reached ${here[1]}.\n${blocks}`;
+    const share = `BULLHOUND VOYAGER ${S.daily ? "#" + dayNumber() : "free flight"}\n${S.pts} points in ${S.vres.length} prompts. Reached ${here[1]}.\n${blocks}`;
     panel.innerHTML = `<div class="tag"><span>${S.daily ? "TODAY'S VOYAGE #" + dayNumber() : "FREE FLIGHT"} COMPLETE</span></div>
       <h1>${esc(here[1])}</h1>
       <p class="big">${S.pts} <small>POINTS. ${esc(here[2])}</small></p>
@@ -594,7 +605,9 @@ function render() {
       ${S.more >= 0 && S.vres[S.more] ? (() => { const pr = PROMPTS[S.vp[S.more]], r = S.vres[S.more]; return `<div class="more" id="more"><div class="tag"><span>${esc(pr.p)}</span></div><p>${esc(pr.note)} ${pr.a.length} answers at today's values, lowest first:</p><div class="chips">${pr.a.map((a, k) => [a, k, valueOf(pr, k)]).sort((x, y) => x[2] - y[2]).map(([a, k, v]) => `<span class="chip ${k === r.hit ? "mine" : ""}" style="border-left:6px solid ${tierCss(v)}">${esc(a[0])}${noteOf(a) ? " <small>" + esc(noteOf(a)) + "</small>" : ""} <b>${v}</b>${v !== a[1] ? ` <small>${v < a[1] ? "▼" : "▲"}</small>` : ""}</span>`).join("")}</div></div>`; })() : ""}
       ${chartHtml()}
       <p>Technology. Growth. Winners. Figures as at December 2026, unaudited.</p>
-      <div class="row"><button class="cta grow" id="copy">COPY RESULT TO SHARE</button><button class="grow" id="go" style="text-align:center">BACK TO BASE</button></div>`;
+      ${extendCount() > 0 ? `<div class="row"><button class="cta grow" id="ext">EXTEND THE JOURNEY: ${extendCount()} MORE PROMPT${extendCount() === 1 ? "" : "S"}</button></div>` : `<p style="color:var(--yellow)">You have answered every prompt on the chart.</p>`}
+      <div class="row"><button class="${extendCount() > 0 ? "" : "cta "}grow" id="copy" style="text-align:center">COPY RESULT TO SHARE</button><button class="grow" id="go" style="text-align:center">BACK TO BASE</button></div>`;
+    if ($("ext")) $("ext").onclick = extendVoyage;
     $("copy").onclick = async () => { try { await navigator.clipboard.writeText(share); $("copy").textContent = "COPIED"; } catch (e) { $("copy").textContent = "COPY NOT ALLOWED HERE"; } };
     $("go").onclick = () => { sfx.click(); S.phase = "title"; S.gi = 0; S.more = -1; render(); };
     panel.querySelectorAll("[data-more]").forEach((el) => (el.onclick = () => { sfx.click(); const k = +el.dataset.more; S.more = S.more === k ? -1 : k; render(); const m = $("more"); if (m) m.scrollIntoView({ block: "nearest" }); }));
