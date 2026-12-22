@@ -5,9 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Garm Ocean Game</title>
 <meta name="claude:search" content="Garm Ocean Game is a one-finger arcade game seen from above the sea. A racing sailboat sails by itself while you drag a round tug to shove rival yachts, race marks, crates, icebergs, cargo ships, whales, oil platforms and mines out of its way. Obstacles often arrive in built formations with a weak point to find, so it plays as a real-time puzzle. Heavy things resist, ramming at speed hits harder, and cross tides, wind gusts and swells push everything around. The sea changes colour as you pass through eight named stretches, starting with a crowded regatta start, and the distance in metres is your score. A generated house soundtrack builds and eases with the action and can be switched off. A protect-the-vessel, push-the-obstacles survival game for phone or mouse.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#071a26">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Garm Ocean">
 <style>
+/* fonts are bundled so the game works offline and inside an app */
+@font-face { font-family: 'Barlow Semi Condensed'; font-weight: 400; font-display: swap; src: url(fonts/BarlowSemiCondensed-400.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Semi Condensed'; font-weight: 600; font-display: swap; src: url(fonts/BarlowSemiCondensed-600.woff2) format('woff2'); }
+@font-face { font-family: 'Saira Stencil One'; font-weight: 400; font-display: swap; src: url(fonts/SairaStencilOne-400.woff2) format('woff2'); }
 :root {
   /* Layout: one portrait sea column, HUD stencilled on top like hull markings. Single theme by choice. */
   --abyss: #071a26;
@@ -1017,6 +1026,9 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+// offline support when served as a site or app; previews without service workers just skip it
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
