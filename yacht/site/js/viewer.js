@@ -24,7 +24,7 @@ export const AREAS = {
   crew: { name: 'Crew cabin with its own head', x: [7.42, 9.92], yr: [0.99, 2.8], off: [0.3, 2.8, -3.6], y: 1.7, z: 0.5 },
   saloon: { name: 'Deck saloon', x: [9.86, 13.34], off: [3.1, 4.8, 3.9], z: 1.0 },
   galley: { name: 'Galley', x: [11.0, 13.34], off: [-0.8, 3.8, -3.5], y: -1.2, z: 1.2 },
-  nav: { name: 'Forward-facing nav station', x: [9.86, 11.4], yr: [0.6, 2.8], off: [-2.1, 2.1, -1.9], y: 1.5, z: 1.5 },
+  nav: { name: 'Forward-facing nav station', x: [9.42, 11.4], yr: [0.6, 2.8], off: [-2.6, 1.9, -2.1], y: 1.5, z: 1.7 },
 };
 
 export function createViewer(host, labelHost) {
@@ -64,7 +64,7 @@ export function createViewer(host, labelHost) {
   controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.minDistance = 1.5; controls.maxDistance = 120; controls.maxPolarAngle = Math.PI * 0.93;
 
-  let yacht = null, mode = 'exterior', opts = { sails: true, keelUp: false, labels: true }, variant = 'semi';
+  let yacht = null, mode = 'exterior', opts = { sails: true, keelUp: false, labels: false }, variant = 'semi';
   const state = { goal: null };
   const studio = new THREE.Color(0xdfe5e8); let area = null;
   function setArea(key) {
@@ -83,7 +83,8 @@ export function createViewer(host, labelHost) {
     for (const k of ['topsides', 'antifoul', 'stripe', 'transom']) M[k].visible = !cut;
     g.appendages.visible = !cut; sky.visible = !cut; scene.background = cut ? studio : null;
     renderer.clippingPlanes = cut && area ? area.planes : [];
-    g.deck.visible = g.house.visible = g.gear.visible = !int;
+    // inside views keep the glazing, so the windows read as windows and not as open air or wall
+    g.deck.visible = g.gear.visible = !int; g.house.visible = true; g.house.traverse((o) => { if (o.isMesh) o.visible = !int || o.material === M.glass; });
     g.rig.visible = !int; g.sails.visible = opts.sails && ext;
     g.interior.visible = !ext || walk;
     water.visible = !int;
@@ -91,7 +92,8 @@ export function createViewer(host, labelHost) {
       M[k].transparent = xr; M[k].opacity = xr ? 0.16 : 1; M[k].depthWrite = !xr; M[k].needsUpdate = true;
     }
     M.inner.visible = !xr;
-    M.glass.opacity = xr ? 0.12 : walk ? 0.3 : 0.82;
+    M.glass.opacity = xr ? 0.12 : int ? 0.36 : walk ? 0.3 : 0.82;
+    M.glass.color.set(int ? 0x3f9fd0 : 0x0c141a); M.glass.metalness = int ? 0 : 0.6; M.glass.depthWrite = !int;
     M.hullglass.opacity = xr ? 0.12 : 0.9; M.hullglass.transparent = true;
     yacht.keel.position.y = opts.keelUp ? 1.65 : 0;
     renderLabels(true);
@@ -111,22 +113,30 @@ export function createViewer(host, labelHost) {
     if (instant) { camera.position.copy(state.goal.p); controls.target.copy(state.goal.t); state.goal = null; }
   }
 
-  const labelEls = [];
+  const labelEls = []; let ptr = null;
+  host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); ptr = [e.clientX - r.left, e.clientY - r.top]; });
+  host.addEventListener('pointerleave', () => { ptr = null; });
   function renderLabels(rebuild) {
     if (!labelHost) return;
     if (rebuild) {
       labelHost.textContent = ''; labelEls.length = 0;
-      if (yacht && mode !== 'exterior' && opts.labels) for (const l of yacht.labels) {
+      if (yacht && mode !== 'exterior') for (const l of yacht.labels) {
         if (mode === 'cutaway' && area && area.planes.some((pl) => pl.distanceToPoint(l.pos) < 0)) continue;
         const el = document.createElement('span'); el.className = 'tag3d'; el.textContent = l.text;
         labelHost.appendChild(el); labelEls.push({ el, pos: l.pos });
       }
     }
     const w = host.clientWidth, h = host.clientHeight, v = new THREE.Vector3();
+    // unless all labels are switched on, only the one nearest the pointer shows
+    let near = null, best = 70 * 70;
     for (const l of labelEls) {
       v.copy(l.pos).project(camera);
-      const on = v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1;
-      l.el.style.display = on ? '' : 'none';
+      l.on = v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1; l.sx = (v.x + 1) / 2 * w; l.sy = (1 - v.y) / 2 * h;
+      if (l.on && ptr) { const d = (l.sx - ptr[0]) ** 2 + (l.sy - 14 - ptr[1]) ** 2; if (d < best) { best = d; near = l; } }
+    }
+    for (const l of labelEls) {
+      const on = l.on && (opts.labels || l === near);
+      l.el.style.display = on ? '' : 'none'; v.x = l.sx / w * 2 - 1; v.y = 1 - l.sy / h * 2;
       if (on) l.el.style.transform = `translate(-50%,-100%) translate(${((v.x + 1) / 2 * w).toFixed(1)}px,${((1 - v.y) / 2 * h).toFixed(1)}px)`;
     }
   }

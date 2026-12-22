@@ -1,7 +1,7 @@
 // Page wiring: viewer controls, comparison tables, charts and 2D plans.
 import { createViewer, AREAS } from './viewer.js';
 import { makeVariant } from '../core/hull.js';
-import { ITEMS, KIND, STATIONS } from './layout.js';
+import { ITEMS, KIND, STATIONS, LEVEL } from './layout.js';
 
 const R = await (await fetch('./data/results.json')).json();
 const $ = (id) => document.getElementById(id);
@@ -256,19 +256,75 @@ function plan(host, pick, opts = {}) {
     if (it.lab) labs.push([it.n, x((x0 + x1) / 2), (y0 + y1) / 2]);
   }
   for (const st of opts.bulkheads || []) s += `<line x1="${x(st)}" x2="${x(st)}" y1="-3" y2="3" stroke="var(--plan-line)" stroke-width="0.07"/>`;
+  if (opts.glazing) {
+    // deck saloon glazing: raked windscreen forward, window bands each side, glazed door aft
+    const G = 'var(--glass)', hw = (v) => Math.min(2.2, hull.sheerHalf(v / L) - 0.5) * 0.95, w0 = 9.47, w1 = 10.55, eye = [10.95, 1.55];
+    s += `<polygon points="${x(eye[0])},${eye[1]} ${x(4.2)},${-2.6} ${x(4.2)},${2.75}" fill="${G}" fill-opacity="0.13"/>`;
+    s += `<rect x="${x(w1)}" y="${-hw(w1)}" width="${w1 - w0}" height="${2 * hw(w1)}" fill="${G}" fill-opacity="0.38" stroke="${G}" stroke-width="0.05"/>`;
+    for (const m of [-0.68, 0.68]) s += `<line x1="${x(w1)}" x2="${x(w0)}" y1="${m}" y2="${m}" stroke="var(--plan-line)" stroke-width="0.05"/>`;
+    for (const sg of [-1, 1]) s += `<polyline points="${Array.from({ length: 12 }, (_, i) => { const v = w1 + (STATIONS.saloonAft - 0.08 - w1) * i / 11; return x(v).toFixed(3) + ',' + (sg * hw(v)).toFixed(3); }).join(' ')}" fill="none" stroke="${G}" stroke-width="0.11"/>`;
+    s += `<line x1="${x(STATIONS.saloonAft)}" x2="${x(STATIONS.saloonAft)}" y1="-0.55" y2="0.55" stroke="${G}" stroke-width="0.11"/>`;
+    labs.push(['Windscreen: three panes, the forward view from the nav seat', x((w0 + w1) / 2), 0], ['Side windows', x(12.2), -hw(12.2)], ['Side windows', x(12.2), hw(12.2)], ['Glazed door to the cockpit', x(STATIONS.saloonAft), 0], ['Sightline from the nav seat over the bow', x(7), 0.6]);
+  }
   s += '</g>';
-  labs.forEach(([, lx, ly], i) => { s += `<circle cx="${lx}" cy="${ly}" r="0.3" fill="var(--ink)"/><text x="${lx}" y="${ly + 0.12}" text-anchor="middle" fill="var(--bg)">${i + 1}</text>`; });
-  $(host).innerHTML = `<svg viewBox="-0.3 ${-hb} ${L + 0.6} ${2 * hb}" role="img" aria-label="Plan view">${s}</svg><ol>${labs.map(([n]) => `<li>${esc(n)}</li>`).join('')}</ol>`;
+  // names appear on hover (or tap) instead of sitting on the drawing
+  $(host).innerHTML = `<div class="planbox"><svg viewBox="-0.3 ${-hb} ${L + 0.6} ${2 * hb}" role="img" aria-label="Plan view">${s}<circle class="hl" r="0.34" fill="none" stroke="var(--accent)" stroke-width="0.07" visibility="hidden"/></svg><span class="plantip" hidden></span></div><details><summary>List of what is shown</summary><ol>${[...new Set(labs.map(([n]) => n))].map((n) => `<li>${esc(n)}</li>`).join('')}</ol></details>`;
+  const box = $(host).querySelector('.planbox'), svg = box.querySelector('svg'), tip = box.querySelector('.plantip'), hl = svg.querySelector('.hl');
+  const move = (e) => {
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    let best = null, bd = 1.1 * 1.1;
+    for (const l of labs) { const d = (l[1] - pt.x) ** 2 + (l[2] - pt.y) ** 2; if (d < bd) { bd = d; best = l; } }
+    if (!best) { tip.hidden = true; hl.setAttribute('visibility', 'hidden'); return; }
+    const r = box.getBoundingClientRect();
+    tip.textContent = best[0]; tip.hidden = false; tip.style.left = Math.min(r.width - 8, Math.max(8, e.clientX - r.left)) + 'px'; tip.style.top = (e.clientY - r.top) + 'px';
+    hl.setAttribute('cx', best[1]); hl.setAttribute('cy', best[2]); hl.setAttribute('visibility', 'visible');
+  };
+  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; hl.setAttribute('visibility', 'hidden'); });
 }
 plan('plan-low', (it) => it.lvl === 'low' || (it.lvl === 'tech' && it.b[0] < STATIONS.saloonAft), { bulkheads: [STATIONS.collision, STATIONS.forepeak], fade: [STATIONS.saloonAft, 17.9] });
-plan('plan-main', (it) => it.lvl === 'main' || (it.lvl === 'tech' && it.b[0] >= STATIONS.saloonAft), { bulkheads: [STATIONS.saloonFwd, STATIONS.saloonAft], fade: [0, STATIONS.saloonFwd] });
+plan('plan-main', (it) => it.lvl === 'main' || (it.lvl === 'tech' && it.b[0] >= STATIONS.saloonAft), { bulkheads: [STATIONS.saloonFwd, STATIONS.saloonAft], fade: [0, STATIONS.saloonFwd], glazing: true });
+
+// ---------- sightline section through the nav seat
+{
+  const L = hull.L, ramp = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+  const deck = (v) => hull.sheerZ(v / L) + 0.07, hh = (v) => 0.3 + 0.9 * Math.pow(Math.min(1, Math.max(0, (v - 9.35) / 1.25)), 0.8);
+  const trunk = (v) => deck(v) + (v >= 2.7 && v <= 10.2 ? 0.3 * ramp((v - 2.7) / 1.6) : 0);
+  const xAt = (g) => 9.35 + 1.25 * Math.pow((g - 0.3) / 0.9, 1.25), sill = [xAt(0.3 + 0.02), 0], top = [xAt(1.08), 0];
+  sill[1] = deck(sill[0]) + 0.34; top[1] = deck(top[0]) + 1.08;
+  const M = LEVEL.main, ex = 10.95, eyes = { old: M + 0.48 + 0.78, pilot: M + 0.8 + 0.78, stand: M + 1.65 };
+  // highest solid thing ahead of an eye: sill, trunk roof, foredeck, stem
+  const limit = (ez) => { let w = -9, wx = 0; for (let v = 0; v <= sill[0]; v += 0.05) { const z = v > sill[0] - 0.06 ? sill[1] : trunk(v), a = (z - ez) / (ex - v); if (a > w) { w = a; wx = v; } } return { a: w, x: wx, ahead: w < 0 ? ez / -w - ex : null }; };
+  const lp = limit(eyes.pilot), ls = limit(eyes.stand), lo = limit(eyes.old), lr = limit(eyes.pilot + 0.25), what = (l) => (l.x < 0.3 ? 'bow' : 'trunk roof by the mast');
+  const W = 900, H = 250, X = (v) => W - 30 - (v + 2.5) / 16.5 * (W - 60), Y = (z) => H - 36 - (z + 0.5) / 3.6 * (H - 50);
+  const line = (pts, st) => `<polyline points="${pts.map((p) => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" ${st}/>`;
+  const seq = (a, b, f, n = 50) => Array.from({ length: n + 1 }, (_, i) => { const v = a + (b - a) * i / n; return [v, f(v)]; });
+  const ray = (ez, a, c, dash) => { const x1 = -2.3; return `<line x1="${X(ex)}" y1="${Y(ez)}" x2="${X(x1)}" y2="${Y(ez + a * (ex - x1))}" stroke="${c}" stroke-width="1.6" ${dash ? 'stroke-dasharray="5 4"' : ''}/>`; };
+  let g = `<rect x="0" y="${Y(0)}" width="${W}" height="${H - Y(0)}" fill="var(--glass)" fill-opacity="0.12"/><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--glass)"/>`;
+  g += line([[0, 0], ...seq(0, 13.6, deck)], 'stroke="var(--plan-line)" stroke-width="1.6"') + line(seq(2.7, sill[0], trunk), 'stroke="var(--plan-line)" stroke-width="1.6"');
+  g += line([[sill[0], sill[1]], ...seq(sill[0], top[0], (v) => deck(v) + hh(v), 8).slice(1)], 'stroke="var(--glass)" stroke-width="5" stroke-linecap="round"');
+  g += line([...seq(top[0], 10.6, (v) => deck(v) + hh(v), 6), [13.3, deck(13.3) + 1.2], [13.3, M]], 'stroke="var(--plan-line)" stroke-width="1.6"');
+  g += line([[3, LEVEL.low], [9.9, LEVEL.low], [9.9, M], [13.6, M]], 'stroke="var(--muted)" stroke-width="1.2"') + line([[9.9, M], [9.9, trunk(9.9) - 0.05]], 'stroke="var(--muted)" stroke-width="1.2"');
+  g += `<rect x="${X(10.6)}" y="${Y(M + 1.05)}" width="${X(10.05) - X(10.6)}" height="${Y(M) - Y(M + 1.05)}" fill="var(--s3)" fill-opacity="0.35"/><rect x="${X(11.2)}" y="${Y(M + 0.8)}" width="${X(10.75) - X(11.2)}" height="${Y(M) - Y(M + 0.8)}" fill="var(--s3)" fill-opacity="0.6"/>`;
+  g += ray(eyes.pilot, lp.a, 'var(--accent)') + ray(eyes.stand, ls.a, 'var(--muted)', 1) + ray(eyes.old, lo.a, 'var(--muted)', 1);
+  for (const [k, c] of [['pilot', 'var(--accent)'], ['stand', 'var(--muted)'], ['old', 'var(--muted)']]) g += `<circle cx="${X(k === 'stand' ? ex + 0.25 : ex)}" cy="${Y(eyes[k])}" r="4" fill="${c}"/>`;
+  g += `<text x="${X(ex) + 8}" y="${Y(eyes.pilot) + 4}" text-anchor="end" transform="translate(-16 0)"></text><text x="${X(11.5)}" y="${Y(eyes.pilot) - 2}" text-anchor="end">pilot seat</text><text x="${X(11.5)}" y="${Y(eyes.stand) - 10}" text-anchor="end">standing</text><text x="${X(11.5)}" y="${Y(eyes.old) + 12}" text-anchor="end">seat as first drawn</text>`;
+  g += `<text x="${X(9.2)}" y="${Y(top[1]) - 8}" text-anchor="middle" style="fill:var(--glass);font-weight:700">windscreen</text><text x="${X(6)}" y="${Y(trunk(6)) + 22}" text-anchor="middle">trunk roof over the cabins</text><text x="${X(0.4)}" y="${Y(deck(0)) - 8}">bow</text><text x="${X(6.5)}" y="${Y(LEVEL.low) - 6}" text-anchor="middle">cabin sole</text><text x="${X(12.4)}" y="${Y(M) - 6}" text-anchor="middle">saloon sole</text>`;
+  $('sight').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Section through the nav seat showing sightlines over the bow">${g}</svg>`;
+  const cm = (v) => fmt(v * 100);
+  $('sighttext').innerHTML = `<li><b>The seat as first drawn could not see out.</b> Its eye was ${cm(eyes.old - M)} cm above the saloon sole and the windscreen sill is at ${cm(sill[1] - M)} cm, because the roof of the cabin trunk runs into the front of the saloon at that height. From that seat the view forward was a veneer wall, which is what the pictures showed.</li>
+    <li><b>Now a raised pilot seat:</b> seat at 80 cm with a footrest, desk at 105 cm, eye ${cm(eyes.pilot - M)} cm above the sole. It looks over the sill, through ${cm(top[1] - sill[1])} cm of glass, and the sightline skims the ${what(lp)} to meet the water about ${fmt(lp.ahead)} m ahead of the bow, which is ${fmt(lp.ahead / 17.9, 1)} boat lengths. Standing, it is ${fmt(ls.ahead)} m, limited by the ${what(ls)}.</li>
+    <li><b>That is workable but not good.</b> The horizon and everything beyond that distance are in view, so it serves for a watch at sea; for pots, logs and close quarters you would still stand up or go outside. The bow is ${fmt(deck(0), 1)} m above the water and the trunk roof is higher still, so a low seat cannot do better.</li>
+    <li><b>The side windows now start lower</b>, 28 cm above the deck, and the dinette sits on a 20 cm platform, so people at the table see the sea and not the window frame.</li>
+    <li><b>The better fix, and my recommendation for the next round,</b> is raising the whole saloon sole by 25 cm. The pilot seat then sees the water ${fmt(lr.ahead)} m ahead of the bow (${fmt(lr.ahead / 17.9, 1)} boat lengths), everyone at the table sees out without platforms, and the engine space gains height. The price is standing headroom falling from 2.10 m to about 1.85 m unless the house grows, which adds windage. Trimming the trunk roof by the mast is the other lever.</li>`;
+}
 
 $('berths').innerHTML = [
   ['Owner', 'Forward suite across the full beam: 2.05 × 1.8 m island berth, sofa, desk, wardrobe, own head with separate shower. 3.9 m long, the largest space in the boat.'],
   ['Guests', 'Port cabin with two lower berths and two fold-down uppers. Uppers folded, it is a twin with a sofa back; down, it sleeps four. Shares the day head opposite.'],
   ['Crew', 'Starboard cabin with its own head and shower, a 2.0 m berth and a second that folds against the hull for a chef or extra hand. Its door opens at the foot of the saloon stair, so the captain reaches the deck without passing a guest.'],
-  ['On watch', 'Forward-facing nav station to starboard at saloon level with sightlines over the bow, and a watch seat to port. A second, lower chart desk was not needed: the saloon sole is already 0.8 m above the cabins.'],
-  ['At table', 'Eight in the saloon, six more in the cockpit, both under cover.'],
+  ['On watch', 'Forward-facing nav station to starboard with a raised pilot seat that sees over the bow through the windscreen, and a raised watch seat to port. A second, lower chart desk was not needed: the saloon sole is already 0.8 m above the cabins.'],
+  ['At table', 'Four comfortably and six at a squeeze in the saloon as drawn, six more in the cockpit, both under cover. Moving the nav station to port would give a sofa and table for eight.'],
 ].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
 
 // ---------- rig
@@ -375,6 +431,7 @@ $('open').innerHTML = [
   '<b>Semi-scow or scow.</b> At the lighter weight the scow planes two knots of wind earlier and gives up about 1.5% upwind. A day on a Pogo-type scow in a head sea would settle it.',
   '<b>How far down the weight table to go.</b> Each step is priced. The carbon deck is the one that matters most.',
   '<b>Water ballast.</b> Drawn in. The comparison above prices leaving it out.',
+  '<b>Saloon sole height.</b> The pilot seat and dinette are raised on platforms so that seated eyes clear the window sills. Raising the whole sole 20–25 cm is cleaner but costs headroom or a taller house.',
   '<b>Windscreen rake.</b> Aft-raked is drawn; I would go near vertical. A mock-up at the nav seat, at night, would settle it.',
   '<b>Guardrail height.</b> 780 mm is drawn against the 600 mm rule minimum. Going to 900 mm with a third wire is +15 kg and a different look.',
   '<b>One engine or two.</b> A single 110 hp saildrive is drawn. Twin 57 hp, as on the Pogo 50, gives redundancy and better manoeuvring for +250 kg.',

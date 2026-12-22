@@ -9,7 +9,7 @@ import { ITEMS, KIND, LEVEL, STATIONS } from './layout.js';
 export const RIGDIM = { mastX: 6.9, P: 23.2, E: 7.7, I: 23.6, boomZ: 1.95, rake: 0.045, sprit: 1.9 };
 const COCKPIT = { x0: STATIONS.saloonAft, halfW: 1.38, sole: LEVEL.main };
 const TRUNK = { x0: 2.7, x1: 10.2, h: 0.3 };
-const HOUSE = { x0: 9.35, x1: STATIONS.saloonAft, h: 1.2, rake: 1.25, g0: 0.42, g1: 0.98 };
+const HOUSE = { x0: 9.35, x1: STATIONS.saloonAft, h: 1.2, rake: 1.25, g0: 0.28, g1: 1.08 };
 const TOP = { x1: 16.35 };
 
 export function buildYacht(variantKey) {
@@ -179,7 +179,7 @@ export function buildYacht(variantKey) {
       });
       const wt = inset(h), row = [];
       for (let j = -8; j <= 8; j++) { const y = wt * j / 8; row.push(P(x, y, zb(w) + h + 0.06 * (1 - (j / 8) ** 2) * Math.min(1, h / 0.3))); }
-      (g0 !== null && h > g0 + 0.02 && h < g1 + 0.12 ? roofGlass : roof).push({ i, row });
+      (g0 !== null && h > g0 + 0.02 && h < g1 + 0.06 ? roofGlass : roof).push({ i, row });
     }
     for (const k of [0, 1]) {
       loft(walls.low[k], M.house, gHouse);
@@ -517,5 +517,6 @@ export function buildYacht(variantKey) {
     }
   }
 
+  labels.push({ text: 'Windscreen: forward view from the nav seat', pos: P(HOUSE.x0 + 0.62, 1.0, deckZ(HOUSE.x0 + 0.62, 0) + 0.78) }, { text: 'Side windows', pos: P(11.9, 2.1, deckZ(11.9, 2.1) + 0.8) }, { text: 'Side windows', pos: P(11.9, -2.1, deckZ(11.9, 2.1) + 0.8) });
   return { root, groups, hull, keel, labels, materials: M, P };
 }

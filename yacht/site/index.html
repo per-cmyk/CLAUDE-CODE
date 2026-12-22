@@ -12,7 +12,7 @@
   --accent: #c8372d; --accent-ink: #ffffff; --good: #1f7a5a;
   --h-fine: #1f6fb0; --h-semi: #c8372d; --h-scow: #b97a00; --h-slim: #2a8a78;
   --s1: #9cc3dc; --s2: #68a3c8; --s3: #3d82b0; --s4: #235f8c; --s5: #123a5c;
-  --plan-line: #44525c; --plan-sole: #f6f3ec;
+  --plan-line: #44525c; --plan-sole: #f6f3ec; --glass: #2f8fc4;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -20,7 +20,7 @@
     --accent: #ef5a4e; --accent-ink: #14090a; --good: #5fc7a2;
     --h-fine: #62aee8; --h-semi: #ef5a4e; --h-scow: #e6ac3a; --h-slim: #58c9b4;
     --s1: #24567c; --s2: #357bab; --s3: #559dcc; --s4: #86bfe2; --s5: #c4e2f4;
-    --plan-line: #b4c2cb; --plan-sole: #223440;
+    --plan-line: #b4c2cb; --plan-sole: #223440; --glass: #5db8e6;
   }
 }
 :root[data-theme="dark"] {
@@ -28,7 +28,7 @@
   --accent: #ef5a4e; --accent-ink: #14090a; --good: #5fc7a2;
   --h-fine: #62aee8; --h-semi: #ef5a4e; --h-scow: #e6ac3a; --h-slim: #58c9b4;
   --s1: #24567c; --s2: #357bab; --s3: #559dcc; --s4: #86bfe2; --s5: #c4e2f4;
-  --plan-line: #b4c2cb; --plan-sole: #223440;
+  --plan-line: #b4c2cb; --plan-sole: #223440; --glass: #5db8e6;
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
@@ -96,6 +96,10 @@ tr.sum td { font-weight: 700; border-top: 2px solid var(--ink); }
 .legend i.dash { border-top-style: dashed; }
 .note { font-size: 0.85rem; color: var(--muted); }
 .plan svg { width: 100%; height: auto; display: block; }
+.planbox { position: relative; }
+.plantip { position: absolute; transform: translate(-50%, -135%); background: var(--ink); color: var(--bg); font-size: 0.8rem; padding: 3px 8px; border-radius: 3px; white-space: nowrap; pointer-events: none; max-width: 92%; overflow: hidden; text-overflow: ellipsis; }
+.plan details { margin-top: 8px; font-size: 0.88rem; }
+.plan summary { cursor: pointer; color: var(--muted); }
 .plan ol { columns: 2 220px; font-size: 0.88rem; padding-left: 1.4rem; margin: 10px 0 0; }
 .plan text { font: 700 0.34px "Segoe UI", system-ui, sans-serif; }
 dl.spec { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 0.93rem; }
@@ -120,7 +124,7 @@ ul.tight li { margin-bottom: 0.45rem; }
     <div class="figs" id="figs"></div>
   </header>
 
-  <div class="stage" id="stage"><div id="labels"></div><div class="hint">Drag to orbit · scroll or pinch to zoom</div></div>
+  <div class="stage" id="stage"><div id="labels"></div><div class="hint">Drag to orbit · scroll or pinch to zoom · point at something inside for its name</div></div>
   <div class="bar">
     <div class="grp"><span>Hull</span><div class="seg" id="c-hull"></div></div>
     <div class="grp"><span>Show</span><div class="seg" id="c-mode">
@@ -128,7 +132,7 @@ ul.tight li { margin-bottom: 0.45rem; }
     <div class="grp"><span>Camera</span><div class="seg" id="c-view">
       <button data-v="bow">Bow</button><button data-v="profile">Profile</button><button data-v="stern">Stern</button><button data-v="cockpit">Cockpit</button><button data-v="top">Plan</button><button data-v="inside">Inside</button></div></div>
     <div class="grp"><span>Cutaway</span><div class="seg" id="c-area"></div></div>
-    <div class="grp"><button class="tog" id="t-sails" aria-pressed="true">Sails</button><button class="tog" id="t-keel" aria-pressed="false">Keel raised</button><button class="tog" id="t-labels" aria-pressed="true">Labels</button></div>
+    <div class="grp"><button class="tog" id="t-sails" aria-pressed="true">Sails</button><button class="tog" id="t-keel" aria-pressed="false">Keel raised</button><button class="tog" id="t-labels" aria-pressed="false">All labels</button></div>
   </div>
 
   <section>
@@ -197,8 +201,15 @@ ul.tight li { margin-bottom: 0.45rem; }
         <li><b>Strength.</b> Three small panes between structural mullions, not one wide one. Glass sized for green water, bonded and mechanically retained, with fittings for storm boards on the outside.</li>
         <li><b>Seeing through it.</b> Heated glass and a demister off the heating loop, wipers on the two outer panes, a freshwater wash. A hydrophobic coating does most of the work at sea.</li>
         <li><b>Heat.</b> Forward glass is the largest heat gain in the boat in the tropics. The eyebrow, a solar-control coating and external mesh covers at anchor keep the air conditioning small.</li>
-        <li><b>Sightline.</b> The nav seat has to be high enough to see the water over the bow, and the staysail foot cut high enough to see under. Both are to check on the designer’s drawings.</li></ul></div>
+        <li><b>Sightline.</b> The nav seat has to be high enough to see over the sill and the bow; the section below works it out. The staysail foot also needs cutting high enough to see under.</li></ul></div>
     </div>
+  </section>
+
+  <section>
+    <h2>What the nav seat sees</h2>
+    <p class="sub">A section along the boat through the nav station. Blue is the windscreen glass. The red line is the lowest sightline from the pilot seat; the dashed lines are from standing height and from the seat as it was first drawn.</p>
+    <div class="card chart"><div id="sight"></div></div>
+    <div class="card" style="margin-top:18px"><ul class="tight" id="sighttext"></ul></div>
   </section>
 
   <section>
@@ -291,11 +302,24 @@ ul.tight li { margin-bottom: 0.45rem; }
 
   <section>
     <h2>General arrangement</h2>
-    <p class="sub">Three watertight zones forward of the saloon, everything heavy under the saloon sole next to the keel, and nobody has to walk through a cabin to reach another. Bow is to the right.</p>
+    <p class="sub">Three watertight zones forward of the saloon, everything heavy under the saloon sole next to the keel, and nobody has to walk through a cabin to reach another. Bow is to the right. Blue is glass: the windscreen, the window bands and the cockpit door, with the nav seat’s view over the bow shaded. Point at anything for its name.</p>
     <div class="grid2">
       <div class="card plan"><h3>Lower deck</h3><div id="plan-low"></div></div>
       <div class="card plan"><h3>Saloon and cockpit level</h3><div id="plan-main"></div></div>
     </div>
+    <div class="card" style="margin-top:18px"><h3>Galley and port watch seat, measured</h3>
+      <div class="grid2"><dl class="spec">
+        <dt>Port side of the saloon</dt><dd>3.1 m long inside the house: watch seat 1.1 m, a 0.3 m gap, galley 1.72 m</dd>
+        <dt>Outboard counter</dt><dd>1.72 × 0.62 m, of which the fridge and freezer column takes 0.45 m, the hob 0.50 m and the sink 0.35 m</dd>
+        <dt>Island</dt><dd>1.2 × 0.45 m</dd>
+        <dt>Free worktop</dt><dd>About 1.0 m²: 0.45 m² outboard and 0.55 m² on the island</dd>
+        <dt>Aisle</dt><dd>0.55 m between counter and island, which is right for bracing at sea and tight for two people</dd>
+        <dt>Watch seat</dt><dd>1.1 × 0.7 m bench with 1.1 m or more of sitting headroom. It seats one person upright facing forward. It is too short to lie on.</dd></dl>
+      <ul class="tight">
+        <li><b>It fits, but both are squeezed.</b> The galley is sized for a couple with guests. A chef cooking for eight would want about 2.5 m of counter and 1.5 m² of free worktop.</li>
+        <li><b>Without the watch seat</b> the counter runs 2.6 m and the free worktop grows to about 1.5 m². That is the choice if the galley matters more than a second lookout.</li>
+        <li><b>My preference</b> is the layout you suggested: the nav station takes the watch seat’s place to port, starboard becomes one long sofa and table, and the fridge and freezer go into drawers under the counter so the tall column stops blocking worktop and the view to the port quarter.</li>
+        <li>The watch seat is drawn raised 30 cm for the same reason as the pilot seat: from normal seat height the sill is above eye level.</li></ul></div></div>
     <div class="grid2" style="margin-top:18px">
       <div class="card"><h3>Who sleeps where</h3><dl class="spec" id="berths"></dl></div>
       <div class="card"><h3>Materials</h3><ul class="tight">
