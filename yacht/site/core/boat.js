@@ -81,6 +81,12 @@ export const SMART = {
 export const ADDED = [
   ['Deck safety: solid rails, pulpit, pushpit, granny bars, handrails, jackstays', 115, 2.3, 38],
   ['Heated forward windscreen, wipers, eyebrow', 55, 2.6, 32],
+  ['Watertight saloon door with a 300 mm sill', 35, 1.9, 18],
+  ['Break-away rudder tips, watertight boxes round both rudder stocks', 40, 0.2, 14],
+  ['Chain locker at the mast foot, covered deck channel, windlass moved aft', 35, 0.9, 11],
+  ['Recovery ladder, lifting point on the arch, transom liferaft locker', 25, 1.2, 9],
+  ['Non-slip deck finish and side-deck lighting', 10, 1.7, 6],
+  ['Double glazing in the saloon', 45, 2.4, 16],
 ];
 export const SPECS = {
   base: { name: 'As first drawn', ids: [] },

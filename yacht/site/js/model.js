@@ -45,7 +45,8 @@ export function buildYacht(variantKey) {
   };
 
   if (/2$/.test(variantKey)) for (const k of ['topsides', 'transom']) { M[k].color.set(0x8e989e); M[k].metalness = 0.7; M[k].roughness = 0.5; M[k].clearcoat = 0; }
-  M.webbing = new THREE.MeshStandardMaterial({ color: 0xd9b23c, roughness: 0.9 });
+  M.webbing = new THREE.MeshStandardMaterial({ color: 0xd9b23c, roughness: 0.9 }); M.webbing.name = 'webbing';
+  M.tip = new THREE.MeshStandardMaterial({ color: 0xe0661f, roughness: 0.6 }); M.tip.name = 'tip';
   M.daylight = new THREE.MeshBasicMaterial({ color: 0xf4f8fb });
   M.hullglass = M.glass.clone();
   for (const k in M) M[k].name = k;
@@ -211,7 +212,10 @@ export function buildYacht(variantKey) {
     const x = HOUSE.x1, w = houseHalf(x) * 0.9, z0 = COCKPIT.sole, z1 = deckZ(x, 0) + HOUSE.h;
     box([x - 0.03, x + 0.03, -w, -0.55, z0, z1], M.house, gHouse);
     box([x - 0.03, x + 0.03, 0.55, w, z0, z1], M.house, gHouse);
-    box([x - 0.02, x + 0.02, -0.55, 0.55, z0, z1 - 0.1], M.glass, gHouse);
+    box([x - 0.02, x + 0.02, -0.55, 0.55, z0 + 0.3, z1 - 0.1], M.glass, gHouse);
+    // watertight door: 300 mm sill and a heavy frame
+    box([x - 0.05, x + 0.05, -0.6, 0.6, z0, z0 + 0.3], M.house, gHouse);
+    for (const s of [1, -1]) box([x - 0.05, x + 0.05, s * 0.55 - 0.03, s * 0.55 + 0.03, z0, z1 - 0.1], M.steel, gHouse);
     box([x - 0.025, x + 0.035, -w * 0.92, -0.7, z0 + 1.0, z1 - 0.25], M.glass, gHouse);
     box([x - 0.025, x + 0.035, 0.7, w * 0.92, z0 + 1.0, z1 - 0.25], M.glass, gHouse);
   }
@@ -319,6 +323,19 @@ export function buildYacht(variantKey) {
       const z = (xa > 2.9 ? deckZ(xa, 0) + TRUNK.h * ramp((xa - TRUNK.x0) / 1.6) + 0.045 : deckZ(xa, 0) + 0.01);
       box([xa, xb, ya, yb, z, z + 0.03], M.hullglass, gGear);
     }
+    // anchor on the bow roller, chain in a covered channel to a windlass on the trunk roof by the mast
+    {
+      const seq = (x0, x1, n, f) => Array.from({ length: n + 1 }, (_, i) => f(x0 + (x1 - x0) * i / n));
+      const zs = hull.sheerZ(0) + 0.06, cy = -0.5, wy = -0.96, tz = (x) => deckZ(x, cy) + (x > TRUNK.x0 ? TRUNK.h * ramp((x - TRUNK.x0) / 1.6) : 0) + 0.02;
+      tube(P(-0.55, -0.14, zs - 0.28), P(0.5, -0.14, zs + 0.05), 0.03, 0.03, M.steel, gGear, 8);
+      box([-0.75, -0.35, -0.36, 0.08, zs - 0.42, zs - 0.3], M.steel, gGear);
+      rail([P(0.5, -0.14, zs + 0.05), P(0.9, -0.3, tz(0.9)), ...seq(1.3, 4.6, 11, (x) => P(x, cy, tz(x) + 0.012)), P(5.4, -0.75, tz(5.4) + 0.012), P(6.3, wy, tz(6.3) + 0.012)], 0.022, M.keel, gGear);
+      box([6.3, 6.66, wy - 0.16, wy + 0.16, tz(6.5) - 0.01, tz(6.5) + 0.2], M.steel, gGear);
+      // liferaft locker in the transom step and a recovery ladder that folds down to below the water
+      box([L - 0.62, L - 0.06, -1.25, -0.6, COCKPIT.sole, COCKPIT.sole + 0.34], M.house, gGear);
+      for (const y of [0.72, 1.06]) tube(P(L - 0.02, y, COCKPIT.sole + 0.05), P(L + 0.06, y, -0.55), 0.014, 0.014, M.steel, gGear, 6);
+      for (const z of [0.3, 0.02, -0.26, -0.52]) tube(P(L + 0.03, 0.72, z), P(L + 0.03, 1.06, z), 0.011, 0.011, M.steel, gGear, 6);
+    }
     // bowsprit and anchor roller
     tube(P(0.9, 0, hull.sheerZ(0.05) + 0.02), P(-RIGDIM.sprit, 0, hull.sheerZ(0) + 0.12), 0.09, 0.06, M.carbon, gGear);
     tube(P(-RIGDIM.sprit, 0, hull.sheerZ(0) + 0.1), P(0.02, 0, 0.55), 0.008, 0.008, M.steel, gGear, 6);
@@ -423,7 +440,8 @@ export function buildYacht(variantKey) {
         }
         rud.push(row);
       }
-      loft(rud, M.keel, gApp);
+      // the lowest fifth is a sacrificial tip that shears off on impact
+      loft(rud.slice(0, 7), M.keel, gApp); loft(rud.slice(6), M.tip, gApp);
     }
     // saildrive leg and folding propeller
     tube(P(12.6, 0, hull.keelZ(12.6 / L)), P(12.65, 0, hull.keelZ(12.6 / L) - 0.5), 0.07, 0.05, M.keel, gApp, 8);
