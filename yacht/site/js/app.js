@@ -77,7 +77,7 @@ $('hd').innerHTML = [['saloon', 'Deck saloon looking forward: nav station to sta
 
 // ---------- fleet comparison
 {
-  const me = { name: 'GARM 58, this study', kind: 'Aluminium deck saloon, water ballast', hull: 17.9, disp: v3.light, saD: v3.ratios.saD, up: Object.fromEntries([8, 12, 16, 20].map((t) => [t, { vmg: upv(v3, t) }])), reach18: reachAt(v3, 18).v, me: 1 };
+  const me = { name: 'GARM 58, this study', kind: 'Aluminium deck saloon, water ballast', hull: 17.9, disp: v3.light, saD: v3.ratios.saD, up: Object.fromEntries([8, 12, 16, 20].map((t) => [t, v3.vmg[iT(t)].up])), reach18: reachAt(v3, 18).v, me: 1 };
   const boats = [me, ...R.fleet.boats].sort((a, b) => b.up[16].vmg - a.up[16].vmg);
   const meas = (b) => { if (!b.measured) return null; const k = Object.keys(b.measured.vmg).map(Number).sort((x, y) => Math.abs(x - 16) - Math.abs(y - 16))[0]; return [k, b.measured.vmg[k]]; };
   const W = 640, rh = 30, l = 170, H = boats.length * rh + 44, X = (v) => l + (v - 3) / 4.5 * (W - l - 16);
@@ -90,9 +90,9 @@ $('hd').innerHTML = [['saloon', 'Deck saloon looking forward: nav station to sta
     if (m) g += `<path d="M${X(m[1])} ${y - 3}l6 11l-6 11l-6 -11z" fill="var(--ink)"><title>${esc(b.name)}, published: ${m[1]} kn at ${m[0]} kn of wind. ${esc(b.measured.source)}</title></path>`;
   });
   $('fleetchart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Upwind VMG at 16 knots against reference yachts">${g}</svg>`;
-  $('fleet').innerHTML = '<thead><tr><th>Boat</th><th>Hull, m</th><th>Light, t</th><th>SA/D</th><th>VMG 8 kn</th><th>12 kn</th><th>16 kn</th><th>20 kn</th><th>Published</th><th>Reach in 18 kn</th></tr></thead><tbody>' + boats.map((b) => {
+  $('fleet').innerHTML = '<thead><tr><th>Boat</th><th>Hull, m</th><th>Light, t</th><th>SA/D</th><th>VMG 8 kn</th><th>12 kn</th><th>16 kn</th><th>20 kn</th><th>Speed and angle at 16 kn</th><th>Published</th><th>Reach in 18 kn</th></tr></thead><tbody>' + boats.map((b) => {
     const m = b.measured ? Object.entries(b.measured.vmg).filter(([k]) => [12, 15, 16, 20].includes(+k)).map(([k, v]) => `${v} at ${k} kn`).join(', ') : '–';
-    return `<tr${b.me ? ' style="font-weight:700"' : ''}><td>${esc(b.name)}<br><span class="note" style="font-weight:400">${esc(b.kind)}</span></td><td>${b.hull.toFixed(1)}</td><td>${fmt(b.disp / 1000, 1)}</td><td>${fmt(b.saD, 1)}</td>${[8, 12, 16, 20].map((t) => `<td>${b.up[t].vmg.toFixed(2)}</td>`).join('')}<td title="${b.measured ? esc(b.measured.source) : ''}">${m}</td><td>${b.reach18.toFixed(1)}</td></tr>`;
+    return `<tr${b.me ? ' style="font-weight:700"' : ''}><td>${esc(b.name)}<br><span class="note" style="font-weight:400">${esc(b.kind)}</span></td><td>${b.hull.toFixed(1)}</td><td>${fmt(b.disp / 1000, 1)}</td><td>${fmt(b.saD, 1)}</td>${[8, 12, 16, 20].map((t) => `<td>${b.up[t].vmg.toFixed(2)}</td>`).join('')}<td>${b.up[16].v.toFixed(1)} kn at ${b.up[16].twa}°</td><td title="${b.measured ? esc(b.measured.source) : ''}">${m}</td><td>${b.reach18.toFixed(1)}</td></tr>`;
   }).join('') + '</tbody>';
 }
 
@@ -211,8 +211,8 @@ function drawCase(id) {
   const TW = [6, 8, 10, 12, 16, 18, 20, 25, 30];
   $('speeds').innerHTML = `<thead><tr><th>TWA \\ TWS</th>${TW.map((t) => `<th>${t}</th>`).join('')}</tr></thead><tbody>` + R.twa.map((a) =>
     `<tr><td>${a}°</td>${TW.map((t) => { const p = c.polar[iT(t)][iA(a)]; return p ? `<td title="${esc(p[2])}, heel ${p[1].toFixed(0)}°">${p[0].toFixed(1)}</td>` : '<td title="Not sailable at this angle">–</td>'; }).join('')}</tr>`).join('') + '</tbody>';
-  $('vmg').innerHTML = '<thead><tr><th>TWS</th><th>Upwind</th><th>VMG</th><th>Heel</th><th>Downwind</th><th>VMG</th></tr></thead><tbody>' + c.vmg.filter((v) => TW.includes(v.tws)).map((v) =>
-    `<tr><td>${v.tws} kn</td><td title="${esc(v.up.cfg)}">${v.up.twa}°</td><td>${v.up.vmg.toFixed(2)}</td><td>${v.up.heel.toFixed(0)}°</td><td title="${esc(v.dn.cfg)}">${v.dn.twa}°</td><td>${v.dn.vmg.toFixed(2)}</td></tr>`).join('') + '</tbody>';
+  $('vmg').innerHTML = '<thead><tr><th>TWS</th><th>Upwind</th><th>Speed</th><th>VMG</th><th>Heel</th><th>Downwind</th><th>Speed</th><th>VMG</th></tr></thead><tbody>' + c.vmg.filter((v) => TW.includes(v.tws)).map((v) =>
+    `<tr><td>${v.tws} kn</td><td title="${esc(v.up.cfg)}">${v.up.twa}°</td><td>${v.up.v.toFixed(2)}</td><td>${v.up.vmg.toFixed(2)}</td><td>${v.up.heel.toFixed(0)}°</td><td title="${esc(v.dn.cfg)}">${v.dn.twa}°</td><td>${v.dn.v.toFixed(2)}</td><td>${v.dn.vmg.toFixed(2)}</td></tr>`).join('') + '</tbody>';
   $('runs').innerHTML = '<thead><tr><th>Condition</th><th>Sails</th><th>Speed, kn</th><th>Polar, nm</th><th>Realistic, nm</th></tr></thead><tbody>' + c.dayRuns.map((d) =>
     `<tr><td>${d.tws} kn at ${d.twa}°</td><td>${esc(d.cfg)}</td><td>${d.v.toFixed(1)}</td><td>${d.polar24}</td><td><b>${d.comfort24}</b></td></tr>`).join('') + '</tbody>';
 }
