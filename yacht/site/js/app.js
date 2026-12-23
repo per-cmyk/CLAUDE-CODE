@@ -58,14 +58,17 @@ const up16 = (c) => c.vmg[iT(16)].up.vmg;
 const upv = (c, t) => c.vmg[iT(t)].up.vmg;
 const FB = Object.fromEntries(R.fleet.boats.map((b) => [b.id, b]));
 const COST3 = BASE_COST + costOf(v3);
+const HV = (c) => c.saved.find((m) => m.id === 'hvac'), ADDS = v3.saved.filter((m) => m.id === 'add');
+const ADDKG = HV(v2).kg - HV(v3).kg - ADDS.reduce((a, m) => a + m.kg, 0), ADDCOST = HV(v3).cost - HV(v2).cost + ADDS.reduce((a, m) => a + m.cost, 0);
 $('verdict').innerHTML = [
   `<b>Upwind she sits with the fastest cruisers of her length.</b> ${upv(v3, 16).toFixed(1)} knots VMG in 16 knots of wind is level with a Pogo 50 and a Swan 65, about ${fmt(pct(upv(v3, 16), FB.swan58.measured.vmg[16]))}% better than a Swan 58’s rating certificate, and well over a knot better than the Garcia-type aluminium explorers at around 5. Below 10 knots of wind the Swans are quicker to windward than she is.`,
   `<b>Dropping the water ballast costs about ${Math.abs(pct(upv(dry, 16), upv(v3, 16))).toFixed(0)}% upwind and on a power reach above 14 knots of wind, and nothing in light air or downwind.</b> VMG in 16 knots falls from ${upv(v3, 16).toFixed(2)} to ${upv(dry, 16).toFixed(2)}. It saves €45k and ${fmt(v3.light - dry.light)} kg. I would build the tanks into the hull and decide on the plumbing later.`,
   `<b>Heating and air conditioning are back in</b> as reverse-cycle heat pumps on the 48 V battery bank plus diesel hydronic heating. The system weighs 200 kg and costs about €${v3.saved.find((m) => m.id === 'hvac').cost - v2.saved.find((m) => m.id === 'hvac').cost}k more than the second iteration, which had no cooling. No generator is needed.`,
-  `<b>With the budget opened up she is about €${fmt(COST3 / 1000, 2)}M ex VAT</b>, €${fmt(costOf(v3) - costOf(v2))}k over the second iteration. That buys the climate system, the deck safety structures, the heated windscreen, and four further weight savings worth ${fmt(v2.light - v3.light + v2.saved.find((m) => m.id === 'hvac').kg - v3.saved.find((m) => m.id === 'hvac').kg + 170)} kg that pay for them: light ship is ${fmt(v3.light / 1000, 1)} t, about ${Math.round((v2.light - v3.light) / 25) * 25} kg under the second iteration despite ${fmt(v2.saved.find((m) => m.id === 'hvac').kg - v3.saved.find((m) => m.id === 'hvac').kg + 170)} kg of additions.`,
+  `<b>With the budget opened up she is about €${fmt(COST3 / 1000, 2)}M ex VAT</b>, €${fmt(costOf(v3) - costOf(v2))}k over the second iteration. That buys the climate system, every safety item on the list and the heated windscreen, ${fmt(ADDKG)} kg in all, and four further weight savings that take ${fmt(ADDKG - (v3.light - v2.light) / 1.04)} kg back out. Light ship is ${fmt(v3.light / 1000, 1)} t, ${fmt(Math.abs(v3.light - v2.light))} kg ${v3.light > v2.light ? 'heavier' : 'lighter'} than the second iteration.`,
   '<b>The forward-facing windows are worth it</b>, and more than any other single item they are what makes the deck saloon a watch station. About €32k and 55 kg for heated laminated glass, wipers and an eyebrow. The details that matter are below.',
-  '<b>Deck safety is now drawn:</b> solid top rail from the mast aft, 780 mm stanchions, pulpit and walk-through pushpit, granny bars, handrails along the trunk, saloon roof and hardtop, jackstays inboard. All of it is in the 3D model.',
-  '<b>From the Swans she takes the clean deck and sailing systems; from Garcia and Boréal the inside watch, the watertight bulkheads and the granny bars,</b> with a watertight door and break-away rudder tips next on the list. She leaves out the Swan’s tender garage and the explorers’ weight. The table below goes through each.',
+  '<b>All the safety items are now in:</b> the deck structures, plus a watertight saloon door with a 300 mm sill, break-away rudder tips with watertight boxes round the stocks, a recovery ladder and lifting point, a transom liferaft locker, deck lighting and non-slip. They are in the weights, the budget and the 3D model.',
+  '<b>The anchor chain lives at the foot of the mast</b>, not in the bow: about 170 kg moved 5.6 m aft. The stowage and ground-tackle section sets out what goes where.',
+  '<b>From the Swans she takes the clean deck and sailing systems; from Garcia and Boréal the inside watch, the watertight bulkheads and the granny bars,</b> and now also the watertight door, the chain locker by the mast and the protected rudders. She leaves out the Swan’s tender garage and the explorers’ weight. The table below goes through each.',
 ].map((t) => `<li>${t}</li>`).join('');
 
 // ---------- pictures and film
@@ -285,6 +288,62 @@ function plan(host, pick, opts = {}) {
 plan('plan-low', (it) => it.lvl === 'low' || (it.lvl === 'tech' && it.b[0] < STATIONS.saloonAft), { bulkheads: [STATIONS.collision, STATIONS.forepeak], fade: [STATIONS.saloonAft, 17.9] });
 plan('plan-main', (it) => it.lvl === 'main' || (it.lvl === 'tech' && it.b[0] >= STATIONS.saloonAft), { bulkheads: [STATIONS.saloonFwd, STATIONS.saloonAft], fade: [0, STATIONS.saloonFwd], glazing: true });
 
+// ---------- stowage and ground tackle, a cut along the boat
+{
+  const L = hull.L, M = LEVEL.main, ramp = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+  const deck = (v) => hull.sheerZ(v / L) + 0.07, trunk = (v) => deck(v) + (v >= 2.7 && v <= 10.2 ? 0.3 * ramp((v - 2.7) / 1.6) : 0);
+  const hh = (v) => 0.3 + 0.9 * Math.pow(Math.min(1, Math.max(0, (v - 9.35) / 1.25)), 0.8);
+  const W = 900, H = 230, X = (v) => W - 24 - (v + 1.2) / 19.6 * (W - 48), Y = (z) => H - 40 - (z + 0.75) / 3.9 * (H - 52);
+  const line = (pts, st) => `<polyline points="${pts.map((p) => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" ${st}/>`;
+  const seq = (a, b, f, n = 60) => Array.from({ length: n + 1 }, (_, i) => { const v = a + (b - a) * i / n; return [v, f(v)]; });
+  const box = (x0, x1, z0, z1, st) => `<rect x="${X(x1).toFixed(1)}" y="${Y(z1).toFixed(1)}" width="${(X(x0) - X(x1)).toFixed(1)}" height="${(Y(z0) - Y(z1)).toFixed(1)}" rx="2" ${st}/>`;
+  const dot = (n, v, z, c = 'var(--ink)') => `<circle cx="${X(v)}" cy="${Y(z)}" r="9" fill="var(--surface)" stroke="${c}" stroke-width="1.4"/><text x="${X(v)}" y="${Y(z) + 3.6}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${c}">${n}</text>`;
+  const hullLine = 'stroke="var(--plan-line)" stroke-width="1.6"', red = 'var(--accent)', stowFill = 'fill="var(--glass)" fill-opacity="0.3" stroke="var(--glass)"', fixed = 'fill="none" stroke="var(--muted)" stroke-dasharray="4 3"';
+  let g = `<rect x="0" y="${Y(0)}" width="${W}" height="${H - Y(0)}" fill="var(--glass)" fill-opacity="0.1"/><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--glass)"/>`;
+  g += line([[0, deck(0)], ...seq(0.02, L, (v) => hull.keelZ(v / L)), [L, deck(L)]], hullLine) + line(seq(0, L, deck), hullLine) + line(seq(2.7, 9.35, trunk), hullLine);
+  g += line([...seq(9.35, 10.6, (v) => deck(v) + hh(v), 8), [13.3, deck(13.3) + 1.2], [13.3, M]], hullLine) + line([[13.3, deck(13.3) + 1.25], [16.3, deck(16.3) + 1.15], [16.3, deck(16.3) + 0.1]], 'stroke="var(--muted)" stroke-width="1.2"');
+  g += line([[3, LEVEL.low], [9.9, LEVEL.low], [9.9, M], [L, M]], 'stroke="var(--muted)" stroke-width="1"');
+  for (const b of [0.9, 3.0, 6.9, 9.9, 13.3]) g += line([[b, b < 9 ? Math.max(hull.keelZ(b / L), -0.5) : M], [b, trunk(b) - 0.04]], 'stroke="var(--muted)" stroke-width="1"');
+  g += line([[6.9, trunk(6.9)], [6.9 + 0.045 * 1.6, trunk(6.9) + 1.6]], 'stroke="var(--plan-line)" stroke-width="5"');
+  // stowage
+  g += box(0.95, 2.95, 0.35, deck(2) - 0.12, stowFill) + box(13.5, 16.0, 0.05, M - 0.05, stowFill) + box(17.3, 17.86, M, M + 0.34, stowFill) + box(6.98, 7.4, LEVEL.low, 1.5, stowFill);
+  // fixed heavy items
+  g += box(10.0, 13.1, -0.42, 0.4, fixed) + box(16.05, 16.6, 0, 0.55, fixed) + box(8.5, 9.4, -0.6, 1.55, fixed);
+  // ground tackle
+  g += line([[-0.6, deck(0) - 0.28], [0.5, deck(0.5) + 0.05], ...seq(0.9, 6.3, (v) => trunk(v) + 0.05, 30)], `stroke="${red}" stroke-width="2.4"`);
+  g += `<path d="M${X(-0.45)},${Y(deck(0) - 0.25)} l10,14 l-18,4 z" fill="${red}"/>`;
+  g += box(6.3, 6.66, trunk(6.5) + 0.03, trunk(6.5) + 0.24, `fill="${red}"`) + box(6.36, 6.84, LEVEL.low, 1.0, `fill="${red}" fill-opacity="0.25" stroke="${red}"`);
+  g += line([[6.55, trunk(6.5)], [6.6, 0.25]], `stroke="${red}" stroke-width="1.6" stroke-dasharray="2 3"`) + box(2.3, 2.9, 0.35, 0.75, `fill="${red}" fill-opacity="0.25" stroke="${red}"`);
+  g += line([[L + 0.03, M + 0.05], [L + 0.08, -0.55]], `stroke="${red}" stroke-width="2"`);
+  g += dot(1, -0.75, deck(0) + 0.35, red) + dot(2, 3.6, trunk(3.6) + 0.5, red) + dot(3, 6.2, trunk(6.2) + 0.62, red) + dot(4, 6.05, 0.4, red) + dot(5, 2.6, 0.12, red);
+  g += dot(6, 1.7, 1.05) + dot(7, 7.2, 0.6) + dot(8, 11.5, 0.0) + dot(9, 14.7, 0.33) + dot(10, 16.32, 0.28) + dot(11, 17.58, M + 0.75) + dot(12, 18.25, 0.25, red);
+  $('stow').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Section along the boat showing the anchor, chain run, chain locker and stowage spaces">${g}<text x="${W - 8}" y="${H - 10}" text-anchor="end" font-size="11" fill="var(--muted)">bow</text><text x="8" y="${H - 10}" font-size="11" fill="var(--muted)">stern</text></svg>`;
+  const chainKg = 60 * 2.3, moved = chainKg + 32, run = 6.3 - 0.5, fall = trunk(6.5) - LEVEL.low;
+  $('stowtext').innerHTML = [
+    `<b>1 · Main anchor, 40 kg</b>, a modern concave-fluke type, on a fixed roller under the bowsprit just to port of the stem. It stays in the bow; only the chain moves.`,
+    `<b>2 · Chain channel.</b> The chain runs ${fmt(run, 1)} m aft in a covered, flush channel on the foredeck and trunk roof, to port of the hatches. Mud washes off on deck and drains over the side instead of into a locker.`,
+    `<b>3 · Windlass, 1.5 kW on 48 V</b>, on the trunk roof beside the mast, forward of the port granny bar. You work it from the most secure spot on the foredeck.`,
+    `<b>4 · Chain locker</b> directly below, a sealed aluminium box 0.48 × 0.48 × 1.2 m beside the wardrobe on the mast bulkhead. The chain falls ${fmt(fall, 1)} m, so it stows itself without piling up under the pipe. Its floor is below the waterline, so it drains to its own pump.`,
+    `<b>Rode:</b> 60 m of 10 mm high-tensile chain, ${fmt(chainKg)} kg, spliced to 60 m of 18 mm nylon. That is 5:1 scope on chain alone in 10 m of water and 5:1 on the full rode in 22 m. The locker takes 100 m of chain if you prefer all chain; that adds ${fmt(40 * 2.3)} kg, and by the mast it does little harm.`,
+    `<b>Why by the mast:</b> chain and windlass are about ${fmt(moved / 10, 0) * 10} kg. In a bow locker they sit 1 m from the stem, the worst place for a boat meant to surf. Here they are ${fmt(6.6 - 1.0, 1)} m further aft and lower. The performance model does not capture pitching, so there is no speed figure for this; the gain is an easier motion and a drier bow.`,
+    `<b>5 · Second anchor, 25 kg,</b> with 10 m of chain and 60 m of rope, and a 10 kg aluminium kedge, both low in the sail locker against the bulkhead.`,
+    `<b>What it costs:</b> a locker in the owner’s suite the size of a narrow wardrobe, a channel lid on deck to keep clear, and chain noise in the cabin when anchoring. The whole ground-tackle outfit is ${fmt(v3.weights.find((i) => /^Anchors/.test(i[0]))?.[1] ?? 340)} kg in the weights.`,
+  ].map((t) => `<li>${t}</li>`).join('');
+  $('stowtab').querySelector('tbody').innerHTML = [
+    ['6 · Sail locker, forepeak', '≈ 5 m³', 'Gennaker, code sail, storm jib, fenders, mooring lines, second anchor. Deck hatch 0.8 × 0.7 m. Aft of the crash bulkhead, sealed from the owner’s suite.'],
+    ['7 · Wet locker', '0.4 × 1.3 × 1.9 m', 'Foul-weather gear, boots, lifejackets and tethers, at the foot of the stair by the crew cabin.'],
+    ['8 · Under the saloon sole', 'fixed', 'Engine, 800 L fuel, 800 L water, batteries, watermaker, heat pump. Bilge bins alongside for tins and bottles.'],
+    ['9 · Port cockpit locker', '3.1 × 1.6 × 0.5 m', 'Rolled 2.7 m tender, electric outboard, paddleboards. It is 0.5 m high, so it is not a garage for an inflated tender.'],
+    ['9 · Starboard lazarette', '3.1 × 1.6 × 0.5 m', 'Workshop, tools, spares, shore-power lead, gas, diving gear.'],
+    ['10 · Rudder stock boxes', '2 × 0.15 m³', 'Watertight; steering gear only.'],
+    ['11 · Liferaft locker', '0.65 × 0.55 × 0.34 m', 'Eight-person raft in a valise, port transom step.'],
+    ['12 · Recovery ladder', '', 'Starboard transom, reaches 0.5 m below the water.'],
+    ['Cabins', '≈ 2 m³', 'Under the berths and sofas, wardrobes in each cabin, galley lockers and the fridge column.'],
+  ].map((r) => `<tr><td style="text-align:left"><b>${r[0]}</b></td><td>${r[1]}</td><td style="text-align:left;white-space:normal">${r[2]}</td></tr>`).join('');
+  const sk = ADDS.filter((m) => !/windscreen/i.test(m.to));
+  $('safenote').textContent = `All deck and safety items together: ${fmt(-sk.reduce((a, m) => a + m.kg, 0))} kg and about €${fmt(sk.reduce((a, m) => a + m.cost, 0))}k, both in the weight table and the budget.`;
+}
+
 // ---------- sightline section through the nav seat
 {
   const L = hull.L, ramp = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
@@ -358,7 +417,7 @@ $('rig').innerHTML = [
     ['Ground tackle, tender, safety', 55], ['Naval architecture, engineering, certification', 220], ['Yard project management, launch, trials', 130]];
   const sub = B.reduce((a, b) => a + b[1], 0), cont = Math.round(sub * 0.08), max = Math.max(...B.map((b) => b[1]));
   $('budget').innerHTML = B.map((b) => `<div class="barrow"><span>${b[0]}</span><div class="b"><i style="width:${(b[1] / max * 100).toFixed(1)}%"></i></div><b>€${b[1]}k</b></div>`).join('') +
-    `<div class="barrow"><span>Contingency 8%</span><div></div><b>€${cont}k</b></div><div class="barrow" style="border-top:2px solid var(--ink)"><b>First draft, ex VAT</b><div></div><b>€${fmt((sub + cont) / 1000, 2)}M</b></div><div class="barrow"><span>Weight-saving measures, net</span><div></div><b>+€${costOf(CASE['w-lean'])}k</b></div><div class="barrow"><span>Water ballast system, taller rig, deeper keel</span><div></div><b>+€70k</b></div><div class="barrow" style="border-top:2px solid var(--ink)"><b>Second iteration, ex VAT</b><div></div><b>€${fmt((sub + cont + costOf(v2)) / 1000, 2)}M</b></div><div class="barrow"><span>Heating and air conditioning, deck safety, windscreen</span><div></div><b>+€110k</b></div><div class="barrow"><span>Welded hull panels, lighter rig, aerogel and thin glazing</span><div></div><b>+€${costOf(v3) - costOf(v2) - 110}k</b></div><div class="barrow" style="border-top:2px solid var(--ink);border-bottom:0"><b>Third iteration, ex VAT</b><div></div><b>€${fmt((sub + cont + costOf(v3)) / 1000, 2)}M</b></div>`;
+    `<div class="barrow"><span>Contingency 8%</span><div></div><b>€${cont}k</b></div><div class="barrow" style="border-top:2px solid var(--ink)"><b>First draft, ex VAT</b><div></div><b>€${fmt((sub + cont) / 1000, 2)}M</b></div><div class="barrow"><span>Weight-saving measures, net</span><div></div><b>+€${costOf(CASE['w-lean'])}k</b></div><div class="barrow"><span>Water ballast system, taller rig, deeper keel</span><div></div><b>+€70k</b></div><div class="barrow" style="border-top:2px solid var(--ink)"><b>Second iteration, ex VAT</b><div></div><b>€${fmt((sub + cont + costOf(v2)) / 1000, 2)}M</b></div><div class="barrow"><span>Heating and cooling, all safety items, windscreen, double glazing</span><div></div><b>+€${ADDCOST}k</b></div><div class="barrow"><span>Welded hull panels, lighter rig, aerogel and thin glazing</span><div></div><b>+€${costOf(v3) - costOf(v2) - ADDCOST}k</b></div><div class="barrow" style="border-top:2px solid var(--ink);border-bottom:0"><b>Third iteration, ex VAT</b><div></div><b>€${fmt((sub + cont + costOf(v3)) / 1000, 2)}M</b></div>`;
   const fr = CASE['w-free'];
   $('levers').innerHTML = `<p>You asked me to let the budget rise. The third iteration is €${fmt((sub + cont + costOf(v3)) / 1000, 2)}M. If that needs to come down again, in order of how little you would miss it:</p><ul class="tight">
     <li><b>Chemically strengthened glazing and the lighter linings:</b> −€35k, +70 kg.</li>

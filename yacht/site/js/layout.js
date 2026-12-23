@@ -27,6 +27,7 @@ const L = LEVEL.low, M = LEVEL.main;
 export const ITEMS = [
   // ---- forepeak
   { n: 'Sail locker', k: 'tech', lvl: 'low', b: [1.4, 2.9, -0.7, 0.7, 0.35, 0.5], lab: 1 },
+  { n: 'Second anchor, kedge and spare rode', k: 'techbox', lvl: 'low', b: [2.3, 2.9, 0.75, 1.15, 0.35, 0.75], lab: 1 },
 
   // ---- owner's suite
   { n: 'Owner’s berth 2.05 × 1.8', k: 'bed', lvl: 'low', b: [3.2, 5.25, -0.9, 0.9, L, 0.42], lab: 1 },
@@ -45,6 +46,8 @@ export const ITEMS = [
   { n: '', k: 'wc', lvl: 'low', b: [5.5, 5.95, 1.55, 1.95, L, 0.25] },
   { n: '', k: 'counter', lvl: 'low', b: [5.45, 6.1, 0.7, 1.1, L, 0.7] },
   { n: '', k: 'glass', lvl: 'low', b: [6.22, 6.25, 0.9, 2.2, L, 1.7] },
+  // chain falls from the windlass on the trunk roof into a tall, sealed locker beside the wardrobe
+  { n: 'Chain locker: 60 m of chain, sealed, pumped drain', k: 'techbox', lvl: 'low', b: [6.36, 6.84, -1.2, -0.72, L, 1.0], lab: 1 },
   { n: '', k: 'bulkhead', lvl: 'low', b: [6.86, 6.94, -2.4, -0.55, L, 1.8] },
   { n: '', k: 'bulkhead', lvl: 'low', b: [6.86, 6.94, 0.1, 2.4, L, 1.8] },
   { n: '', k: 'bulkhead', lvl: 'low', b: [2.96, 3.04, -1.5, 1.5, L, 1.8] },
@@ -129,8 +132,10 @@ export const ITEMS = [
   { n: 'Watch bench', k: 'sofa', lvl: 'main', b: [13.45, 15.2, 1.4, 2.0, M, M + 0.45], lab: 1, out: 1 },
 
   // ---- under the cockpit
-  { n: 'Tender and toy garage', k: 'tech', lvl: 'tech', b: [13.5, 16.6, -2.0, -0.4, -0.05, 0.02], lab: 1 },
+  { n: 'Locker for a rolled tender, boards and toys', k: 'tech', lvl: 'tech', b: [13.5, 16.6, -2.0, -0.4, -0.05, 0.02], lab: 1 },
   { n: 'Workshop and lazarette', k: 'tech', lvl: 'tech', b: [13.5, 16.6, 0.4, 2.0, -0.05, 0.02], lab: 1 },
+  { n: 'Watertight rudder stock box', k: 'techbox', lvl: 'tech', b: [16.05, 16.6, 1.3, 1.8, 0.0, 0.55], lab: 1 },
+  { n: 'Watertight rudder stock box', k: 'techbox', lvl: 'tech', b: [16.05, 16.6, -1.8, -1.3, 0.0, 0.55], lab: 1 },
 ];
 
 export const KIND = {
