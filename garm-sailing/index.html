@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Garm Ocean Game</title>
-<meta name="claude:search" content="Garm Ocean Game is a one-finger arcade game seen from above the sea. A racing sailboat sails by itself while you drag a round tug to shove rival yachts, race marks, crates, icebergs, cargo ships, whales, oil platforms and mines out of its way. Obstacles often arrive in built formations with a weak point to find, so it plays as a real-time puzzle. Heavy things resist, ramming at speed hits harder, and cross tides, wind gusts and swells push everything around. The sea changes colour as you pass through eight named stretches, starting with a crowded regatta start, and the distance in metres is your score. A generated house soundtrack builds and eases with the action and can be switched off. A protect-the-vessel, push-the-obstacles survival game for phone or mouse.">
+<meta name="claude:search" content="Garm Ocean Game is a one-finger arcade game seen from above the sea. A racing sailboat sails by itself while you drag a round tug to shove rival yachts, race marks, crates, icebergs, cargo ships, whales, oil platforms and mines out of its way. Obstacles often arrive in built formations with a weak point to find, so it plays as a real-time puzzle. Heavy things resist, ramming at speed hits harder, and cross tides, wind gusts and swells push everything around. The sea changes colour as you pass through eight named stretches, starting with a crowded regatta start, and the distance in nautical miles is your score. A generated house soundtrack builds and eases with the action and can be switched off. A protect-the-vessel, push-the-obstacles survival game for phone or mouse.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#071a26">
 <link rel="icon" href="icons/icon-192.png">
@@ -111,14 +111,14 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
   <canvas id="sea"></canvas>
   <div id="hud">
     <div>
-      <div id="dist">0<small>m</small></div>
+      <div id="dist">0.0<small>NM</small></div>
       <div id="seaName">Harbour Mouth</div>
       <div id="wx"></div>
     </div>
     <div id="right">
       <button id="mute" type="button" aria-pressed="false">Sound on</button>
       <button id="music" type="button" aria-pressed="true">Music on</button>
-      <div id="best">Best 0 m</div>
+      <div id="best">Best 0.0 NM</div>
     </div>
   </div>
   <div id="banner"></div>
@@ -129,7 +129,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
   </div>
   <div id="over" class="panel" hidden>
     <h1>Sunk</h1>
-    <div class="stat" id="overStat">0 m</div>
+    <div class="stat" id="overStat">0.0 NM</div>
     <p id="overNote"></p>
     <button class="go" id="again" type="button">Sail again</button>
   </div>
@@ -163,7 +163,7 @@ function resize() {
 addEventListener('resize', resize);
 
 // ---------- seas: each stretch has its own water and its own traffic ----------
-const SEA_LEN = 3000; // px of travel, shown as 300 m
+const SEA_LEN = 3000; // px of travel, shown as 3 nautical miles
 const SEAS = [
   { name: 'Harbour Mouth', a: '#3fb7bd', b: '#1c8ba3', tide: 0, wind: 0, swell: 0, mix: { flotsam: 3, containers: 2, wall: 1, rack: 2, arc: 2 } },
   { name: 'Race Start',    a: '#35b0d6', b: '#17709e', tide: 0, wind: 150, swell: 0, mix: { fleet: 4, rounding: 2, abreast: 3, flotsam: 1 } },
@@ -644,7 +644,7 @@ function update(dt) {
     const si = Math.min(SEAS.length - 1, (dist / SEA_LEN) | 0);
     if (si !== seaIdx) { seaIdx = si; announce(); }
     if (dist >= nextSpawn && bodies.length < 60) spawn();
-    el('dist').firstChild.nodeValue = Math.floor(dist / 10);
+    el('dist').firstChild.nodeValue = nm(Math.floor(dist / 10));
   } else if (state === 'sinking') {
     S *= Math.exp(-2.5 * dt);
     sinkT += dt;
@@ -669,6 +669,8 @@ function update(dt) {
     b.age += dt; b.lift *= Math.exp(-3 * dt);
     if (b.deep > 0) {
       b.deep -= dt;
+      // a whale never surfaces on or right beside the boat: it stays under until it has swum clear
+      if (b.deep <= 0 && Math.hypot(b.x - boat.x, b.y - boat.y) < 130) b.deep = .1;
       if (b.deep <= 0) { foam(b.x, b.y, 30, 170); noise(.5, .25, 900); }
     }
     if (b.type === 'yacht') {
@@ -911,13 +913,15 @@ function draw() {
 let bannerT = 0;
 function announce() {
   const b = el('banner');
-  b.innerHTML = `<small>${Math.floor(seaIdx * SEA_LEN / 10)} m</small>${SEAS[seaIdx].name}`;
+  b.innerHTML = `<small>${nm(seaIdx * SEA_LEN / 10)} NM</small>${SEAS[seaIdx].name}`;
   b.classList.add('on');
   clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('on'), 2400);
   el('seaName').textContent = SEAS[seaIdx].name;
   tone(520, .25, .08, 'triangle');
 }
-function showBest() { el('best').textContent = `Best ${best} m`; }
+// distance is kept in hundredths of a nautical mile, so bests saved by earlier versions still count
+const nm = v => (v / 100).toFixed(1);
+function showBest() { el('best').textContent = `Best ${nm(best)} NM`; }
 
 function titleScene() {
   bodies = []; parts = []; S = 0; dist = 0; seaIdx = 0;
@@ -935,7 +939,7 @@ function start() {
   state = 'play';
   el('title').hidden = true; el('over').hidden = true;
   stage.classList.add('playing');
-  el('dist').firstChild.nodeValue = '0';
+  el('dist').firstChild.nodeValue = '0.0';
   announce();
 }
 function die() {
@@ -951,8 +955,8 @@ function gameOver() {
   const m = Math.floor(dist / 10), record = m > best;
   if (record) { best = m; try { localStorage.setItem('holdfast.best', best); } catch (e) {} }
   showBest();
-  el('overStat').textContent = `${m} m`;
-  el('overNote').textContent = record ? `A new best. You went down in the ${SEAS[seaIdx].name}.` : `You went down in the ${SEAS[seaIdx].name}. Your best is ${best} m.`;
+  el('overStat').textContent = `${nm(m)} NM`;
+  el('overNote').textContent = record ? `A new best. You went down in the ${SEAS[seaIdx].name}.` : `You went down in the ${SEAS[seaIdx].name}. Your best is ${nm(best)} NM.`;
   el('over').hidden = false;
   el('again').focus({ preventScroll: true });
 }
